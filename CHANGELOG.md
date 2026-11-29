@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/bx-shef/b24-icons/compare/v0.3.0...v0.4.0) (2026-11-29)
+
+
+### Новое
+
+* **migrate:** b24-ui 2.17.0 принимает строковые иконки — снять запрет и пометки «выйдет» ([#62](https://github.com/bx-shef/b24-icons/issues/62)) ([0b4fcf3](https://github.com/bx-shef/b24-icons/commit/0b4fcf37c91aed89b61fb48ba54f56f42a2d68ce))
+* **site:** страница «Для AI» — MCP b24-ui, переход со старой библиотеки, рецепты, данные ([#57](https://github.com/bx-shef/b24-icons/issues/57)) ([214b016](https://github.com/bx-shef/b24-icons/commit/214b01633bbd1705b2b73be712ca91b2a3d57b1d))
+
+
+### Документация
+
+* **agents:** отчёт соседа может быть в его issue; новый запрос — отдельным issue ([#59](https://github.com/bx-shef/b24-icons/issues/59)) ([42ca5f3](https://github.com/bx-shef/b24-icons/commit/42ca5f3dc3993374568456c2c725604348b9d8fb))
+
 ## [0.3.0](https://github.com/bx-shef/b24-icons/compare/v0.2.0...v0.3.0) (2026-11-29)
 
 
