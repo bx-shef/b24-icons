@@ -84,6 +84,8 @@ export function createSearch(index) {
         if (score && e.group.base.startsWith(tokens.join('-'))) score += 25
         // the more generic (shorter) name wins among equal matches
         if (score) score += Math.max(0, 6 - e.nameWords.length)
+        // the more variants (sets, sizes), the more common the icon: «удалить» → trashcan, not delete-event
+        if (score) score += Math.min(4, e.group.variants.length - 1)
       }
       if (score) results.push({ score, group: e.group })
     }

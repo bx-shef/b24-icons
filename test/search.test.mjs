@@ -54,3 +54,15 @@ test('tokenize splits camelCase, separators and normalizes ё', () => {
   assert.deepEqual(tokenize('outline/arrow-down_l'), ['outline', 'arrow', 'down', 'l'])
   assert.deepEqual(tokenize('Ёлка'), ['елка'])
 })
+
+test('частые запросы находят ходовую иконку первой (#46)', async () => {
+  const { createSearch } = await import('../packages/icons-json/search.mjs')
+  const index = JSON.parse((await import('node:fs')).readFileSync(new URL('../packages/icons-json/search.json', import.meta.url), 'utf8'))
+  const search = createSearch(index)
+  const first = q => search(q, { limit: 1 }).results[0]?.name
+  assert.equal(first('удалить'), 'outline-trashcan')
+  assert.equal(first('закрыть'), 'outline-cross-l')
+  assert.equal(first('пользователь'), 'outline-person')
+  assert.equal(first('галочка'), 'outline-check-l')
+  assert.equal(first('CheckLIcon'), 'outline-check-l')
+})
