@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0](https://github.com/bx-shef/b24-icons/compare/v0.2.0...v0.3.0) (2026-11-29)
+
+
+### Новое
+
+* **site:** UX каталога — «назад» закрывает панель, настройки на телефоне под кнопкой, CLS и доступность ([#55](https://github.com/bx-shef/b24-icons/issues/55)) ([e2afa53](https://github.com/bx-shef/b24-icons/commit/e2afa53a0f7281f613e72f62c87f9381b502330c))
+* **site:** версия коллекции и честные примеры для b24-ui; тест безопасности SVG ([#54](https://github.com/bx-shef/b24-icons/issues/54)) ([220d428](https://github.com/bx-shef/b24-icons/commit/220d428553974e2a9ef5c5d7a7e1d8b906f4d94e))
+* **site:** каталог без JS для поисковиков и агентов — счётчики, /icons/, llms.txt, один canonical ([#52](https://github.com/bx-shef/b24-icons/issues/52)) ([b256782](https://github.com/bx-shef/b24-icons/commit/b256782efe0315fa439539f0e861bf4e1d7e4d74))
+
+
+### Исправления
+
+* **search:** ходовые иконки выше — прибавка за число вариантов; «удалить» первым у корзины ([#56](https://github.com/bx-shef/b24-icons/issues/56)) ([4cb640b](https://github.com/bx-shef/b24-icons/commit/4cb640b40d44a7e60f7421700412fc4085f47f76))
+
 ## [0.2.0](https://github.com/bx-shef/b24-icons/compare/v0.1.1...v0.2.0) (2026-11-29)
 
 
