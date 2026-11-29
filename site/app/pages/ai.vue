@@ -17,7 +17,7 @@ const blocks = [
     title: 'Переход со старой библиотеки',
     text: 'Codemod меняет компоненты @bitrix24/b24icons-vue на имена bx24. Навык для агента bx24-icons-migration — в том же пакете: порядок шагов и разбор каждого manual:.',
     code: 'npx @bxshefby/icons-migrate src            # отчёт\nnpx @bxshefby/icons-migrate src --write    # применить',
-    note: 'Навык: node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md. Для проектов на b24-ui — только с версией, где есть bx-shef/b24-ui#69: навык проверяет это сам.',
+    note: 'Навык: node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md. Для проектов на b24-ui — с @bxshefby/b24ui-nuxt 2.17.0 и новее: навык проверяет версию сам.',
     link: { label: 'Раздел «Переход» в README', to: 'https://github.com/bx-shef/b24-icons#readme' }
   },
   {

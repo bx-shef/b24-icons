@@ -16,7 +16,7 @@ export default defineEventHandler((event) => {
   if (!data) throw createError({ statusCode: 404, statusMessage: 'Icon not found' })
   const r = iconToSVG(data, { height: 'auto' })
   const group = index.groups.find(g => g.variants.some(v => v.name === name)) ?? null
-  // Компонент @bitrix24/b24icons-vue с этим рисунком — рабочий пример для b24-ui до bx-shef/b24-ui#69
+  // Компонент @bitrix24/b24icons-vue с этим рисунком — пример для b24-ui 2.16 и раньше (строки — с 2.17.0, bx-shef/b24-ui#69)
   const legacyImport = Object.entries(legacyMap as Record<string, string>).find(([, target]) => target === `bx24:${name}`)?.[0] ?? null
   return {
     name,

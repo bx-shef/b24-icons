@@ -94,8 +94,15 @@ export default defineNuxtConfig({
 
 ### b24-ui
 
-Строковые иконки в пропах (`<B24Button icon="i-bx24-…">`) появятся с [bx-shef/b24-ui#69](https://github.com/bx-shef/b24-ui/issues/69).
-До этого в пропы `icon` компонентов b24-ui передаётся компонент, а отдельные иконки рисуются через `@nuxt/icon`, как выше.
+С `@bxshefby/b24ui-nuxt` **2.17.0** ([bx-shef/b24-ui#69](https://github.com/bx-shef/b24-ui/issues/69)) пропы иконок принимают строки,
+а коллекцию `bx24` модуль регистрирует сам — настраивать `@nuxt/icon` не нужно:
+
+```vue
+<B24Button icon="i-bx24-outline-check-l" label="Готово" />
+<B24Icon name="i-bx24-outline-check-l" class="size-5" />
+```
+
+В более ранних версиях (и в исходной `@bitrix24/b24ui-nuxt`) в пропы передаётся компонент `@bitrix24/b24icons-vue`.
 
 ### Vue (`@iconify/vue`)
 
@@ -214,10 +221,10 @@ npx @bxshefby/icons-migrate lookup outline/CheckLIcon
    | Nuxt + `@nuxt/icon` | `npx @bxshefby/icons-migrate src --component Icon --write` |
    | Nuxt UI | `npx @bxshefby/icons-migrate src --component UIcon --write` |
    | Vue + `@iconify/vue` | `npx @bxshefby/icons-migrate src --component Icon --prefix bx24: --name-prop icon --write` |
-   | b24-ui | `npx @bxshefby/icons-migrate src --write` (тег `B24Icon`) — **только с версией b24-ui, где принят [#69](https://github.com/bx-shef/b24-ui/issues/69)** |
+   | b24-ui | `npx @bxshefby/icons-migrate src --write` (тег `B24Icon`) — **с `@bxshefby/b24ui-nuxt` 2.17.0 и новее** ([#69](https://github.com/bx-shef/b24-ui/issues/69)) |
 
    Если codemod пишет «N icon(s) now go to component props as strings», значит иконки передаются в пропы
-   (`icon: X`, `:icon="X"`). В b24-ui без #69 такие иконки пропадут — ждите #69. В Nuxt UI строки работают уже сейчас.
+   (`icon: X`, `:icon="X"`). В b24-ui старше 2.17.0 такие иконки пропадут — сначала обновите b24-ui. В Nuxt UI строки работают всегда.
 4. **Разберите строки `manual:`** — codemod сам называет каждое место:
    `h(X)` в render-функциях → `h(Icon, { … })`; `<component :is>` с иконками-строками → `<Icon :icon>`;
    старые имена в комментариях; закомментированные импорты; пути `@bitrix24/b24icons-vue` в конфиге (`optimizeDeps`).
@@ -228,7 +235,7 @@ npx @bxshefby/icons-migrate lookup outline/CheckLIcon
 Проверено на практике:
 - небольшой Vue-проект (`@iconify/vue`): агент по навыку перевёл его до конца, `vite build` проходит;
 - документация bx-shef/b24-js-sdk (b24-ui): 15 файлов, 72 замены, 49 иконок уходят в пропы компонентов b24-ui —
-  агент по навыку остановился до `--write`, перевод ждёт #69.
+  агент по навыку остановился до `--write`: там b24-ui старше 2.17.0. Перевод — bx-shef/b24-js-sdk#150.
 
 ### Через ИИ-агента
 

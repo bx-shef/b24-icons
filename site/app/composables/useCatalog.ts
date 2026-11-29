@@ -26,9 +26,9 @@ export const SET_TITLES: Record<string, string> = {
 export type CopyFormat = 'nuxt' | 'iconify' | 'b24ui' | 'vue' | 'react' | 'svg' | 'datauri'
 
 export const COPY_FORMATS: { value: CopyFormat, label: string }[] = [
-  { value: 'nuxt', label: 'i-bx24-… (Nuxt, Nuxt UI)' },
+  { value: 'nuxt', label: 'i-bx24-… (Nuxt, Nuxt UI, b24-ui)' },
   { value: 'iconify', label: 'bx24:… (Iconify)' },
-  { value: 'b24ui', label: '<B24Button icon> (b24-ui с #69)' },
+  { value: 'b24ui', label: '<B24Button icon> (b24-ui 2.17+)' },
   { value: 'vue', label: 'Vue (@iconify/vue)' },
   { value: 'react', label: 'React (@iconify/react)' },
   { value: 'svg', label: 'SVG' },

@@ -193,7 +193,7 @@ console.log(`${WRITE ? 'Changed' : 'Would change'} ${files} file(s), ${changes} 
 if (propIcons) {
   console.log(`\n${propIcons} icon(s) now go to component props as strings (icon="${PREFIX}...").`)
   if (COMPONENT === 'B24Icon') {
-    console.log('b24-ui accepts string icons only in versions with bx-shef/b24-ui#69 - check before --write, otherwise these icons disappear.')
+    console.log('b24-ui accepts string icons from @bxshefby/b24ui-nuxt 2.17.0 (bx-shef/b24-ui#69); older versions drop them - upgrade before --write.')
     console.log('Nuxt UI and @nuxt/icon accept strings already.')
   } else {
     console.log(`Make sure whatever receives them renders a string, e.g. <${COMPONENT} :${NAME_PROP}="item.icon"> instead of <component :is="item.icon">.`)

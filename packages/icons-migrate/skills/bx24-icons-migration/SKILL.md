@@ -33,11 +33,11 @@ Do this **before** the codemod dry run. Package manager: use whatever the projec
 
 1. Search for `@bitrix24/b24icons-vue` (and `@bitrix24/b24icons-nuxt`) in the code and `package.json`.
 2. Decide the target:
-   - **b24-ui (`@bitrix24/b24ui-nuxt` / `@bxshefby/b24ui-nuxt`)** → component `B24Icon`, prefix `i-bx24-`. String icons in b24-ui props work only in versions that include bx-shef/b24-ui#69. Without it b24-ui silently drops string icons (`isUnsafeIcon` rejects every string). Check the version the project actually uses:
+   - **b24-ui (`@bitrix24/b24ui-nuxt` / `@bxshefby/b24ui-nuxt`)** → component `B24Icon`, prefix `i-bx24-`. String icons in b24-ui props work from `@bxshefby/b24ui-nuxt` **2.17.0** (bx-shef/b24-ui#69); that version also registers the `bx24` collection itself. Older versions and the original `@bitrix24/b24ui-nuxt` silently drop string icons. Check the version the project actually uses:
      - with dependencies installed: `ls node_modules/@*/b24ui-nuxt/dist/runtime/components/Icon.vue` — the file must exist;
      - without them: take the pinned version from the lockfile and check the published package, e.g. `npm pack @bxshefby/b24ui-nuxt@<version>` in a temp dir, then look for `dist/runtime/components/Icon.vue`.
 
-     No `Icon.vue` (no `B24Icon`) → **stop** before `--write` and tell the user to upgrade b24-ui to a release that includes bx-shef/b24-ui#69. You may still show them the dry run.
+     No `Icon.vue` (no `B24Icon`) → **stop** before `--write` and tell the user to upgrade to `@bxshefby/b24ui-nuxt@^2.17.0` first (from `@bitrix24/b24ui-nuxt` — switch the package). You may still show them the dry run.
    - **Nuxt UI** → component `UIcon`, prefix `i-bx24-`.
    - **Nuxt without a UI library** → `@nuxt/icon` (`pnpm add -D @nuxt/icon`, add `'@nuxt/icon'` to `modules`), component `Icon`, prefix `i-bx24-`.
    - **Plain Vue** → `@iconify/vue` (install it if missing): `--component Icon --prefix bx24: --name-prop icon`. Every file that uses `<Icon>` needs `import { Icon } from '@iconify/vue'`.
@@ -83,7 +83,7 @@ Options: `--component B24Icon|UIcon|Icon` (default `B24Icon`), `--prefix i-bx24-
 
 Read the dry-run summary before `--write`:
 - `manual:` lines — places to fix by hand (step 4);
-- `N icon(s) now go to component props as strings` — icons passed to props (`:icon="X"`, `icon: X`). Fine for Nuxt UI and `@nuxt/icon`; for b24-ui only with bx-shef/b24-ui#69 (step 1).
+- `N icon(s) now go to component props as strings` — icons passed to props (`:icon="X"`, `icon: X`). Fine for Nuxt UI and `@nuxt/icon`; for b24-ui only from `@bxshefby/b24ui-nuxt` 2.17.0 (step 1).
 Look up one icon: `npx @bxshefby/icons-migrate lookup outline/CheckLIcon`.
 The full map is `@bxshefby/icons-migrate/legacy-map.json` (`"outline/CheckLIcon": "bx24:outline-check-l"`).
 
