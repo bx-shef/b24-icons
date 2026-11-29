@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 
 const BIN = new URL('../packages/icons-migrate/bin/bx24-icons-migrate.mjs', import.meta.url).pathname
 
@@ -81,4 +81,20 @@ const Logo = () => h(GitHubIcon, { class: 'size-6' })
   assert.match(out, /GitHubIcon is mentioned in a comment/)
   assert.match(out, /1 commented-out import/)
   assert.doesNotMatch(out, /bx-shef\/b24-ui#69/, 'b24-ui note only for B24Icon')
+})
+
+test('--component accepts any identifier, including one with $', () => {
+  const { code } = run(['--component', 'My$Icon'])
+  assert.match(code, /<My\$Icon name="i-bx24-outline-check-l" class="size-5" \/>/)
+})
+
+// The value is built into regular expressions (CodeQL js/regex-injection): a metacharacter
+// in it would change what is matched, so anything that is not an identifier is refused.
+test('--component with regular-expression metacharacters, a bad name or no value is refused', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bx24-migrate-'))
+  for (const args of [['--component', 'B24.Icon'], ['--component', 'B24Icon|X'], ['--component', '(x'], ['--component', '1Icon'], ['--component', 'a b'], ['--component']]) {
+    const r = spawnSync(process.execPath, [BIN, dir, ...args], { encoding: 'utf8' })
+    assert.equal(r.status, 2, `${JSON.stringify(args)} must exit with 2`)
+    assert.match(r.stderr, /--component/, `${JSON.stringify(args)} must name the flag`)
+  }
 })
