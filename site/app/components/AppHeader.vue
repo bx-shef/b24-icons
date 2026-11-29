@@ -21,6 +21,7 @@ const items = RESOURCES.map(r => ({
         <Cornflower class="size-7" />
         <span>bx24 <span class="vsk-gradient-text">icons</span></span>
       </NuxtLink>
+      <FamilySwitch class="ms-3 max-md:hidden" />
     </template>
 
     <template #right>
