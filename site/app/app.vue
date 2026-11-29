@@ -13,6 +13,8 @@ useSeoMeta({
 <template>
   <B24App :locale="ru">
     <AppHeader />
+    <!-- на телефоне переключатель продуктов — отдельной строкой под шапкой, в шапке ему мало места -->
+    <div class="md:hidden px-4 pt-3"><FamilySwitch block /></div>
     <B24Main>
       <NuxtPage />
     </B24Main>
