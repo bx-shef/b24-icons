@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.2.0](https://github.com/bx-shef/b24-icons/compare/v0.1.1...v0.2.0) (2026-11-29)
+
+
+### Новое
+
+* **site:** страницы иконок, выбор нескольких и ZIP ([#44](https://github.com/bx-shef/b24-icons/issues/44)) ([d5412ef](https://github.com/bx-shef/b24-icons/commit/d5412eff8aec9e2e32dbb482c2c0b2a9802d4b78))
+
+
+### Исправления
+
+* **deps:** readdir-glob 4 через overrides, minimatch 11 (GHSA-g3hv-75wg-m249) ([#50](https://github.com/bx-shef/b24-icons/issues/50)) ([8f09cf5](https://github.com/bx-shef/b24-icons/commit/8f09cf571d3171165c9db2b6703bbe284fc46c3b))
+* **migrate:** README на русском, переход по шагам и MCP; codemod и навык проверены на практике ([#43](https://github.com/bx-shef/b24-icons/issues/43)) ([6a2ef2f](https://github.com/bx-shef/b24-icons/commit/6a2ef2f69c9796c64bd78d9264146741ef3ed849))
+* **migrate:** проверять --component и экранировать все метасимволы RegExp (CodeQL) ([#49](https://github.com/bx-shef/b24-icons/issues/49)) ([a669cea](https://github.com/bx-shef/b24-icons/commit/a669cea9d27e707962bc11d8ca1b44d1fa26e477))
+
+
+### Зависимости
+
+* @iconify/tools 5 — без extract-zip, кавычки атрибутов нормализуются при сборке ([#40](https://github.com/bx-shef/b24-icons/issues/40)) ([373bf11](https://github.com/bx-shef/b24-icons/commit/373bf11ff14b02faeab97e670a6f1072ef21fc42))
+
+
+### Документация
+
+* **agents:** связь с соседними репозиториями только через issue, маркеры запроса и отчёта ([#51](https://github.com/bx-shef/b24-icons/issues/51)) ([8842e83](https://github.com/bx-shef/b24-icons/commit/8842e832a2d8e68bf4e9eaa1cd8087593ca30f79))
+
 ## [0.1.1](https://github.com/bx-shef/b24-icons/compare/v0.1.0...v0.1.1) (2026-11-28)
 
 
