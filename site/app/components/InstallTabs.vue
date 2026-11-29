@@ -1,16 +1,18 @@
 <script setup lang="ts">
 const items = [
   {
-    label: 'Nuxt / b24-ui',
+    label: 'Nuxt',
     slot: 'nuxt' as const,
-    code: `// nuxt.config.ts
+    code: `// nuxt.config.ts (@nuxt/icon, Nuxt UI)
 import { icons as bx24 } from '@bxshefby/icons-json'
 
 export default defineNuxtConfig({
   icon: { customCollections: [bx24] }
 })
 
-// <B24Button icon="i-bx24-outline-check-l" />`
+// <UIcon name="i-bx24-outline-check-l" />
+// b24-ui: icon="i-bx24-…" — с bx-shef/b24-ui#69 (версия выйдет),
+// пока — компонент из @bitrix24/b24icons-vue (имя — на странице иконки)`
   },
   {
     label: 'Vue',

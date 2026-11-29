@@ -14,7 +14,10 @@ const icon = data.value
 const rows = computed(() => [
   { label: 'Nuxt, Nuxt UI, @nuxt/icon', text: `i-bx24-${name}` },
   { label: 'Iconify (Vue, React, iconify-icon)', text: `bx24:${name}` },
-  { label: 'b24-ui (строковые иконки — с bx-shef/b24-ui#69)', text: `<B24Button icon="i-bx24-${name}" />` },
+  ...(icon.legacyImport
+    ? [{ label: 'b24-ui сейчас (2.16 и раньше) — компонент', text: `import ${icon.legacyImport.split('/')[1]} from '@bitrix24/b24icons-vue/${icon.legacyImport}'\n\n<B24Button :icon="${icon.legacyImport.split('/')[1]}" />` }]
+    : []),
+  { label: 'b24-ui со строковыми иконками (bx-shef/b24-ui#69, версия выйдет)', text: `<B24Button icon="i-bx24-${name}" />` },
   { label: 'Vue (@iconify/vue)', text: `<Icon icon="bx24:${name}" />` },
   { label: 'React (@iconify/react)', text: `<Icon icon="bx24:${name}" />` },
   { label: 'SVG', text: icon.svg }
