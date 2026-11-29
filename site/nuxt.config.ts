@@ -37,8 +37,8 @@ export default defineNuxtConfig({
         }
       ],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        ...(siteUrl ? [{ rel: 'canonical', href: `${siteUrl}/` }] : [])
+        // canonical — на каждой странице свой (index.vue, icons/*.vue), общий здесь дал бы два тега
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
       ]
     }
   },
@@ -54,7 +54,7 @@ export default defineNuxtConfig({
 
 
   nitro: {
-    prerender: { routes: ['/', ...iconRoutes], crawlLinks: false }
+    prerender: { routes: ['/', '/icons/', ...iconRoutes], crawlLinks: false }
   },
 
   compatibilityDate: '2026-11-01'

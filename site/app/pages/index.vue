@@ -7,6 +7,13 @@ import { strToU8, zipSync } from 'fflate'
 const router = useRouter()
 const toast = useToast()
 const { state, find, svg, svgFile, snippet } = useCatalog()
+const config = useRuntimeConfig()
+
+// Сводка, отрисованная при генерации: число иконок, темы и популярные иконки есть в HTML без JS (#46)
+const { data: summary } = await useFetch('/api/summary')
+useHead({
+  link: config.public.siteUrl ? [{ rel: 'canonical', href: `${config.public.siteUrl}/` }] : []
+})
 
 // ---- state in the URL: ?q=&set=&theme=&icon= ----
 const query = ref('')
@@ -88,10 +95,11 @@ const themeItems = computed(() => {
     if (set.value && !g.variants.some(v => v.set === set.value)) continue
     for (const t of g.themes) counts[t] = (counts[t] ?? 0) + 1
   }
+  if (!state.index) return summary.value?.themes ?? []
   return state.themes.filter(t => counts[t]).map(t => ({ title: t, count: counts[t]! }))
 })
-const total = computed(() => state.index?.groups.length ?? 0)
-const iconCount = computed(() => state.index?.groups.reduce((n, g) => n + g.variants.length, 0) ?? 0)
+const total = computed(() => state.index?.groups.length ?? summary.value?.groups ?? 0)
+const iconCount = computed(() => state.index?.groups.reduce((n, g) => n + g.variants.length, 0) ?? summary.value?.icons ?? 0)
 
 // Reka Select does not allow an empty value: "all" stands for "no filter"
 const ALL = 'all'
@@ -224,6 +232,11 @@ function onGridKey(e: KeyboardEvent) {
         </div>
         <InstallTabs />
       </div>
+      <nav v-if="summary?.popular.length" aria-label="Популярные иконки" class="mt-6 text-sm text-(--tai-text-2) flex flex-wrap gap-x-3 gap-y-1">
+        <span>Часто ищут:</span>
+        <a v-for="name in summary.popular" :key="name" :href="`/icons/${name}`" class="vsk-link font-mono text-xs">{{ name }}</a>
+        <a href="/icons/" class="vsk-link">все иконки списком →</a>
+      </nav>
     </B24Container>
 
     <div class="sticky top-(--b24ui-header-height) z-10 backdrop-blur-md bg-white/70 dark:bg-(--ui-color-copilot-bg-content-3)/50 border-y border-black/10 dark:border-white/10">
@@ -298,7 +311,7 @@ function onGridKey(e: KeyboardEvent) {
 
         <p class="text-sm text-(--tai-text-2) mb-3">
           <template v-if="state.error">Не удалось загрузить коллекцию: {{ state.error }}</template>
-          <template v-else-if="!state.ready">Загрузка коллекции…</template>
+          <template v-else-if="!state.ready">{{ total }} карточек</template>
           <template v-else>
             {{ results.length }} из {{ total }} карточек
             <button v-if="query || set || theme" type="button" class="ms-2 vsk-link text-[#1b1a22] dark:text-white" @click="resetFilters">

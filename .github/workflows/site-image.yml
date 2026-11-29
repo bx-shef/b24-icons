@@ -78,9 +78,20 @@ jobs:
           curl -fs -D headers.txt -o index.html localhost:8080/
           grep -qi '^content-security-policy:' headers.txt || { echo "::error::нет CSP"; exit 1; }
           grep -q 'bx24' index.html || { echo "::error::страница каталога не собрана"; exit 1; }
+          # список всех иконок и llms.txt (#46); главная без JS — с числом иконок и ссылками на страницы иконок
+          check 200 localhost:8080/icons/
+          check 200 localhost:8080/llms.txt
+          grep -q 'иконок коллекции' index.html && grep -q 'href="/icons/outline-check-l"' index.html || { echo "::error::главная без числа иконок или ссылок в HTML"; exit 1; }
           if [ -n "$SITE_URL" ]; then
-            # адрес из секрета, который не разобрался, сборка пропускает с предупреждением (scripts/site.mjs)
-            if grep -q 'rel="canonical"' index.html; then check 200 localhost:8080/sitemap.xml; else echo "::warning::SITE_URL / DOCS_SITE_URL не разобран — сайт без canonical и sitemap"; fi
+            # выкладка с SITE_STRICT=1 без адреса не собирается; здесь (PR) — проверяем, что адрес дошёл до страниц
+            grep -q 'rel="canonical"' index.html || { echo "::error::SITE_URL / DOCS_SITE_URL не разобран — нет canonical"; exit 1; }
+            curl -fs -o detail.html localhost:8080/icons/outline-check-l
+            [ "$(grep -o 'rel="canonical"' detail.html | wc -l)" = 1 ] || { echo "::error::на странице иконки не один canonical"; exit 1; }
+            grep -q 'rel="canonical" href="[^"]*/icons/outline-check-l"' detail.html || { echo "::error::canonical страницы иконки не её адрес"; exit 1; }
+            # sitemap: главная, список и каждая видимая иконка — и ничего больше (скрытых нет)
+            curl -fs -o sitemap.xml localhost:8080/sitemap.xml
+            expected=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(2 + sum(1 for i in d["icons"].values() if not i.get("hidden")))' icons.json)
+            [ "$(grep -o '<url>' sitemap.xml | wc -l)" = "$expected" ] || { echo "::error::в sitemap не $expected адресов"; exit 1; }
           fi
           # номер Метрики, вшитый при сборке, дошёл до страницы (runtimeConfig в разметке)
           if [ -n "$YANDEX_METRIKA_ID" ]; then
@@ -122,5 +133,6 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             SITE_URL=${{ vars.SITE_URL || secrets.DOCS_SITE_URL }}
+            SITE_STRICT=1
             YANDEX_METRIKA_ID=${{ secrets.YANDEX_METRIKA_ID }}
           cache-from: type=gha

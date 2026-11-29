@@ -34,6 +34,12 @@ function siteUrl(raw) {
   }
 }
 const SITE_URL = siteUrl(process.env.SITE_URL)
+// Сборка для публикации (SITE_STRICT=1, задаёт site-image.yml при выкладке) без адреса — ошибка, а не тихий
+// сайт без canonical, sitemap и robots (bx-shef/b24-icons#46). Локально и на PR адрес не обязателен.
+if (process.env.SITE_STRICT === '1' && !SITE_URL) {
+  console.error('✗ SITE_STRICT=1: SITE_URL (переменная SITE_URL или секрет DOCS_SITE_URL) пуст или не разобран')
+  process.exit(1)
+}
 
 // 1. data
 const data = resolve(SITE, 'public/data')
@@ -63,9 +69,38 @@ await fs.rm(OUT, { recursive: true, force: true })
 await fs.cp(resolve(SITE, '.output/public'), OUT, { recursive: true })
 if (SITE_URL) {
   // главная и страница каждой видимой иконки (/icons/<имя>, bx-shef/b24-icons#20)
-  const pages = ['/', ...Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).map(n => `/icons/${n}`)]
+  const pages = ['/', '/icons/', ...Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).map(n => `/icons/${n}`)]
   const urls = pages.map(p => `<url><loc>${SITE_URL}${p}</loc></url>`).join('\n')
   await fs.writeFile(resolve(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
   await fs.writeFile(resolve(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 }
+// llms.txt (https://llmstxt.org): коротко для агентов — что это, как подключить, где данные. Тысячи SVG не дублируем.
+const version = JSON.parse(await fs.readFile(resolve(JSON_PKG, 'package.json'), 'utf8')).version
+const base = SITE_URL || ''
+const visible = Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).length
+await fs.writeFile(resolve(OUT, 'llms.txt'), `# bx24 — иконки Битрикс24
+
+> ${visible} иконок Битрикс24 как коллекция Iconify \`bx24\` (версия ${version}). Имя: \`i-bx24-<набор>-<имя>\` в Nuxt, Nuxt UI и b24-ui; \`bx24:<набор>-<имя>\` в @iconify/vue, @iconify/react и <iconify-icon>.
+
+## Подключение
+
+- npm: \`@bxshefby/icons-json\` (коллекция Iconify JSON и поиск \`createSearch\`), \`@bxshefby/icons-svg\` (файлы SVG), \`@bxshefby/icons-migrate\` (переход с \`@bitrix24/b24icons-vue\`)
+- Nuxt: \`icon: { customCollections: [icons] }\` из \`@bxshefby/icons-json\`; b24-ui — строки в пропах с версии, где есть bx-shef/b24-ui#69
+- Vue / React: \`addCollection(icons)\` из \`@iconify/vue\` / \`@iconify/react\`
+- Переход со старой библиотеки: \`npx @bxshefby/icons-migrate src\` (отчёт), затем \`--write\`; README: https://github.com/bx-shef/b24-icons#readme
+
+## Поиск иконки
+
+- Каталог: ${base}/ ; все иконки списком: ${base}/icons/
+- Страница иконки: ${base}/icons/<набор>-<имя> (SVG, варианты, примеры кода)
+- MCP (поиск по-русски, по-английски и по старому имени компонента): https://b24-ui.bx-shef.by/mcp/ — инструменты \`b24-ui-search-icons\`, \`b24-ui-get-icon\`
+
+## Данные
+
+- Коллекция Iconify JSON: ${base}/data/icons.json
+- Поисковый индекс (группы, ключевые слова ru/en, старые имена): ${base}/data/search.json
+- Файл одной иконки: ${base}/svg/<набор>-<имя>.svg
+- Исходники и лицензия MIT: https://github.com/bx-shef/b24-icons
+`)
+
 console.log(`✓ site-dist${SITE_URL ? ` (${SITE_URL})` : ''}`)

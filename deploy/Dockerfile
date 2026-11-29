@@ -9,7 +9,10 @@ ARG SITE_URL=""
 # Номер счётчика Яндекс Метрики (публичный: он и так виден в коде страницы). Пусто — ни Метрики,
 # ни баннера cookie.
 ARG YANDEX_METRIKA_ID=""
+# 1 — сборка для выкладки: без разобранного SITE_URL падает (scripts/site.mjs), а не выходит без canonical/sitemap.
+ARG SITE_STRICT=""
 ENV SITE_URL=${SITE_URL} \
+    SITE_STRICT=${SITE_STRICT} \
     NUXT_PUBLIC_YANDEX_METRIKA_ID=${YANDEX_METRIKA_ID}
 COPY . .
 RUN corepack install && pnpm install --frozen-lockfile && pnpm build && pnpm site
