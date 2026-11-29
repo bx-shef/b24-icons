@@ -85,7 +85,7 @@ await fs.writeFile(resolve(OUT, 'llms.txt'), `# bx24 — иконки Битри
 ## Подключение
 
 - npm: \`@bxshefby/icons-json\` (коллекция Iconify JSON и поиск \`createSearch\`), \`@bxshefby/icons-svg\` (файлы SVG), \`@bxshefby/icons-migrate\` (переход с \`@bitrix24/b24icons-vue\`)
-- Nuxt: \`icon: { customCollections: [icons] }\` из \`@bxshefby/icons-json\`; b24-ui (`@bxshefby/b24ui-nuxt` 2.17+) — строки в пропах, коллекция подключена модулем
+- Nuxt: \`icon: { customCollections: [icons] }\` из \`@bxshefby/icons-json\`; b24-ui (\`@bxshefby/b24ui-nuxt\` 2.17+) — строки в пропах, коллекция подключена модулем
 - Vue / React: \`addCollection(icons)\` из \`@iconify/vue\` / \`@iconify/react\`
 - Переход со старой библиотеки: \`npx @bxshefby/icons-migrate src\` (отчёт), затем \`--write\`; README: https://github.com/bx-shef/b24-icons#readme
 
