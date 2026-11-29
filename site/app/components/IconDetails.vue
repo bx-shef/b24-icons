@@ -59,7 +59,7 @@ const downloadHref = computed(() => props.name ? `data:image/svg+xml;charset=utf
           </B24FieldGroup>
           <label class="flex items-center gap-2">
             Цвет
-            <input v-model="color" type="color" class="size-7 rounded cursor-pointer bg-transparent" aria-label="Цвет иконки">
+            <input :value="color || '#1f2329'" type="color" class="size-7 rounded cursor-pointer bg-transparent" aria-label="Цвет иконки" @input="color = ($event.target as HTMLInputElement).value">
           </label>
           <label class="flex items-center gap-2">
             Размер

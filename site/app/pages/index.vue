@@ -5,6 +5,7 @@ import { refDebounced, useIntersectionObserver } from '@vueuse/core'
 import { strToU8, zipSync } from 'fflate'
 
 const router = useRouter()
+const route = useRoute()
 const toast = useToast()
 const { state, find, svg, svgFile, snippet } = useCatalog()
 const config = useRuntimeConfig()
@@ -42,19 +43,28 @@ onMounted(() => {
   openName.value = p.get('icon') ?? ''
 })
 
-watch([query, set, theme, openName], syncUrl)
-function syncUrl(force = false) {
+watch([query, set, theme], () => syncUrl())
+// Открытие панели иконки — новая запись истории: «назад» закрывает панель, а не уводит со страницы (#46)
+watch(openName, (name, prev) => syncUrl(false, !!name && !prev))
+watch(() => route.query.icon, (icon) => {
+  const name = typeof icon === 'string' ? icon : ''
+  if (name !== openName.value) openName.value = name
+})
+function syncUrl(force = false, push = false) {
   const q: Record<string, string> = {}
   if (query.value) q.q = query.value
   if (set.value) q.set = set.value
   if (theme.value) q.theme = theme.value
   if (openName.value) q.icon = openName.value
   if (force && Object.keys(q).length) history.replaceState(history.state, '', router.resolve({ path: '/', query: q }).href)
+  else if (push) router.push({ query: q })
   else router.replace({ query: q })
 }
 
 // ---- copy format and preview size: per-viewer, kept in localStorage ----
 const format = ref<CopyFormat>('nuxt')
+// на телефоне набор, формат, размер и выбор нескольких — под кнопкой, чтобы поиск и сетка были на первом экране
+const showOptions = ref(false)
 const iconSize = ref(32)
 onMounted(() => {
   try {
@@ -234,7 +244,7 @@ function onGridKey(e: KeyboardEvent) {
       </div>
       <nav v-if="summary?.popular.length" aria-label="Популярные иконки" class="mt-6 text-sm text-(--tai-text-2) flex flex-wrap gap-x-3 gap-y-1">
         <span>Часто ищут:</span>
-        <a v-for="name in summary.popular" :key="name" :href="`/icons/${name}`" class="vsk-link font-mono text-xs">{{ name }}</a>
+        <a v-for="(name, i) in summary.popular" :key="name" :href="`/icons/${name}`" class="vsk-link font-mono text-xs inline-block py-1" :class="i >= 8 ? 'max-sm:hidden' : ''">{{ name }}</a>
         <a href="/icons/" class="vsk-link">все иконки списком →</a>
       </nav>
     </B24Container>
@@ -255,6 +265,15 @@ function onGridKey(e: KeyboardEvent) {
             <B24Kbd value="/" class="hidden sm:inline-flex" />
           </template>
         </B24Input>
+        <B24Button
+          class="sm:hidden"
+          color="air-tertiary"
+          :label="showOptions ? 'Скрыть настройки' : 'Набор, формат, размер'"
+          :aria-expanded="showOptions"
+          aria-controls="catalog-options"
+          @click="showOptions = !showOptions"
+        />
+        <div id="catalog-options" class="flex-wrap gap-2 items-center w-full sm:w-auto" :class="showOptions ? 'flex' : 'hidden sm:flex'">
         <B24Select v-model="setModel" :items="setItems" class="w-full sm:w-52" aria-label="Набор" />
         <B24Select
           v-model="format"
@@ -272,6 +291,7 @@ function onGridKey(e: KeyboardEvent) {
           Размер
           <input v-model.number="iconSize" type="range" min="16" max="64" step="4" class="w-24 accent-(--tai-accent)">
         </label>
+        </div>
       </B24Container>
     </div>
 
@@ -299,7 +319,8 @@ function onGridKey(e: KeyboardEvent) {
         </div>
       </nav>
 
-      <section aria-live="polite" class="min-w-0">
+      <!-- высота под сетку до загрузки коллекции: иначе подвал виден и потом уезжает вниз (CLS, #46) -->
+      <section aria-live="polite" class="min-w-0 min-h-screen">
         <div class="lg:hidden mb-3">
           <B24Select
             v-model="themeModel"
@@ -333,7 +354,6 @@ function onGridKey(e: KeyboardEvent) {
             :data-name="nameFor(group)"
             tabindex="0"
             role="button"
-            :aria-label="selecting ? `${nameFor(group)}: выбрать` : `${nameFor(group)}: копировать`"
             :aria-pressed="selecting ? selected.includes(nameFor(group)) : undefined"
             :class="selecting && selected.includes(nameFor(group)) ? 'ring-2 ring-(--tai-accent) border-(--tai-accent) bg-black/5 dark:bg-white/10' : ''"
             class="group relative flex flex-col items-center gap-2 rounded-lg border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 hover:border-(--tai-accent) focus-visible:outline-2 px-2 pt-4 pb-2 cursor-pointer text-[#1b1a22] dark:text-white transition-colors"
@@ -351,6 +371,8 @@ function onGridKey(e: KeyboardEvent) {
             <span class="text-[10px] text-(--tai-text-2) opacity-70 text-center">
               {{ SET_TITLES[setOf(nameFor(group), group)] ?? '' }}<template v-if="group.variants.length > 1"> · {{ variantsLabel(group.variants.length) }}</template>
             </span>
+            <!-- имя для чтения с экрана — из видимого текста карточки и действия (WCAG 2.5.3) -->
+            <span class="sr-only">: {{ nameFor(group) }}, {{ selecting ? 'выбрать' : 'копировать' }}</span>
             <button
               type="button"
               class="absolute top-0.5 end-0.5 size-8 sm:size-6 rounded-md text-sm sm:text-xs text-(--tai-text-2) hover:text-[#1b1a22] dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/15 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 focus-visible:opacity-100"
