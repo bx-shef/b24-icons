@@ -82,15 +82,16 @@ jobs:
           # список всех иконок и llms.txt (#46); главная без JS — с числом иконок и ссылками на страницы иконок
           check 200 localhost:8080/icons/
           check 200 localhost:8080/llms.txt
+          check 200 localhost:8080/ai
           grep -q 'иконок коллекции' index.html && grep -q 'href="/icons/outline-check-l"' index.html || { echo "::error::главная без числа иконок или ссылок в HTML"; exit 1; }
           if [ -n "$SITE_URL" ]; then
             # выкладка с SITE_STRICT=1 без адреса не собирается; здесь (PR) — проверяем, что адрес дошёл до страниц
             grep -q 'rel="canonical"' index.html || { echo "::error::SITE_URL / DOCS_SITE_URL не разобран — нет canonical"; exit 1; }
             [ "$(grep -o 'rel="canonical"' detail.html | wc -l)" = 1 ] || { echo "::error::на странице иконки не один canonical"; exit 1; }
             grep -q 'rel="canonical" href="[^"]*/icons/outline-check-l"' detail.html || { echo "::error::canonical страницы иконки не её адрес"; exit 1; }
-            # sitemap: главная, список и каждая видимая иконка — и ничего больше (скрытых нет)
+            # sitemap: главная, список, «Для AI» и каждая видимая иконка — и ничего больше (скрытых нет)
             curl -fs -o sitemap.xml localhost:8080/sitemap.xml
-            expected=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(2 + sum(1 for i in d["icons"].values() if not i.get("hidden")))' icons.json)
+            expected=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(3 + sum(1 for i in d["icons"].values() if not i.get("hidden")))' icons.json)
             [ "$(grep -o '<url>' sitemap.xml | wc -l)" = "$expected" ] || { echo "::error::в sitemap не $expected адресов"; exit 1; }
           fi
           # номер Метрики, вшитый при сборке, дошёл до страницы (runtimeConfig в разметке)

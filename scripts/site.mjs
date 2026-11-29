@@ -69,7 +69,7 @@ await fs.rm(OUT, { recursive: true, force: true })
 await fs.cp(resolve(SITE, '.output/public'), OUT, { recursive: true })
 if (SITE_URL) {
   // главная и страница каждой видимой иконки (/icons/<имя>, bx-shef/b24-icons#20)
-  const pages = ['/', '/icons/', ...Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).map(n => `/icons/${n}`)]
+  const pages = ['/', '/icons/', '/ai', ...Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).map(n => `/icons/${n}`)]
   const urls = pages.map(p => `<url><loc>${SITE_URL}${p}</loc></url>`).join('\n')
   await fs.writeFile(resolve(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
   await fs.writeFile(resolve(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`)
@@ -91,7 +91,7 @@ await fs.writeFile(resolve(OUT, 'llms.txt'), `# bx24 — иконки Битри
 
 ## Поиск иконки
 
-- Каталог: ${base}/ ; все иконки списком: ${base}/icons/
+- Каталог: ${base}/ ; все иконки списком: ${base}/icons/ ; для AI-агентов: ${base}/ai
 - Страница иконки: ${base}/icons/<набор>-<имя> (SVG, варианты, примеры кода)
 - MCP (поиск по-русски, по-английски и по старому имени компонента): https://b24-ui.bx-shef.by/mcp/ — инструменты \`b24-ui-search-icons\`, \`b24-ui-get-icon\`
 
