@@ -1,3 +1,9 @@
 packages:
   - packages/*
   - site
+
+overrides:
+  # GHSA-g3hv-75wg-m249 (minimatch < 11.0.1, ReDoS), алерт Dependabot #3, issue #42.
+  # archiver 8 тянет readdir-glob 3 -> minimatch 10.2.6; readdir-glob 4 берёт minimatch ^11.
+  # Снять, когда archiver (через nitropack) сам зависит от readdir-glob ^4.
+  readdir-glob: ^4.0.0
