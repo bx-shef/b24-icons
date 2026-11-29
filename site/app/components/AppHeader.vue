@@ -24,6 +24,7 @@ const items = RESOURCES.map(r => ({
     </template>
 
     <template #right>
+      <B24Button to="/ai" color="air-tertiary" size="sm" label="Для AI" />
       <B24DropdownMenu :items="items" :content="{ align: 'end' }">
         <B24Button color="air-tertiary" size="sm" label="Ресурсы" use-dropdown />
       </B24DropdownMenu>
