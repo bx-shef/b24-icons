@@ -116,6 +116,8 @@ Also check:
 
 1. Remove `@bitrix24/b24icons-vue` / `@bitrix24/b24icons-nuxt` once nothing imports them: `pnpm remove @bitrix24/b24icons-vue` (or `npm rm …`).
 2. Run the project's build, typecheck, lint and tests; open a page with icons and check that they render (a missing icon is an empty box and a warning in dev).
+   - **Content-Security-Policy.** `@nuxt/icon` (Nuxt, Nuxt UI, b24-ui) draws string icons by default as a CSS mask from a `data:` SVG. If the site sends a CSP whose `img-src` has no `data:`, every icon is empty after the migration although the build, types and markup are fine; the browser console shows «Loading the image 'data:image/svg+xml…' violates … img-src». Fix: add `data:` to `img-src`, or render inline SVG with `icon: { mode: 'svg' }` in `nuxt.config.ts`. Check the CSP in `nuxt.config`, server middleware, `nginx.conf` / headers of the hosting.
+   - If the project pins `reka-ui`, align it with the version b24-ui depends on, or two copies end up in the bundle.
 3. In the summary, list the files changed and every `manual:` item and how it was resolved.
 
 Do not rename icons yourself: if an icon is missing from the map, report it instead of guessing.
