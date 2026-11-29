@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/bx-shef/b24-icons/compare/v0.4.0...v0.4.1) (2026-11-29)
+
+
+### Документация
+
+* **migrate:** CSP — img-src без data: оставляет строковые иконки пустыми; совет из перевода b24-js-sdk ([#63](https://github.com/bx-shef/b24-icons/issues/63)) ([7c35275](https://github.com/bx-shef/b24-icons/commit/7c35275b1d6b75e91e155adc6df5e019c2a413bf))
+
 ## [0.4.0](https://github.com/bx-shef/b24-icons/compare/v0.3.0...v0.4.0) (2026-11-29)
 
 
