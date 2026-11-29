@@ -11,8 +11,7 @@ export default defineNuxtConfig({
 })
 
 // <UIcon name="i-bx24-outline-check-l" />
-// b24-ui: icon="i-bx24-…" — с bx-shef/b24-ui#69 (версия выйдет),
-// пока — компонент из @bitrix24/b24icons-vue (имя — на странице иконки)`
+// b24-ui 2.17+: коллекция уже подключена, <B24Button icon="i-bx24-outline-check-l" />`
   },
   {
     label: 'Vue',
