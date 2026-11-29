@@ -76,6 +76,7 @@ useHead({
         <div class="mt-4 flex flex-wrap gap-2">
           <B24Button :to="download" :download="`${name}.svg`" color="air-secondary" label="Скачать SVG" />
           <B24Button :to="`/?icon=${name}`" color="air-tertiary" label="Открыть в каталоге" />
+          <B24Button :to="askAiUrl(name)" target="_blank" color="air-tertiary" label="Спросить AI" />
         </div>
 
         <div v-if="icon.group && icon.group.variants.length > 1" class="mt-6">
