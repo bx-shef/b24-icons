@@ -35,6 +35,16 @@ const PREFIX = flag('--prefix', 'i-bx24-')
 const NAME_PROP = flag('--name-prop', 'name')
 const paths = args.filter(a => !a.startsWith('--'))
 
+/** Escapes every regular-expression metacharacter, for values that are built into a `RegExp`. */
+const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+// `--component` becomes a tag name and goes into regular expressions; a flag without a value
+// would arrive as `undefined`. Only a JavaScript identifier is a component name.
+if (typeof COMPONENT !== 'string' || !/^[A-Za-z_$][\w$]*$/.test(COMPONENT)) {
+  console.error(`--component: ${JSON.stringify(COMPONENT)} is not a component name (letters, digits, _ and $; it cannot start with a digit)`)
+  process.exit(2)
+}
+
 const toName = target => PREFIX + target.split(':')[1]
 
 if (paths[0] === 'lookup') {
@@ -101,7 +111,7 @@ function migrate(source) {
 
   let count = 0
   for (const [local, name] of found) {
-    const id = local.replace(/\$/g, '\\$')
+    const id = escapeRegExp(local)
     // render functions: h(X, …) would become h('name', …), which renders nothing
     if (new RegExp(`\\bh\\(\\s*${id}(?![\\w$])`).test(out)) {
       manual.push(`h(${local}, …) in a render function: write h(${COMPONENT}, { ${NAME_PROP}: '${name}', … }) and import ${COMPONENT}`)
@@ -142,7 +152,7 @@ function migrate(source) {
   if (count && /<component\b[^>]*:is=/.test(out)) {
     manual.push(`<component :is="…"> may now get icon strings: render them with <${COMPONENT} :${NAME_PROP}="…">`)
   }
-  if (out.includes(`<${COMPONENT} `) && !new RegExp(`\\b${COMPONENT}\\b`).test(source)) {
+  if (out.includes(`<${COMPONENT} `) && !new RegExp(`\\b${escapeRegExp(COMPONENT)}\\b`).test(source)) {
     manual.push(`uses <${COMPONENT}>: make sure it is available (Nuxt: auto-import; plain Vue: import { Icon } from '@iconify/vue')`)
   }
   manual.push(...leftovers(out))
@@ -166,7 +176,7 @@ for (const root of paths.length ? paths : ['.']) {
       files++
       changes += count
       // the icon went to a prop or an object field (icon="i-bx24-...", icon: 'i-bx24-...'), not to a tag
-      const p = PREFIX.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      const p = escapeRegExp(PREFIX)
       propIcons += (out.match(new RegExp(`[\\w-]+="${p}|\\w+: '${p}`, 'g')) ?? []).length
       if (WRITE) fs.writeFileSync(file, out)
     }
