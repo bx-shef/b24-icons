@@ -65,7 +65,7 @@ useHead({
 
     <div class="mt-6 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-6">
       <div>
-        <div class="rounded-xl flex items-center justify-center h-64" :class="`bx-bg-${bg}`">
+        <div class="rounded-xl flex items-center justify-center h-64 ring-1 ring-inset ring-black/10 dark:ring-white/15" :class="`bx-bg-${bg}`">
           <span class="size-32 [&>svg]:size-full" v-html="icon.svg" />
         </div>
         <B24FieldGroup size="xs" class="mt-3">
@@ -98,7 +98,7 @@ useHead({
         <div v-for="row in rows" :key="row.label" class="space-y-1 min-w-0">
           <p class="text-xs text-(--tai-text-2)">{{ row.label }}</p>
           <div class="flex flex-col sm:flex-row gap-2 min-w-0">
-            <code class="flex-1 min-w-0 max-h-32 overflow-auto whitespace-pre-wrap break-all rounded-md bg-black/5 dark:bg-white/10 px-3 py-2 text-xs font-mono">{{ row.text }}</code>
+            <code class="flex-1 min-w-0 max-h-32 overflow-auto whitespace-pre-wrap break-all rounded-md bg-black/5 dark:bg-white/[0.08] ring-1 ring-inset ring-black/5 dark:ring-white/10 px-3 py-2 text-xs font-mono text-[#1b1a22] dark:text-[#e6e8eb]">{{ row.text }}</code>
             <B24Button size="sm" color="air-secondary-accent" label="Копировать" @click="copy(row.text)" />
           </div>
         </div>

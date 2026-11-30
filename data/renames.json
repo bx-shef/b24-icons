@@ -1457,6 +1457,13 @@
       "from": "git-hub",
       "to": "github",
       "reason": "typo"
+    },
+    {
+      "set": "social",
+      "from": "cloud-sifre",
+      "to": "cloud-password",
+      "reason": "sifre — «пароль» по-турецки (#6)",
+      "alias": true
     }
   ],
   "drops": [

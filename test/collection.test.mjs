@@ -48,3 +48,16 @@ test('animated icons keep transform-origin, so rotation stays centered', () => {
   assert.ok(rotating.length >= 3, 'expected animated icons with rotation')
   for (const [name, icon] of rotating) assert.match(icon.body, /transform-origin/, name)
 })
+
+test('renamed after publication: the old name stays an alias, hidden from search (#6)', () => {
+  const renames = read('../data/renames.json').renames.filter(r => r.alias)
+  assert.ok(renames.length > 0)
+  const search = read('../packages/icons-json/search.json')
+  const searchable = new Set(search.groups.flatMap(g => g.variants.map(v => v.name)))
+  for (const r of renames) {
+    const from = `${r.set}-${r.from}`, to = `${r.set}-${r.to}`
+    assert.equal(icons.aliases?.[from]?.parent, to, from)
+    assert.ok(getIconData(icons, from), `${from} renders`)
+    assert.ok(!searchable.has(from), `${from} is not in search`)
+  }
+})

@@ -151,6 +151,15 @@ async function main() {
       else iconSet.toggleCategory(name, title, true)
     }
   }
+  // Переименования после публикации (renames.json, alias: true): старое имя остаётся алиасом Iconify,
+  // чтобы `i-bx24-<старое>` у пользователей не сломалось; в каталоге и поиске алиаса нет.
+  const renames = await readJson(resolve(DATA_DIR, 'renames.json'), { renames: [] })
+  for (const r of renames.renames.filter(r => r.alias)) {
+    const from = `${r.set}-${r.from}`, to = `${r.set}-${r.to}`
+    if (!iconSet.exists(to)) errors.push(`renames: alias ${from} → missing icon ${to}`)
+    else if (iconSet.exists(from)) errors.push(`renames: alias ${from} clashes with an icon`)
+    else iconSet.setAlias(from, to)
+  }
   for (const name of catalog.hidden ?? []) {
     const item = iconSet.entries[name]
     if (!item) warnings.push(`catalog: hidden references missing icon ${name}`)

@@ -2300,6 +2300,20 @@
     "character",
     "publication"
   ],
+  "cloud-password": [
+    "password",
+    "пароль",
+    "облако",
+    "шифр",
+    "хранилище",
+    "шифрование",
+    "сервис",
+    "storage",
+    "cipher",
+    "saas",
+    "encryption",
+    "online"
+  ],
   "cloud-pause": [
     "облако",
     "пауза",
@@ -2310,18 +2324,6 @@
     "stop",
     "saas",
     "hold",
-    "online"
-  ],
-  "cloud-sifre": [
-    "облако",
-    "шифр",
-    "хранилище",
-    "шифрование",
-    "сервис",
-    "storage",
-    "cipher",
-    "saas",
-    "encryption",
     "online"
   ],
   "cloud-sso": [
