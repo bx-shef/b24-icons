@@ -44,7 +44,7 @@ const downloadHref = computed(() => props.name ? `data:image/svg+xml;charset=utf
     <template #body>
       <div v-if="group && variant" class="space-y-5">
         <div
-          class="rounded-xl flex items-center justify-center h-48"
+          class="rounded-xl flex items-center justify-center h-48 ring-1 ring-inset ring-black/10 dark:ring-white/15"
           :class="`bx-bg-${bg}`"
           :style="color ? { color } : {}"
         >
@@ -57,11 +57,11 @@ const downloadHref = computed(() => props.name ? `data:image/svg+xml;charset=utf
             <B24Button label="Светлый" :color="bg === 'light' ? 'air-primary' : 'air-tertiary'" @click="bg = 'light'" />
             <B24Button label="Шахматка" :color="bg === 'checker' ? 'air-primary' : 'air-tertiary'" @click="bg = 'checker'" />
           </B24FieldGroup>
-          <label class="flex items-center gap-2">
+          <label class="flex items-center gap-2 text-[#1b1a22] dark:text-[#e6e8eb]">
             Цвет
-            <input :value="color || '#1f2329'" type="color" class="size-7 rounded cursor-pointer bg-transparent" aria-label="Цвет иконки" @input="color = ($event.target as HTMLInputElement).value">
+            <input :value="color || (bg === 'dark' ? '#e6e8eb' : '#1f2329')" type="color" class="size-7 rounded cursor-pointer bg-transparent ring-1 ring-black/15 dark:ring-white/25" aria-label="Цвет иконки" @input="color = ($event.target as HTMLInputElement).value">
           </label>
-          <label class="flex items-center gap-2">
+          <label class="flex items-center gap-2 text-[#1b1a22] dark:text-[#e6e8eb]">
             Размер
             <input v-model.number="previewSize" type="range" min="16" max="160" step="8" class="w-28">
           </label>
@@ -96,9 +96,9 @@ const downloadHref = computed(() => props.name ? `data:image/svg+xml;charset=utf
 
         <div class="space-y-2">
           <div v-for="row in rows" :key="row.value" class="space-y-1">
-            <p class="text-xs opacity-70">{{ row.label }}</p>
+            <p class="text-xs text-(--tai-text-2)">{{ row.label }}</p>
             <div class="flex flex-col sm:flex-row gap-2 min-w-0">
-              <code class="flex-1 min-w-0 max-h-32 overflow-auto whitespace-pre-wrap break-all rounded-md bg-black/5 dark:bg-white/10 px-3 py-2 text-xs font-mono">{{ row.text }}</code>
+              <code class="flex-1 min-w-0 max-h-32 overflow-auto whitespace-pre-wrap break-all rounded-md bg-black/5 dark:bg-white/[0.08] ring-1 ring-inset ring-black/5 dark:ring-white/10 px-3 py-2 text-xs font-mono text-[#1b1a22] dark:text-[#e6e8eb]">{{ row.text }}</code>
               <B24Button size="sm" color="air-secondary-accent" label="Копировать" @click="emit('copy', name, row.value)" />
             </div>
           </div>
