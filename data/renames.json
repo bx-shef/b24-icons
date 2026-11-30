@@ -1464,6 +1464,13 @@
       "to": "cloud-password",
       "reason": "sifre — «пароль» по-турецки (#6)",
       "alias": true
+    },
+    {
+      "set": "outline",
+      "from": "size-w-l",
+      "to": "dimensions",
+      "reason": "смысл неясен: ширина и высота — «размеры» (#6)",
+      "alias": true
     }
   ],
   "drops": [

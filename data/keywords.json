@@ -3525,6 +3525,18 @@
     "numeric",
     "digits"
   ],
+  "dimensions": [
+    "ширина",
+    "размер",
+    "изменить размер",
+    "width",
+    "resize",
+    "dimension",
+    "высота",
+    "height",
+    "dimensions",
+    "размеры"
+  ],
   "directline": [
     "прямая линия",
     "открытая линия",
@@ -9960,14 +9972,6 @@
     "магазины",
     "websites",
     "shops"
-  ],
-  "size-w": [
-    "ширина",
-    "размер",
-    "изменить размер",
-    "width",
-    "resize",
-    "dimension"
   ],
   "skype": [
     "скайп",
