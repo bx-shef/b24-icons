@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.2](https://github.com/bx-shef/b24-icons/compare/v0.4.1...v0.4.2) (2026-11-30)
+
+
+### Исправления
+
+* editor-paragraph-background-colour → editor-paragraph-background-color (старое имя — алиас) ([#70](https://github.com/bx-shef/b24-icons/issues/70)) ([ea811d4](https://github.com/bx-shef/b24-icons/commit/ea811d49f5a37b472571e2a1707eaf00a2e9832b))
+* outline-size-w-l → outline-dimensions (старое имя — алиас) ([#68](https://github.com/bx-shef/b24-icons/issues/68)) ([d0df7c6](https://github.com/bx-shef/b24-icons/commit/d0df7c62ba4a48ff4c6c43da6ee85ea23d4cb5d5))
+* social-cloud-sifre → social-cloud-password (старое имя — алиас); тёмная тема панели иконки ([#66](https://github.com/bx-shef/b24-icons/issues/66)) ([a21206a](https://github.com/bx-shef/b24-icons/commit/a21206abd48aeb19d6725138c1f733f32e354572))
+* набор button — убрать суффиксы -black/-dark у 55 иконок (старые имена — алиасы) ([#69](https://github.com/bx-shef/b24-icons/issues/69)) ([593fe48](https://github.com/bx-shef/b24-icons/commit/593fe48ed6f2155766e2dede54b004b447849c7e))
+* скрыть иллюстрации specialized (кроме spinner); признак hidden действительно попадает в icons.json ([#71](https://github.com/bx-shef/b24-icons/issues/71)) ([c67f4e6](https://github.com/bx-shef/b24-icons/commit/c67f4e64b11b8ea5201952503366fdfaabc0fd4a))
+
 ## [0.4.1](https://github.com/bx-shef/b24-icons/compare/v0.4.0...v0.4.1) (2026-11-29)
 
 
