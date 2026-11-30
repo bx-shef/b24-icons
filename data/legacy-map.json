@@ -1528,7 +1528,7 @@
   "editor/NumberedListIcon": "bx24:editor-numbered-list",
   "editor/PaintBucketFormattingIcon": "bx24:editor-paint-bucket-formatting",
   "editor/PaintBucketIcon": "bx24:editor-paint-bucket",
-  "editor/ParagraphBackgroundColourIcon": "bx24:editor-paragraph-background-colour",
+  "editor/ParagraphBackgroundColourIcon": "bx24:editor-paragraph-background-color",
   "editor/PrintIcon": "bx24:editor-print",
   "editor/RedoIcon": "bx24:editor-redo",
   "editor/RemoveFontsizeIcon": "bx24:editor-remove-fontsize",

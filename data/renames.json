@@ -1856,6 +1856,13 @@
       "to": "unfollow",
       "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
       "alias": true
+    },
+    {
+      "set": "editor",
+      "from": "paragraph-background-colour",
+      "to": "paragraph-background-color",
+      "reason": "американское написание, как в остальной коллекции и CSS (#6)",
+      "alias": true
     }
   ],
   "drops": [
