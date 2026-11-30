@@ -73,7 +73,7 @@
     "new",
     "plus"
   ],
-  "add-folder-black": [
+  "add-folder": [
     "добавить",
     "папка",
     "создать",
@@ -369,14 +369,6 @@
     "notice",
     "attention"
   ],
-  "alert-black": [
-    "уведомление",
-    "тревога",
-    "предупреждение",
-    "warning",
-    "notice",
-    "attention"
-  ],
   "alice": [
     "алиса",
     "яндекс алиса",
@@ -437,7 +429,7 @@
     "google",
     "robot"
   ],
-  "angle-down-black": [
+  "angle-down": [
     "угол",
     "вниз",
     "уголок",
@@ -448,7 +440,7 @@
     "caret",
     "lower"
   ],
-  "angle-up-black": [
+  "angle-up": [
     "угол",
     "вверх",
     "уголок",
@@ -506,7 +498,7 @@
     "electronics",
     "iot"
   ],
-  "arrow-back-dark": [
+  "arrow-back": [
     "стрелка",
     "назад",
     "направление",
@@ -737,6 +729,13 @@
     "logo",
     "crm"
   ],
+  "back": [
+    "назад",
+    "вернуться",
+    "возврат",
+    "return",
+    "previous"
+  ],
   "back-10": [
     "назад",
     "вернуться",
@@ -745,13 +744,6 @@
     "previous"
   ],
   "back-15": [
-    "назад",
-    "вернуться",
-    "возврат",
-    "return",
-    "previous"
-  ],
-  "back-black": [
     "назад",
     "вернуться",
     "возврат",
@@ -789,6 +781,14 @@
     "code",
     "ean"
   ],
+  "battery": [
+    "батарея",
+    "заряд",
+    "аккумулятор",
+    "charge",
+    "power",
+    "energy"
+  ],
   "battery-1-stick": [
     "батарея",
     "полоска",
@@ -811,14 +811,6 @@
     "bars",
     "power",
     "levels",
-    "energy"
-  ],
-  "battery-black": [
-    "батарея",
-    "заряд",
-    "аккумулятор",
-    "charge",
-    "power",
     "energy"
   ],
   "battery-no-charge": [
@@ -1115,7 +1107,7 @@
     "time",
     "watch"
   ],
-  "btn-icon-copy-dark": [
+  "btn-icon-copy": [
     "кнопка",
     "иконка",
     "копировать",
@@ -1128,7 +1120,7 @@
     "pictogram",
     "clone"
   ],
-  "btn-icon-funnel-black": [
+  "btn-icon-funnel": [
     "кнопка",
     "иконка",
     "воронка",
@@ -1229,14 +1221,7 @@
     "workflow",
     "automation"
   ],
-  "business-process-black": [
-    "бп",
-    "бизнес-процесс",
-    "автоматизация",
-    "workflow",
-    "automation"
-  ],
-  "business-process-confirm-black": [
+  "business-process-confirm": [
     "бп",
     "подтвердить",
     "бизнес-процесс",
@@ -1284,7 +1269,7 @@
     "phases",
     "automation"
   ],
-  "business-process-warning-black": [
+  "business-process-warning": [
     "бп",
     "предупреждение",
     "бизнес-процесс",
@@ -1547,14 +1532,6 @@
     "webcam",
     "shoot"
   ],
-  "camera-black": [
-    "камера",
-    "фото",
-    "съемка",
-    "photo",
-    "webcam",
-    "shoot"
-  ],
   "camera-off": [
     "камера",
     "выключить",
@@ -1576,7 +1553,7 @@
     "promo",
     "mailing"
   ],
-  "cancel-dark": [
+  "cancel": [
     "отмена",
     "отменить",
     "abort",
@@ -1708,7 +1685,7 @@
     "switch",
     "sort"
   ],
-  "chat-1": [
+  "chat": [
     "чат",
     "переписка",
     "диалог",
@@ -1716,7 +1693,7 @@
     "messenger",
     "dialog"
   ],
-  "chat-black": [
+  "chat-1": [
     "чат",
     "переписка",
     "диалог",
@@ -2220,14 +2197,6 @@
     "saas",
     "online"
   ],
-  "cloud-black": [
-    "облако",
-    "хранилище",
-    "сервис",
-    "storage",
-    "saas",
-    "online"
-  ],
   "cloud-clock": [
     "облако",
     "часы",
@@ -2711,7 +2680,7 @@
     "loan",
     "bank card"
   ],
-  "crit-battery-black": [
+  "crit-battery": [
     "критический",
     "батарея",
     "критичный",
@@ -3334,7 +3303,7 @@
     "entry",
     "transport"
   ],
-  "demo-black": [
+  "demo": [
     "демо",
     "показ",
     "demonstration",
@@ -3557,14 +3526,6 @@
     "storage",
     "files"
   ],
-  "disk-dark": [
-    "диск",
-    "хранилище",
-    "файлы",
-    "drive",
-    "storage",
-    "files"
-  ],
   "disk-shared": [
     "диск",
     "общий",
@@ -3676,7 +3637,7 @@
     "charity",
     "gift"
   ],
-  "done-dark": [
+  "done": [
     "готово",
     "выполнено",
     "complete",
@@ -3703,12 +3664,6 @@
     "secrets"
   ],
   "dots": [
-    "точки",
-    "многоточие",
-    "more",
-    "ellipsis"
-  ],
-  "dots-black": [
     "точки",
     "многоточие",
     "more",
@@ -3789,13 +3744,6 @@
     "import"
   ],
   "download-3": [
-    "скачать",
-    "загрузить",
-    "загрузка",
-    "save",
-    "import"
-  ],
-  "download-black": [
     "скачать",
     "загрузить",
     "загрузка",
@@ -3940,14 +3888,6 @@
     "planet"
   ],
   "edit": [
-    "редактировать",
-    "изменить",
-    "правка",
-    "change",
-    "modify",
-    "pencil"
-  ],
-  "edit-black": [
     "редактировать",
     "изменить",
     "правка",
@@ -4201,7 +4141,7 @@
     "specialist",
     "offerings"
   ],
-  "eye-closed-black": [
+  "eye-closed": [
     "глаз",
     "закрытый",
     "просмотр",
@@ -4211,7 +4151,7 @@
     "see",
     "visible"
   ],
-  "eye-opened-black": [
+  "eye-opened": [
     "глаз",
     "открытый",
     "просмотр",
@@ -4807,7 +4747,7 @@
     "каталоги",
     "directories"
   ],
-  "follow-black": [
+  "follow": [
     "следить",
     "подписаться",
     "watch",
@@ -4892,13 +4832,6 @@
     "send"
   ],
   "forward-3": [
-    "вперед",
-    "переслать",
-    "next",
-    "fast forward",
-    "send"
-  ],
-  "forward-dark": [
     "вперед",
     "переслать",
     "next",
@@ -5182,7 +5115,7 @@
     "chat",
     "microsoft"
   ],
-  "half-battery-black": [
+  "half-battery": [
     "половина",
     "батарея",
     "наполовину",
@@ -5245,14 +5178,6 @@
     "favorite"
   ],
   "help": [
-    "помощь",
-    "справка",
-    "поддержка",
-    "support",
-    "faq",
-    "question"
-  ],
-  "help-black": [
     "помощь",
     "справка",
     "поддержка",
@@ -5460,14 +5385,6 @@
     "details"
   ],
   "info-1": [
-    "информация",
-    "справка",
-    "инфо",
-    "information",
-    "about",
-    "details"
-  ],
-  "info-black": [
     "информация",
     "справка",
     "инфо",
@@ -6039,12 +5956,6 @@
     "gpt",
     "neural"
   ],
-  "list-black": [
-    "список",
-    "перечень",
-    "items",
-    "menu"
-  ],
   "list-blk": [
     "список",
     "перечень",
@@ -6202,14 +6113,6 @@
     "private",
     "password"
   ],
-  "lock-dark": [
-    "замок",
-    "блокировка",
-    "закрыть",
-    "secure",
-    "private",
-    "password"
-  ],
   "log-in": [
     "вход",
     "войти",
@@ -6248,17 +6151,6 @@
     "mac"
   ],
   "low-battery": [
-    "низкий",
-    "батарея",
-    "малый",
-    "заряд",
-    "аккумулятор",
-    "small",
-    "charge",
-    "power",
-    "energy"
-  ],
-  "low-battery-black": [
     "низкий",
     "батарея",
     "малый",
@@ -6310,14 +6202,6 @@
     "e-mail"
   ],
   "mail-2": [
-    "почта",
-    "письмо",
-    "email",
-    "envelope",
-    "message",
-    "e-mail"
-  ],
-  "mail-black": [
     "почта",
     "письмо",
     "email",
@@ -7090,7 +6974,7 @@
     "forward",
     "continue"
   ],
-  "no-battery-black": [
+  "no-battery": [
     "нет",
     "батарея",
     "без",
@@ -7596,7 +7480,7 @@
     "10",
     "box"
   ],
-  "page-black": [
+  "page": [
     "страница",
     "лист",
     "sheet",
@@ -7680,12 +7564,6 @@
     "way"
   ],
   "pause": [
-    "пауза",
-    "приостановить",
-    "stop",
-    "hold"
-  ],
-  "pause-black": [
     "пауза",
     "приостановить",
     "stop",
@@ -8262,7 +8140,7 @@
     "failed",
     "missed"
   ],
-  "phone-call-black": [
+  "phone-call": [
     "телефон",
     "звонок",
     "позвонить",
@@ -8274,18 +8152,6 @@
     "ring"
   ],
   "phone-down": [
-    "телефон",
-    "вниз",
-    "звонок",
-    "нижний",
-    "трубка",
-    "call",
-    "bottom",
-    "mobile",
-    "lower",
-    "handset"
-  ],
-  "phone-down-black": [
     "телефон",
     "вниз",
     "звонок",
@@ -8314,18 +8180,6 @@
     "dial"
   ],
   "phone-up": [
-    "телефон",
-    "вверх",
-    "звонок",
-    "верхний",
-    "трубка",
-    "call",
-    "top",
-    "mobile",
-    "raise",
-    "handset"
-  ],
-  "phone-up-black": [
     "телефон",
     "вверх",
     "звонок",
@@ -8406,7 +8260,7 @@
     "conference",
     "scale"
   ],
-  "plan-black": [
+  "plan": [
     "план",
     "тариф",
     "schedule",
@@ -8435,14 +8289,6 @@
     "cards"
   ],
   "play": [
-    "играть",
-    "запустить",
-    "воспроизвести",
-    "start",
-    "run",
-    "video"
-  ],
-  "play-black": [
     "играть",
     "запустить",
     "воспроизвести",
@@ -8533,14 +8379,6 @@
     "derive",
     "duplicate"
   ],
-  "plus-black": [
-    "плюс",
-    "добавить",
-    "создать",
-    "add",
-    "new",
-    "create"
-  ],
   "plus-in-circle": [
     "плюс",
     "добавить",
@@ -8630,9 +8468,6 @@
     "принтер",
     "printer",
     "output"
-  ],
-  "print-black": [
-    "печать"
   ],
   "printer": [
     "принтер",
@@ -8833,6 +8668,12 @@
     "script",
     "snake"
   ],
+  "qr": [
+    "кьюар",
+    "qr-код",
+    "code",
+    "scan"
+  ],
   "qr-code": [
     "кьюар",
     "код",
@@ -8862,12 +8703,6 @@
     "scan",
     "develop",
     "script"
-  ],
-  "qr-dark": [
-    "кьюар",
-    "qr-код",
-    "code",
-    "scan"
   ],
   "quantity": [
     "количество",
@@ -9108,7 +8943,7 @@
     "connected",
     "jobs"
   ],
-  "remove-black": [
+  "remove": [
     "удалить",
     "убрать",
     "крест",
@@ -9161,14 +8996,6 @@
     "loop",
     "again",
     "period",
-    "recurring"
-  ],
-  "repeat-dark": [
-    "повтор",
-    "повторить",
-    "цикл",
-    "loop",
-    "again",
     "recurring"
   ],
   "repeat-sales": [
@@ -9244,7 +9071,7 @@
     "bot",
     "automation"
   ],
-  "robots-dark": [
+  "robots": [
     "роботы",
     "боты",
     "bots"
@@ -9498,13 +9325,6 @@
     "find",
     "lookup"
   ],
-  "search-black": [
-    "поиск",
-    "найти",
-    "искать",
-    "find",
-    "lookup"
-  ],
   "send": [
     "отправить",
     "послать",
@@ -9592,7 +9412,7 @@
     "table settings",
     "layout"
   ],
-  "setting-black": [
+  "setting": [
     "настройка",
     "параметр",
     "option",
@@ -9675,14 +9495,6 @@
     "sharing"
   ],
   "share-2": [
-    "поделиться",
-    "доступ",
-    "расшарить",
-    "send",
-    "access",
-    "sharing"
-  ],
-  "share-black": [
     "поделиться",
     "доступ",
     "расшарить",
@@ -10363,12 +10175,6 @@
     "halt",
     "end"
   ],
-  "stop-black": [
-    "стоп",
-    "остановить",
-    "halt",
-    "end"
-  ],
   "stop-hand": [
     "стоп",
     "рука",
@@ -10592,7 +10398,7 @@
     "aim",
     "stopwatch"
   ],
-  "tariff-black": [
+  "tariff": [
     "тариф",
     "цена",
     "price",
@@ -10607,14 +10413,6 @@
     "plan"
   ],
   "task": [
-    "задача",
-    "задание",
-    "поручение",
-    "todo",
-    "job",
-    "assignment"
-  ],
-  "task-black": [
     "задача",
     "задание",
     "поручение",
@@ -11158,7 +10956,7 @@
     "revert",
     "back"
   ],
-  "unfollow-black": [
+  "unfollow": [
     "отписаться",
     "unsubscribe"
   ],

@@ -1471,6 +1471,391 @@
       "to": "dimensions",
       "reason": "смысл неясен: ширина и высота — «размеры» (#6)",
       "alias": true
+    },
+    {
+      "set": "button",
+      "from": "add-folder-black",
+      "to": "add-folder",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "alert-black",
+      "to": "alert",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "angle-down-black",
+      "to": "angle-down",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "angle-up-black",
+      "to": "angle-up",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "arrow-back-dark",
+      "to": "arrow-back",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "back-black",
+      "to": "back",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "battery-black",
+      "to": "battery",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "btn-icon-copy-dark",
+      "to": "btn-icon-copy",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "btn-icon-funnel-black",
+      "to": "btn-icon-funnel",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "business-process-black",
+      "to": "business-process",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "business-process-confirm-black",
+      "to": "business-process-confirm",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "business-process-warning-black",
+      "to": "business-process-warning",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "camera-black",
+      "to": "camera",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "cancel-dark",
+      "to": "cancel",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "chat-black",
+      "to": "chat",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "cloud-black",
+      "to": "cloud",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "crit-battery-black",
+      "to": "crit-battery",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "demo-black",
+      "to": "demo",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "disk-dark",
+      "to": "disk",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "done-dark",
+      "to": "done",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "dots-black",
+      "to": "dots",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "download-black",
+      "to": "download",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "edit-black",
+      "to": "edit",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "eye-closed-black",
+      "to": "eye-closed",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "eye-opened-black",
+      "to": "eye-opened",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "follow-black",
+      "to": "follow",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "forward-dark",
+      "to": "forward",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "half-battery-black",
+      "to": "half-battery",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "help-black",
+      "to": "help",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "info-black",
+      "to": "info",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "list-black",
+      "to": "list",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "lock-dark",
+      "to": "lock",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "low-battery-black",
+      "to": "low-battery",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "mail-black",
+      "to": "mail",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "no-battery-black",
+      "to": "no-battery",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "page-black",
+      "to": "page",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "pause-black",
+      "to": "pause",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "phone-call-black",
+      "to": "phone-call",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "phone-down-black",
+      "to": "phone-down",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "phone-up-black",
+      "to": "phone-up",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "plan-black",
+      "to": "plan",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "play-black",
+      "to": "play",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "plus-black",
+      "to": "plus",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "print-black",
+      "to": "print",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "qr-dark",
+      "to": "qr",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "remove-black",
+      "to": "remove",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "repeat-dark",
+      "to": "repeat",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "robots-dark",
+      "to": "robots",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "search-black",
+      "to": "search",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "setting-black",
+      "to": "setting",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "share-black",
+      "to": "share",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "stop-black",
+      "to": "stop",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "tariff-black",
+      "to": "tariff",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "task-black",
+      "to": "task",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
+    },
+    {
+      "set": "button",
+      "from": "unfollow-black",
+      "to": "unfollow",
+      "reason": "цвет в имени без пары — иконки перекрашиваются в currentColor (#6)",
+      "alias": true
     }
   ],
   "drops": [
