@@ -2323,5 +2323,16 @@
       "solid-developer-resources"
     ]
   },
-  "hidden": []
+  "hidden": [
+    "specialized-car-rent",
+    "specialized-equipment-rent",
+    "specialized-expert-services",
+    "specialized-invite-mail",
+    "specialized-let-cat-in",
+    "specialized-medical-services",
+    "specialized-message-template",
+    "specialized-none",
+    "specialized-room-rent",
+    "specialized-wait-list"
+  ]
 }

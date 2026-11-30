@@ -163,7 +163,8 @@ async function main() {
   for (const name of catalog.hidden ?? []) {
     const item = iconSet.entries[name]
     if (!item) warnings.push(`catalog: hidden references missing icon ${name}`)
-    else item.hidden = true
+    // Iconify Tools хранит признак в props: в icons.json уходит `hidden: true`, а count() его не считает
+    else item.props.hidden = true
   }
 
   for (const w of warnings) console.warn(`⚠ ${w}`)
@@ -240,7 +241,9 @@ export declare const metadata: IconifyMetaData
     for (const l of legacyOf[name] ?? []) group.legacy.add(l)
     groups.set(base, group)
   }
-  for (const k of Object.keys(keywords)) if (!groups.has(k)) console.warn(`⚠ keywords: no icon group "${k}"`)
+  // ключевые слова скрытых иконок не предупреждают: иконка есть, её просто нет в каталоге и поиске
+  const hiddenBases = new Set([...hiddenSet].filter(n => setOf.has(n)).map(n => setOf.get(n).base.replace(/-(xs|s|m|l)$/, '')))
+  for (const k of Object.keys(keywords)) if (!groups.has(k) && !hiddenBases.has(k)) console.warn(`⚠ keywords: no icon group "${k}"`)
   const search = {
     prefix: PREFIX,
     version: pkg.version,
