@@ -78,7 +78,7 @@ if (SITE_URL) {
 const version = JSON.parse(await fs.readFile(resolve(JSON_PKG, 'package.json'), 'utf8')).version
 const base = SITE_URL || ''
 const visible = Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).length
-await fs.writeFile(resolve(OUT, 'llms.txt'), `# bx24 — иконки Битрикс24
+const llms = `# bx24 — иконки Битрикс24
 
 > ${visible} иконок Битрикс24 как коллекция Iconify \`bx24\` (версия ${version}). Имя: \`i-bx24-<набор>-<имя>\` в Nuxt, Nuxt UI и b24-ui; \`bx24:<набор>-<имя>\` в @iconify/vue, @iconify/react и <iconify-icon>.
 
@@ -91,7 +91,9 @@ await fs.writeFile(resolve(OUT, 'llms.txt'), `# bx24 — иконки Битри
 
 ## Поиск иконки
 
-- Каталог: ${base}/ ; все иконки списком: ${base}/icons/ ; для AI-агентов: ${base}/ai
+- Каталог: ${base}/ ; все иконки списком: ${base}/icons/ ; для AI-агентов: ${base}/ai (Markdown: ${base}/raw/ai.md)
+- Полный текст со всеми иконками: ${base}/llms-full.txt
+- Создать приложение с AI (b24-ui, JS SDK и иконки вместе): https://b24-ui.bx-shef.by/vibecoding/
 - Страница иконки: ${base}/icons/<набор>-<имя> (SVG, варианты, примеры кода)
 - MCP (поиск по-русски, по-английски и по старому имени компонента): https://b24-ui.bx-shef.by/mcp/ — инструменты \`b24-ui-search-icons\`, \`b24-ui-get-icon\`
 
@@ -101,6 +103,86 @@ await fs.writeFile(resolve(OUT, 'llms.txt'), `# bx24 — иконки Битри
 - Поисковый индекс (группы, ключевые слова ru/en, старые имена): ${base}/data/search.json
 - Файл одной иконки: ${base}/svg/<набор>-<имя>.svg
 - Исходники и лицензия MIT: https://github.com/bx-shef/b24-icons
+`
+await fs.writeFile(resolve(OUT, 'llms.txt'), llms)
+
+// llms-full.txt — индекс и все видимые иконки одним текстом: имя, варианты, ключевые слова, старые компоненты
+// (контракт сайтов семейства, bx-shef/b24-ui#193). Группы — те же, что у поиска (search.json).
+const search = JSON.parse(await fs.readFile(resolve(JSON_PKG, 'search.json'), 'utf8'))
+const groupLines = search.groups
+  .map((g) => {
+    const shown = g.variants.filter(v => icons.icons[v.name] && !icons.icons[v.name].hidden)
+    if (!shown.length) return ''
+    const [main, ...rest] = shown.map(v => `i-bx24-${v.name}`)
+    const parts = [`- \`${main}\``]
+    if (rest.length) parts.push(`варианты: ${rest.map(n => `\`${n}\``).join(', ')}`)
+    if (g.keywords?.length) parts.push(`ключевые слова: ${g.keywords.join(', ')}`)
+    if (g.themes?.length) parts.push(`темы: ${g.themes.join(', ')}`)
+    if (g.legacy?.length) parts.push(`было: ${g.legacy.map(l => l.split('/')[1]).filter((v, i, a) => a.indexOf(v) === i).join(', ')}`)
+    return parts.join(' — ')
+  })
+  .filter(Boolean)
+await fs.writeFile(resolve(OUT, 'llms-full.txt'), `${llms}
+## Все иконки (${groupLines.length} групп)
+
+Группа — один рисунок в разных стилях и размерах. Первое имя — основное; страница: ${base}/icons/<имя без i-bx24->.
+
+${groupLines.join('\n')}
+`)
+
+// Markdown страниц для агентов (/raw/…md, как у b24-ui и b24-js-sdk): главная — индекс, «Для AI» — пути и рецепты.
+// Текст «Для AI» держать в согласии с site/app/pages/ai.vue.
+await fs.mkdir(resolve(OUT, 'raw'), { recursive: true })
+await fs.writeFile(resolve(OUT, 'raw/index.md'), llms)
+await fs.writeFile(resolve(OUT, 'raw/ai.md'), `# Иконки bx24 для AI-агентов
+
+> ${visible} иконок коллекции \`bx24\` (версия ${version}). Имя — \`i-bx24-<набор>-<имя>\` в Nuxt и b24-ui, \`bx24:<набор>-<имя>\` в Iconify. Имена не придумывайте: ищите через MCP или в каталоге ${base}/.
+
+## Три пути
+
+- Задать вопрос: чат документации b24-ui — https://b24-ui.bx-shef.by/ (кнопка «Спросить AI»)
+- Подключить агента: MCP, навыки и llms.txt — разделы ниже
+- Создать приложение с AI: https://b24-ui.bx-shef.by/vibecoding/
+
+## MCP
+
+MCP-сервер b24-ui ищет иконки по-русски, по-английски и по старому имени компонента, отдаёт SVG и примеры кода. Своего MCP у каталога нет.
+
+\`\`\`bash
+claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
+\`\`\`
+
+Инструменты: \`b24-ui-search-icons\`, \`b24-ui-get-icon\`; в ответе \`collectionVersion\`. Другие клиенты: https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/
+
+## Skills
+
+\`\`\`bash
+npx skills add bx-shef/b24-ui
+\`\`\`
+
+Навык \`b24-ui-nuxt\` — интерфейс на b24-ui, иконки bx24 через MCP. Навык \`bx24-icons-migration\` — в пакете \`@bxshefby/icons-migrate\`. Подробно: https://b24-ui.bx-shef.by/docs/getting-started/ai/skills/
+
+## llms.txt и данные
+
+- ${base}/llms.txt — справка (индекс); ${base}/llms-full.txt — справка и все иконки
+- ${base}/data/search.json — поиск: группы, ключевые слова ru/en, старые имена
+- ${base}/data/icons.json — коллекция Iconify JSON
+- ${base}/svg/<имя>.svg — файл одной иконки
+
+## Переход со старой библиотеки
+
+\`\`\`bash
+npx @bxshefby/icons-migrate src            # отчёт
+npx @bxshefby/icons-migrate src --write    # применить
+\`\`\`
+
+Для проектов на b24-ui — с \`@bxshefby/b24ui-nuxt\` 2.17.0 и новее. Навык: \`node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md\`.
+
+## Справочник
+
+- b24-ui 2.17+: \`<B24Button icon="i-bx24-outline-check-l" />\`, \`<B24Icon name="i-bx24-outline-check-l" />\` — коллекция подключена модулем
+- Nuxt, Nuxt UI: \`icon: { customCollections: [bx24] }\` из \`@bxshefby/icons-json\`, \`<UIcon name="i-bx24-outline-check-l" />\`
+- Vue / React: \`addCollection(bx24)\` из \`@iconify/vue\` / \`@iconify/react\`, \`<Icon icon="bx24:outline-check-l" />\`
 `)
 
 console.log(`✓ site-dist${SITE_URL ? ` (${SITE_URL})` : ''}`)

@@ -28,7 +28,7 @@ useHead({
     <h1 class="text-2xl sm:text-3xl font-semibold text-[#1b1a22] dark:text-white">Все иконки списком</h1>
     <p class="mt-1 text-(--tai-text-2)">{{ total }} иконок, {{ groups.length }} групп. Поиск и предпросмотр — в <NuxtLink to="/" class="vsk-link">каталоге</NuxtLink>.</p>
     <p class="mt-3 flex flex-wrap gap-1 text-sm">
-      <a v-for="[l] in letters" :key="l" :href="`#${l}`" class="vsk-link px-1">{{ l.toUpperCase() }}</a>
+      <a v-for="[l] in letters" :key="l" :href="`#${l}`" class="vsk-link inline-flex items-center justify-center min-w-7 min-h-7">{{ l.toUpperCase() }}</a>
     </p>
     <section v-for="[l, list] in letters" :id="l" :key="l" class="mt-6">
       <h2 class="text-lg font-semibold text-[#1b1a22] dark:text-white">{{ l.toUpperCase() }}</h2>
@@ -36,7 +36,7 @@ useHead({
         <li v-for="g in list" :key="g.base">
           <span class="text-(--tai-text-2)">{{ g.base }}:</span>
           <template v-for="(v, i) in g.variants" :key="v">
-            <template v-if="i">, </template><a :href="`/icons/${v}`" class="vsk-link font-mono text-xs">{{ v }}</a>
+            <template v-if="i">, </template><a :href="`/icons/${v}`" class="vsk-link font-mono text-xs inline-block py-1">{{ v }}</a>
           </template>
         </li>
       </ul>

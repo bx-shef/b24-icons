@@ -8,7 +8,7 @@ const { data: summary } = await useFetch('/api/summary')
 // Три пути, как в блоке «Для AI» сайтов b24-ui и b24-js-sdk (bx-shef/b24-icons#72, bx-shef/b24-ui#193).
 // «Создать приложение» появится, когда b24-ui опубликует общую страницу: адрес — в CREATE_APP_URL (utils/resources.ts).
 const paths = [
-  { title: 'Задать вопрос', text: 'Чат документации b24-ui знает компоненты и иконки bx24. На странице иконки — кнопка «Спросить AI» с готовым вопросом.', to: 'https://b24-ui.bx-shef.by/', label: 'Открыть чат b24-ui' },
+  { title: 'Задать вопрос', text: 'Чат документации b24-ui знает компоненты и иконки bx24. На странице иконки — кнопка «Спросить AI» с готовым вопросом.', to: ASK_AI_URL, label: 'Спросить AI' },
   { title: 'Подключить агента', text: 'MCP, навыки и llms.txt: агент сам находит имя иконки и пример кода, не выдумывая.', to: '#mcp', label: 'MCP, Skills, llms.txt' },
   ...(CREATE_APP_URL ? [{ title: 'Создать приложение', text: 'Общий сценарий: шаблон, b24-ui, JS SDK и иконки вместе.', to: CREATE_APP_URL, label: 'Создать приложение с AI' }] : [])
 ]
@@ -80,7 +80,10 @@ useSeoMeta({
   description: 'Как AI-агенту найти и подключить иконки Битрикс24 bx24: MCP-сервер и навыки b24-ui, llms.txt, codemod перехода со старой библиотеки, справочник для b24-ui, Nuxt, Vue и React.'
 })
 useHead({
-  link: config.public.siteUrl ? [{ rel: 'canonical', href: `${config.public.siteUrl}/ai` }] : []
+  link: [
+    ...(config.public.siteUrl ? [{ rel: 'canonical', href: `${config.public.siteUrl}/ai` }] : []),
+    { rel: 'alternate', type: 'text/markdown', href: '/raw/ai.md' }
+  ]
 })
 </script>
 

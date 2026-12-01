@@ -82,6 +82,12 @@ jobs:
           # список всех иконок и llms.txt (#46); главная без JS — с числом иконок и ссылками на страницы иконок
           check 200 localhost:8080/icons/
           check 200 localhost:8080/llms.txt
+          check 200 localhost:8080/llms-full.txt
+          check 200 localhost:8080/raw/index.md
+          check 200 localhost:8080/raw/ai.md
+          # Markdown для агентов — не HTML и в UTF-8 (контракт сайтов, bx-shef/b24-ui#193)
+          curl -sI localhost:8080/raw/ai.md > md-headers.txt
+          grep -qi '^content-type: text/markdown; charset=utf-8' md-headers.txt || { echo "::error::raw/ai.md не text/markdown; charset=utf-8"; cat md-headers.txt; exit 1; }
           check 200 localhost:8080/ai
           grep -q 'иконок коллекции' index.html && grep -q 'href="/icons/outline-check-l"' index.html || { echo "::error::главная без числа иконок или ссылок в HTML"; exit 1; }
           if [ -n "$SITE_URL" ]; then
