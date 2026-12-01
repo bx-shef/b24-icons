@@ -105,6 +105,19 @@ jobs:
             grep -q "$YANDEX_METRIKA_ID" index.html || { echo "::error::номера Метрики нет на странице"; exit 1; }
             check 200 localhost:8080/cookie-consent.js
           fi
+
+      - name: Профиль Icons — данные, страницы, sitemap, llms.txt
+        shell: bash
+        env:
+          SITE_URL: ${{ vars.SITE_URL || secrets.DOCS_SITE_URL }}
+        run: |
+          # Те же проверки ночью гоняет site-check.yml по проду (bx-shef/b24-icons#72)
+          status=0
+          node scripts/site-check.mjs --url http://127.0.0.1:8080 --origin "${SITE_URL%/}" \
+            --version "$(node -p "require('./packages/icons-json/package.json').version")" > site-check.txt || status=$?
+          cat site-check.txt
+          { echo '### Профиль Icons (образ)'; echo '```'; grep -v '^  ok' site-check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          [ "$status" = 0 ] || exit "$status"
           docker rm -f site
 
       - name: Журнал контейнера при сбое
