@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 import { RESOURCES } from '~/utils/resources'
 
 const items = RESOURCES.map(r => ({
@@ -19,7 +18,7 @@ const items = RESOURCES.map(r => ({
     <template #left>
       <NuxtLink to="/" class="flex items-center gap-2 font-semibold text-lg" aria-label="bx24 icons — на главную">
         <Cornflower class="size-7" />
-        <span>bx24 <span class="vsk-gradient-text">icons</span></span>
+        <span class="text-[#1b1a22] dark:text-white">bx24 <span class="vsk-gradient-text">icons</span></span>
       </NuxtLink>
       <FamilySwitch class="ms-3 max-md:hidden" />
     </template>
@@ -32,7 +31,7 @@ const items = RESOURCES.map(r => ({
       <B24ColorModeButton />
       <B24Button
         aria-label="bx24 icons на GitHub"
-        :icon="GitHubIcon"
+        icon="i-bx24-social-github"
         to="https://github.com/bx-shef/b24-icons"
         target="_blank"
         size="sm"

@@ -14,3 +14,9 @@ export function askAiUrl(name: string): string {
   const question = `Как использовать иконку i-bx24-${name} в Bitrix24 UI (B24Button, B24Icon) и в Vue? Есть ли похожие иконки?`
   return `https://b24-ui.bx-shef.by/?ask=${encodeURIComponent(question)}`
 }
+
+/**
+ * Общая страница «Создать приложение с AI» на сайте b24-ui (bx-shef/b24-ui#193). Пусто — пока не опубликована:
+ * кнопки «Создать приложение» на главной и в «Для AI» не показываются, чтобы не вести на несуществующую страницу.
+ */
+export const CREATE_APP_URL = ''

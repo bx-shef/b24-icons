@@ -7,3 +7,6 @@ overrides:
   # archiver 8 тянет readdir-glob 3 -> minimatch 10.2.6; readdir-glob 4 берёт minimatch ^11.
   # Снять, когда archiver (через nitropack) сам зависит от readdir-glob ^4.
   readdir-glob: ^4.0.0
+  # Каталог на b24-ui (bx-shef/b24-icons#72): модуль b24-ui регистрирует коллекцию bx24 из своей зависимости
+  # @bxshefby/icons-json — подставляем собранную здесь, чтобы сайт показывал ту же версию, что в public/data.
+  '@bxshefby/icons-json': 'workspace:*'

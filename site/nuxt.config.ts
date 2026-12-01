@@ -13,7 +13,7 @@ const iconRoutes = Object.entries(collection.icons as Record<string, { hidden?: 
   .map(([name]) => `/icons/${name}`)
 
 export default defineNuxtConfig({
-  modules: ['@bitrix24/b24ui-nuxt'],
+  modules: ['@bxshefby/b24ui-nuxt'],
 
   devtools: { enabled: false },
 
