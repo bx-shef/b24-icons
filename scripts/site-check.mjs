@@ -28,12 +28,11 @@ if (!args.url) {
   console.error('usage: node scripts/site-check.mjs --url <адрес> [--origin <адрес>] [--version <x.y.z>]')
   process.exit(2)
 }
-const base = args.url.replace(/\/+$/, '')
-// Как scripts/site.mjs: секрет адреса может быть без схемы (b24-icons.bx-shef.by) — тогда https://
+// Как scripts/site.mjs: адрес (секрет сайта) может быть без схемы — b24-icons.bx-shef.by → https://
+const withScheme = value => new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `https://${value}`)
+const base = withScheme(args.url.trim()).href.replace(/\/+$/, '')
 const rawOrigin = (args.origin ?? base).trim()
-const origin = rawOrigin
-  ? new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(rawOrigin) ? rawOrigin : `https://${rawOrigin}`).origin
-  : ''
+const origin = rawOrigin ? withScheme(rawOrigin).origin : ''
 
 /** Общие адреса семейства: AI-сценарий и MCP живут в b24-ui, у каталога своих нет. */
 const VIBECODING = 'https://b24-ui.bx-shef.by/vibecoding/'
