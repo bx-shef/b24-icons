@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/bx-shef/b24-icons/compare/v0.4.2...v0.5.0) (2026-12-01)
+
+
+### Новое
+
+* **catalog:** темы проверены владельцем ([#5](https://github.com/bx-shef/b24-icons/issues/5)) ([#74](https://github.com/bx-shef/b24-icons/issues/74)) ([4f57af4](https://github.com/bx-shef/b24-icons/commit/4f57af4b711ff991705641b4cb293af6c81ad190))
+
 ## [0.4.2](https://github.com/bx-shef/b24-icons/compare/v0.4.1...v0.4.2) (2026-11-30)
 
 
