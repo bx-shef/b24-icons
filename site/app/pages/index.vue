@@ -12,7 +12,11 @@ const config = useRuntimeConfig()
 // Сводка, отрисованная при генерации: число иконок, темы и популярные иконки есть в HTML без JS (#46)
 const { data: summary } = await useFetch('/api/summary')
 useHead({
-  link: config.public.siteUrl ? [{ rel: 'canonical', href: `${config.public.siteUrl}/` }] : []
+  link: [
+    ...(config.public.siteUrl ? [{ rel: 'canonical', href: `${config.public.siteUrl}/` }] : []),
+    // Markdown для агентов (контракт сайтов, bx-shef/b24-ui#193)
+    { rel: 'alternate', type: 'text/markdown', href: '/raw/index.md' }
+  ]
 })
 
 // ---- state in the URL: ?q=&set=&theme=&icon= ----
@@ -228,7 +232,7 @@ function onGridKey(e: KeyboardEvent) {
 
 <template>
   <div>
-    <B24Container class="pt-10 pb-6">
+    <B24Container class="pt-6 sm:pt-10 pb-6">
       <div class="flex flex-col lg:flex-row gap-8 lg:items-start justify-between">
         <div class="max-w-xl lg:pt-6">
           <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1b1a22] dark:text-white">
@@ -236,28 +240,34 @@ function onGridKey(e: KeyboardEvent) {
           </h1>
           <p class="mt-3 text-(--tai-text-2)">
             {{ iconCount || '…' }} иконок коллекции Iconify <code class="font-mono">bx24</code><template v-if="summary?.version">{{ ' ' }}<a class="vsk-link" :href="`https://www.npmjs.com/package/@bxshefby/icons-json/v/${summary.version}`" target="_blank">v{{ summary.version }}</a></template> для Nuxt, b24-ui, Vue, React и SVG.
-            Размеры и стили одной иконки собраны в одну карточку — всего {{ total || '…' }} карточек.
-            Клик по иконке копирует её имя; ищите по-русски, по-английски и по старому имени компонента.
+            <span class="max-sm:hidden">Размеры и стили одной иконки собраны в одну карточку — всего {{ total || '…' }} карточек.
+            Клик по иконке копирует её имя; ищите по-русски, по-английски и по старому имени компонента.</span>
           </p>
-          <div class="mt-4 flex flex-wrap gap-2" :class="CREATE_APP_URL ? '' : 'lg:hidden'">
-            <B24Button v-if="CREATE_APP_URL" :to="CREATE_APP_URL" target="_blank" color="air-secondary-accent" size="sm" label="Создать приложение с AI" />
-            <B24Button
-              color="air-tertiary"
-              size="sm"
-              :label="showInstall ? 'Скрыть подключение' : 'Как подключить'"
-              :aria-expanded="showInstall"
-              aria-controls="install"
-              class="lg:hidden"
-              @click="showInstall = !showInstall"
-            />
-          </div>
+          <!-- «Для AI»: три пути, как на главных b24-ui и b24-js-sdk (контракт сайтов, bx-shef/b24-ui#193) -->
+          <section aria-labelledby="home-ai" class="mt-4">
+            <h2 id="home-ai" class="text-sm font-semibold text-[#1b1a22] dark:text-white">Для AI</h2>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <B24Button :to="CREATE_APP_URL" target="_blank" color="air-primary" size="sm" icon="i-bx24-outline-ai-stars" label="Создать приложение с AI" />
+              <B24Button :to="ASK_AI_URL" target="_blank" color="air-tertiary" size="sm" label="Спросить AI" />
+              <B24Button to="/ai#mcp" color="air-tertiary" size="sm" label="Подключить агента: MCP, навыки" />
+            </div>
+          </section>
+          <B24Button
+            color="air-tertiary"
+            size="sm"
+            :label="showInstall ? 'Скрыть подключение' : 'Как подключить: Nuxt, Vue, React'"
+            :aria-expanded="showInstall"
+            aria-controls="install"
+            class="mt-2 lg:hidden"
+            @click="showInstall = !showInstall"
+          />
         </div>
         <!-- На телефоне и планшете подключение раскрывается кнопкой, чтобы поиск был на первом экране (bx-shef/b24-icons#72) -->
         <InstallTabs id="install" :class="showInstall ? '' : 'max-lg:hidden'" />
       </div>
       <nav v-if="summary?.popular.length" aria-label="Популярные иконки" class="mt-6 text-sm text-(--tai-text-2) flex flex-wrap gap-x-3 gap-y-1">
         <span>Часто ищут:</span>
-        <a v-for="(name, i) in summary.popular" :key="name" :href="`/icons/${name}`" class="vsk-link font-mono text-xs inline-block py-1" :class="i >= 8 ? 'max-sm:hidden' : ''">{{ name }}</a>
+        <a v-for="(name, i) in summary.popular" :key="name" :href="`/icons/${name}`" class="vsk-link font-mono text-xs inline-block py-1" :class="i >= 4 ? 'max-sm:hidden' : ''">{{ name }}</a>
         <a href="/icons/" class="vsk-link">все иконки списком →</a>
       </nav>
     </B24Container>
@@ -271,7 +281,6 @@ function onGridKey(e: KeyboardEvent) {
           placeholder="Поиск: корзина, arrow, CheckLIcon…"
           class="w-full sm:w-80"
           aria-label="Поиск иконок"
-          autofocus
           @keydown.down.prevent="focusFirstCard"
         >
           <template #trailing>

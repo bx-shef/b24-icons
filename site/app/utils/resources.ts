@@ -15,8 +15,8 @@ export function askAiUrl(name: string): string {
   return `https://b24-ui.bx-shef.by/?ask=${encodeURIComponent(question)}`
 }
 
-/**
- * Общая страница «Создать приложение с AI» на сайте b24-ui (bx-shef/b24-ui#193). Пусто — пока не опубликована:
- * кнопки «Создать приложение» на главной и в «Для AI» не показываются, чтобы не вести на несуществующую страницу.
- */
-export const CREATE_APP_URL = ''
+/** Общая страница «Создать приложение с AI» на сайте b24-ui (bx-shef/b24-ui#193, #198) — одна для трёх сайтов. */
+export const CREATE_APP_URL = 'https://b24-ui.bx-shef.by/vibecoding/'
+
+/** «Спросить AI» в шапке: чат документации b24-ui с вопросом про иконки (отправляет человек). */
+export const ASK_AI_URL = `https://b24-ui.bx-shef.by/?ask=${encodeURIComponent('Как подобрать и подключить иконки bx24 в приложении на Bitrix24 UI?')}`

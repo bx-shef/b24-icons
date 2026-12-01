@@ -220,3 +220,11 @@
    * Ограничение: оверлей с явно заданным `portal` (строка или HTMLElement) туда не попадает и остаётся в «Васильке».
    */
 }
+
+/* Ссылка внутри текста отличается не только цветом — подчёркнута (Lighthouse link-in-text-block, bx-shef/b24-icons#72) */
+p a.vsk-link,
+li a.vsk-link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--tai-link-line);
+  text-underline-offset: 3px;
+}
