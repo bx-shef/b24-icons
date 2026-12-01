@@ -35,9 +35,9 @@ pnpm site:check --url <адрес>       # профиль Icons: данные, �
 
 Публичный каталог — образ `ghcr.io/bx-shef/b24-icons-site` на сервере bx-shef, как сайт
 bx-shef/b24-js-sdk: `deploy/README.md`. Проверка сайта агентом с браузером — промпты в
-`.github/contributing/site-check.md`; автоматически — `scripts/site-check.mjs` (профиль Icons: каталог — структурированные
-данные, не документация; уточнение владельца в #72) в `site-image.yml` и ночном `site-check.yml`, браузерная часть — общий
-контракт сайтов в b24-ui (правятся в том же PR, что меняет `site/`).
+`.github/contributing/site-check.md` (правятся в том же PR, что меняет `site/`). Автоматически — `scripts/site-check.mjs`
+(профиль Icons: каталог — структурированные данные, не документация; уточнение владельца в #72) в `site-image.yml` и ночном
+`site-check.yml`; браузерная часть (шапка, меню, ширины, темы, клавиатура) — общий контракт сайтов в b24-ui.
 
 Сверка цветов со старой библиотекой:
 `npm pack @bitrix24/b24icons-vue`, распаковать, `node scripts/migrate/parity.mjs <package/dist>`.
