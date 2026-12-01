@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ru } from '@bitrix24/b24ui-nuxt/locale'
+import { ru } from '@bxshefby/b24ui-nuxt/locale'
 
 const config = useRuntimeConfig()
 useSeoMeta({

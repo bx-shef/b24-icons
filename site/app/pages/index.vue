@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { Bx24SearchResult } from '@bxshefby/icons-json/search'
-import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
 import { refDebounced, useIntersectionObserver } from '@vueuse/core'
 import { strToU8, zipSync } from 'fflate'
 
@@ -65,6 +64,7 @@ function syncUrl(force = false, push = false) {
 const format = ref<CopyFormat>('nuxt')
 // на телефоне набор, формат, размер и выбор нескольких — под кнопкой, чтобы поиск и сетка были на первом экране
 const showOptions = ref(false)
+const showInstall = ref(false)
 const iconSize = ref(32)
 onMounted(() => {
   try {
@@ -235,12 +235,25 @@ function onGridKey(e: KeyboardEvent) {
             Иконки <span class="vsk-gradient-text">Битрикс24</span>
           </h1>
           <p class="mt-3 text-(--tai-text-2)">
-            {{ iconCount || '…' }} иконок коллекции Iconify <code class="font-mono">bx24</code><template v-if="summary?.version"> <a class="vsk-link" :href="`https://www.npmjs.com/package/@bxshefby/icons-json/v/${summary.version}`" target="_blank">v{{ summary.version }}</a></template> для Nuxt, b24-ui, Vue, React и SVG.
+            {{ iconCount || '…' }} иконок коллекции Iconify <code class="font-mono">bx24</code><template v-if="summary?.version">{{ ' ' }}<a class="vsk-link" :href="`https://www.npmjs.com/package/@bxshefby/icons-json/v/${summary.version}`" target="_blank">v{{ summary.version }}</a></template> для Nuxt, b24-ui, Vue, React и SVG.
             Размеры и стили одной иконки собраны в одну карточку — всего {{ total || '…' }} карточек.
             Клик по иконке копирует её имя; ищите по-русски, по-английски и по старому имени компонента.
           </p>
+          <div class="mt-4 flex flex-wrap gap-2" :class="CREATE_APP_URL ? '' : 'lg:hidden'">
+            <B24Button v-if="CREATE_APP_URL" :to="CREATE_APP_URL" target="_blank" color="air-secondary-accent" size="sm" label="Создать приложение с AI" />
+            <B24Button
+              color="air-tertiary"
+              size="sm"
+              :label="showInstall ? 'Скрыть подключение' : 'Как подключить'"
+              :aria-expanded="showInstall"
+              aria-controls="install"
+              class="lg:hidden"
+              @click="showInstall = !showInstall"
+            />
+          </div>
         </div>
-        <InstallTabs />
+        <!-- На телефоне и планшете подключение раскрывается кнопкой, чтобы поиск был на первом экране (bx-shef/b24-icons#72) -->
+        <InstallTabs id="install" :class="showInstall ? '' : 'max-lg:hidden'" />
       </div>
       <nav v-if="summary?.popular.length" aria-label="Популярные иконки" class="mt-6 text-sm text-(--tai-text-2) flex flex-wrap gap-x-3 gap-y-1">
         <span>Часто ищут:</span>
@@ -254,7 +267,7 @@ function onGridKey(e: KeyboardEvent) {
         <B24Input
           ref="searchInput"
           v-model="query"
-          :icon="Search2Icon"
+          icon="i-bx24-main-search-2"
           placeholder="Поиск: корзина, arrow, CheckLIcon…"
           class="w-full sm:w-80"
           aria-label="Поиск иконок"
