@@ -1,0 +1,176 @@
+#!/usr/bin/env node
+/**
+ * Проверка каталога по профилю Icons (bx-shef/b24-icons#72, уточнение владельца 01.12.2026).
+ *
+ * Каталог — структурированные данные, не документация: проверяем то, чем пользуются люди и агенты,
+ * по-настоящему (разбираем JSON, сверяем имена и версии, ходим по ссылкам), а не наличие одинаковых строк.
+ * Браузерную часть (шапка, меню, клавиатура, ширины и темы) проверяет общий контракт сайтов в b24-ui:
+ * `test/smoke/site-contract.mjs --site icons`.
+ *
+ *   node scripts/site-check.mjs --url http://127.0.0.1:8080 [--origin https://b24-icons.bx-shef.by] [--version 0.5.0]
+ *
+ * --url      где открыт сайт (образ в CI или прод);
+ * --origin   адрес в canonical и sitemap; по умолчанию origin из --url; пусто (--origin '') — сборка без SITE_URL;
+ * --version  ожидаемая версия коллекции (в CI — из packages/icons-json/package.json); без неё — версии сверяются
+ *            между собой: данные, главная, llms.txt.
+ * Без зависимостей: Node 20+ (fetch). Хоть одна ошибка — код выхода 1.
+ */
+import { parseArgs } from 'node:util'
+
+const { values: args } = parseArgs({
+  options: {
+    url: { type: 'string' },
+    origin: { type: 'string' },
+    version: { type: 'string' }
+  }
+})
+if (!args.url) {
+  console.error('usage: node scripts/site-check.mjs --url <адрес> [--origin <адрес>] [--version <x.y.z>]')
+  process.exit(2)
+}
+const base = args.url.replace(/\/+$/, '')
+// Как scripts/site.mjs: секрет адреса может быть без схемы (b24-icons.bx-shef.by) — тогда https://
+const rawOrigin = (args.origin ?? base).trim()
+const origin = rawOrigin
+  ? new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(rawOrigin) ? rawOrigin : `https://${rawOrigin}`).origin
+  : ''
+
+/** Общие адреса семейства: AI-сценарий и MCP живут в b24-ui, у каталога своих нет. */
+const VIBECODING = 'https://b24-ui.bx-shef.by/vibecoding/'
+const MCP = 'https://b24-ui.bx-shef.by/mcp/'
+/** Иконки, по которым проверяем страницы и файлы: частые задачи интерфейса и файл с цветом. */
+const SAMPLE = ['outline-check-l', 'main-search-2', 'outline-trashcan', 'file-type-pdf']
+const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/
+
+const failures = []
+function check(name, ok, detail = '') {
+  console.log(`${ok ? '  ok ' : ' FAIL'}  ${name}${!ok && detail ? `\n        ${detail}` : ''}`)
+  if (!ok) failures.push(name)
+  return ok
+}
+function step(title) {
+  console.log(`\n${title}`)
+}
+async function get(path) {
+  const res = await fetch(base + path, { redirect: 'manual' })
+  return { status: res.status, type: res.headers.get('content-type') ?? '', text: await res.text() }
+}
+const canonicals = html => [...html.matchAll(/<link[^>]+rel="canonical"[^>]*>/g)].map(m => m[0].match(/href="([^"]+)"/)?.[1])
+const hrefs = html => [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'))
+
+// ── Данные: схема, имена, связи ────────────────────────────────────────────
+step('данные каталога')
+const icons = await get('/data/icons.json')
+let collection = null
+try { collection = JSON.parse(icons.text) } catch {}
+check('/data/icons.json — 200, JSON', icons.status === 200 && /json/.test(icons.type) && !!collection, `${icons.status} ${icons.type}`)
+const all = collection?.icons ?? {}
+const visible = Object.keys(all).filter(n => !all[n].hidden)
+check('icons.json — коллекция Iconify bx24', collection?.prefix === 'bx24' && visible.length > 1000, `prefix ${collection?.prefix}, видимых ${visible.length}`)
+const badBody = Object.entries(all).filter(([, i]) => typeof i.body !== 'string' || !i.body.includes('<')).map(([n]) => n)
+check('у каждой иконки есть body', badBody.length === 0, badBody.slice(0, 5).join(', '))
+const badName = Object.keys(all).filter(n => !NAME.test(n))
+check('имена: строчные латиница, цифры, одиночные дефисы', badName.length === 0, badName.slice(0, 5).join(', '))
+const aliases = collection?.aliases ?? {}
+const badAlias = Object.entries(aliases).filter(([, a]) => !all[a.parent]).map(([n]) => n)
+check('алиасы старых имён ведут на существующие иконки', badAlias.length === 0, badAlias.slice(0, 5).join(', '))
+
+const search = await get('/data/search.json')
+let index = null
+try { index = JSON.parse(search.text) } catch {}
+check('/data/search.json — 200, JSON', search.status === 200 && !!index, `${search.status} ${search.type}`)
+const groups = Array.isArray(index?.groups) ? index.groups : []
+check('search.json — prefix bx24, версия, группы', index?.prefix === 'bx24' && /^\d+\.\d+\.\d+/.test(index?.version ?? '') && groups.length > 500,
+  `prefix ${index?.prefix}, версия ${index?.version}, групп ${groups.length}`)
+const badGroup = groups.filter(g => typeof g.base !== 'string' || !Array.isArray(g.variants) || !g.variants.length
+  || !Array.isArray(g.keywords) || !Array.isArray(g.themes) || !Array.isArray(g.legacy)
+  || g.variants.some(v => typeof v.name !== 'string' || typeof v.set !== 'string' || typeof v.size !== 'string')).map(g => g.base)
+check('группы поиска — схема { base, variants[{ name, set, size }], keywords, themes, legacy }', badGroup.length === 0, badGroup.slice(0, 5).join(', '))
+const missing = groups.flatMap(g => g.variants.map(v => v.name)).filter(n => !all[n])
+check('каждый вариант поиска есть в коллекции', missing.length === 0, missing.slice(0, 5).join(', '))
+const inSearch = new Set(groups.flatMap(g => g.variants.map(v => v.name)))
+const notFound = visible.filter(n => !inSearch.has(n))
+check('каждую видимую иконку можно найти', notFound.length === 0, `${notFound.length}: ${notFound.slice(0, 5).join(', ')}`)
+const withKeywords = groups.filter(g => g.keywords.length).length
+check('ключевые слова у большинства групп (≥ 90 %)', withKeywords >= groups.length * 0.9, `${withKeywords} из ${groups.length}`)
+const version = index?.version ?? ''
+if (args.version) check(`версия данных = ${args.version}`, version === args.version, `в search.json ${version}`)
+
+// ── HTML: главная, список, страницы иконок, «Для AI», 404 ──────────────────
+step('страницы')
+const pageCanonical = (path, html, label) => {
+  const c = canonicals(html)
+  if (!origin) return check(`${label}: canonical нет (сборка без SITE_URL)`, c.length === 0, c.join(' '))
+  return check(`${label}: один canonical ${origin}${path}`, c.length === 1 && c[0] === `${origin}${path}`, c.join(' ') || 'нет')
+}
+const home = await get('/')
+check('/ — 200, HTML', home.status === 200 && /text\/html/.test(home.type), `${home.status} ${home.type}`)
+pageCanonical('/', home.text, '/')
+check('/: один h1', (home.text.match(/<h1[\s>]/g) ?? []).length === 1)
+check(`/: версия ${version} на странице (без JS)`, !!version && home.text.includes(`v${version}`))
+check(`/: число иконок ${visible.length} в HTML (без JS)`, home.text.includes(String(visible.length)))
+check(`/: «Создать приложение с AI» → ${VIBECODING}`, hrefs(home.text).includes(VIBECODING))
+check('/: поле поиска каталога с доступным именем', /<input[^>]+aria-label="Поиск иконок"/.test(home.text))
+check('/: Markdown страницы для агентов (rel=alternate)', /rel="alternate"[^>]+text\/markdown/.test(home.text))
+
+const list = await get('/icons/')
+check('/icons/ — 200', list.status === 200, `${list.status}`)
+pageCanonical('/icons/', list.text, '/icons/')
+const listed = new Set(hrefs(list.text).filter(h => h.startsWith('/icons/') && h.length > 7).map(h => h.slice(7)))
+const unlisted = visible.filter(n => !listed.has(n))
+check('/icons/: ссылки на все видимые иконки', unlisted.length === 0, `нет ${unlisted.length}: ${unlisted.slice(0, 5).join(', ')}`)
+
+for (const name of SAMPLE.filter(n => all[n] && !all[n].hidden)) {
+  const page = await get(`/icons/${name}`)
+  check(`/icons/${name} — 200`, page.status === 200, `${page.status}`)
+  pageCanonical(`/icons/${name}`, page.text, `/icons/${name}`)
+  check(`/icons/${name}: имя i-bx24-${name} и SVG в HTML`, page.text.includes(`i-bx24-${name}`) && /<svg[\s>]/.test(page.text))
+  const svg = await get(`/svg/${name}.svg`)
+  check(`/svg/${name}.svg — image/svg+xml, без скриптов`, svg.status === 200 && /image\/svg\+xml/.test(svg.type)
+    && svg.text.startsWith('<svg') && !/<script|\son\w+=|javascript:/i.test(svg.text), `${svg.status} ${svg.type}`)
+}
+const hidden = Object.keys(all).find(n => all[n].hidden)
+if (hidden) {
+  const page = await get(`/icons/${hidden}`)
+  check(`скрытая иконка ${hidden} — без страницы (404)`, page.status === 404, `${page.status}`)
+}
+
+const ai = await get('/ai')
+check('/ai — 200', ai.status === 200, `${ai.status}`)
+pageCanonical('/ai', ai.text, '/ai')
+const aiLinks = hrefs(ai.text)
+check('/ai: MCP b24-ui, навыки и «Создать приложение»', ai.text.includes(MCP) && aiLinks.some(h => h.includes('/docs/getting-started/ai/skills/'))
+  && aiLinks.includes(VIBECODING))
+
+const nope = await get('/nope-not-an-icon')
+check('неизвестный адрес — 404 страницей каталога', nope.status === 404 && /text\/html/.test(nope.type) && nope.text.includes('bx24'), `${nope.status} ${nope.type}`)
+
+// ── Для агентов и поисковиков ──────────────────────────────────────────────
+step('llms.txt, sitemap, robots')
+const llms = await get('/llms.txt')
+check('/llms.txt — 200, text/plain; charset=utf-8', llms.status === 200 && /text\/plain/.test(llms.type) && /utf-8/i.test(llms.type), `${llms.status} ${llms.type}`)
+check('llms.txt — компактный индекс Markdown (< 8 КБ, заголовок #)', /^# /.test(llms.text) && Buffer.byteLength(llms.text) < 8192, `${Buffer.byteLength(llms.text)} байт`)
+check(`llms.txt — версия ${version}, MCP, данные и «Создать приложение»`, llms.text.includes(version) && llms.text.includes(MCP)
+  && llms.text.includes('/data/search.json') && llms.text.includes(VIBECODING))
+
+if (origin) {
+  const sitemap = await get('/sitemap.xml')
+  const locs = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
+  check('/sitemap.xml — 200', sitemap.status === 200 && locs.length > 0, `${sitemap.status}, <loc>: ${locs.length}`)
+  const need = [`${origin}/`, `${origin}/icons/`, `${origin}/ai`, ...visible.map(n => `${origin}/icons/${n}`)]
+  const set = new Set(locs)
+  const absent = need.filter(u => !set.has(u))
+  check('sitemap: главная, /icons/, /ai и все видимые иконки', absent.length === 0, `нет ${absent.length}: ${absent.slice(0, 3).join(' ')}`)
+  const foreign = locs.filter(u => !u.startsWith(`${origin}/`))
+  const hiddenIn = locs.filter(u => { const n = u.split('/icons/')[1]; return n && all[n]?.hidden })
+  check(`sitemap: только ${origin}, без скрытых иконок`, foreign.length === 0 && hiddenIn.length === 0, [...foreign, ...hiddenIn].slice(0, 3).join(' '))
+  const robots = await get('/robots.txt')
+  check('/robots.txt — User-agent и Sitemap', robots.status === 200 && /^User-agent:/m.test(robots.text) && robots.text.includes(`Sitemap: ${origin}/sitemap.xml`), `${robots.status}`)
+}
+
+console.log()
+if (failures.length) {
+  console.log(`icons: FAIL ${failures.length}`)
+  process.exit(1)
+}
+console.log('icons: профиль выполнен')

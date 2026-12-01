@@ -13,7 +13,8 @@
     "check": "node scripts/build.mjs --check",
     "test": "node --test test/*.test.mjs",
     "admin": "node admin/server.mjs",
-    "site": "node scripts/site.mjs"
+    "site": "node scripts/site.mjs",
+    "site:check": "node scripts/site-check.mjs"
   },
   "devDependencies": {
     "@bxshefby/icons-json": "workspace:*",
