@@ -1,6 +1,24 @@
-# Иконки bx24
+<!-- bx-shef-header:start -->
+<p align="center">
+  <a href="https://b24-icons.bx-shef.by/"><img src="docs/og-image.png" alt="Иконки bx24" width="100%"></a>
+</p>
 
-Иконки Битрикс24 как коллекция [Iconify](https://iconify.design) с префиксом **`bx24`**: 1686 иконок в 15 наборах.
+<p align="center">
+  <a href="https://b24-icons.bx-shef.by/"><img src="https://img.shields.io/badge/Bitrix24-Iconify-2fc6f6?style=flat&amp;labelColor=121118&amp;color=2fc6f6" alt="Bitrix24 Iconify"></a>
+  <a href="https://github.com/bx-shef/b24-icons/releases"><img src="https://img.shields.io/github/v/release/bx-shef/b24-icons?style=flat&amp;labelColor=121118&amp;color=4B3CD0" alt="Выпуск GitHub"></a>
+  <a href="https://www.npmjs.com/package/@bxshefby/icons-json"><img src="https://img.shields.io/npm/v/@bxshefby/icons-json?style=flat&amp;labelColor=121118&amp;color=4B3CD0" alt="npm @bxshefby/icons-json"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-4B3CD0?style=flat&amp;labelColor=121118&amp;color=4B3CD0" alt="MIT"></a>
+</p>
+
+# Иконки bx24 — `@bxshefby/icons-json`
+
+Коллекция иконок Битрикс24 для Iconify.
+
+[Каталог иконок](https://b24-icons.bx-shef.by/)
+<!-- bx-shef-header:end -->
+
+## Что умеет
+
 Один источник для Nuxt, Nuxt UI, b24-ui, Vue, React и обычного HTML.
 
 ```vue
@@ -11,16 +29,13 @@
 Имя иконки — `<набор>-<имя>`: `outline-check-l`, `solid-trashcan`, `file-type-vue`, `common-service-telegram`.
 В Nuxt к нему добавляется `i-bx24-`, в Iconify — `bx24:`.
 
-**Найти иконку:** каталог https://b24-icons.bx-shef.by — поиск по-русски, по-английски и по старому имени
+В каталоге есть поиск по-русски, по-английски и по старому имени
 компонента (`CheckLIcon`), темы, копирование имени в один клик.
 
 ## Ресурсы
 
 | | |
 |---|---|
-| Каталог иконок | https://b24-icons.bx-shef.by |
-| Bitrix24 UI — Vue-компоненты для приложений; MCP-сервер с поиском иконок | https://b24-ui.bx-shef.by |
-| Bitrix24 JS SDK | https://b24-js-sdk.bx-shef.by |
 | npm | [`@bxshefby/icons-json`](https://www.npmjs.com/package/@bxshefby/icons-json) · [`@bxshefby/icons-svg`](https://www.npmjs.com/package/@bxshefby/icons-svg) · [`@bxshefby/icons-migrate`](https://www.npmjs.com/package/@bxshefby/icons-migrate) |
 | План и решения | [issue #2](https://github.com/bx-shef/b24-icons/issues/2) |
 
@@ -261,6 +276,8 @@ node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md.
 
 ## Разработка
 
+**Требования.** Node.js 20+ и pnpm для запуска репозитория.
+
 ```bash
 pnpm install
 pnpm build    # icons/ → packages/*
@@ -278,3 +295,15 @@ pnpm site     # каталог → site-dist/ (образ ghcr.io/bx-shef/b24-ic
 ## Лицензия
 
 [MIT](LICENSE) © 2024 Bitrix24, © 2026 ООО «БэИксШефБай». Иконки основаны на [bitrix24/b24icons](https://github.com/bitrix24/b24icons) (MIT).
+
+---
+
+<!-- bx-shef-family:start -->
+## Другие проекты семейства
+
+| Проект | Назначение |
+| --- | --- |
+| [Bitrix24 UI](https://b24-ui.bx-shef.by/) | Компоненты Nuxt и Vue для приложений Битрикс24. |
+| [Bitrix24 JS SDK](https://b24-js-sdk.bx-shef.by/) | Клиенты JavaScript и TypeScript для REST API Битрикс24. |
+| [Шаблоны Bitrix24 UI](https://b24-ui.bx-shef.by/templates/) | Демонстрационные проекты на Nuxt и Vue. |
+<!-- bx-shef-family:end -->
