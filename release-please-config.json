@@ -16,7 +16,9 @@
         "AGENTS.md",
         "RELEASING.md",
         "scripts/site.mjs",
-        "scripts/site-check.mjs"
+        "scripts/site-check.mjs",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
       ],
       "extra-files": [
         {

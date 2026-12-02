@@ -31,6 +31,8 @@ jobs:
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
+      prs_created: ${{ steps.release.outputs.prs_created }}
+      pr_branch: ${{ fromJSON(steps.release.outputs.pr || '{}').headBranchName }}
     steps:
       - name: Propose or cut the release
         id: release
@@ -38,6 +40,25 @@ jobs:
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+  # Запуск `ci`, который действительно выполняется, на ветке PR выпуска (как в bx-shef/b24-ui, #86).
+  # Свой pull_request-запуск PR выпуска GitHub держит в action_required; этот запуск даёт результат
+  # проверок, но обязательную проверку не снимает — Approve and run по-прежнему нужен (RELEASING.md).
+  ci-release-pr:
+    needs: release-please
+    if: needs.release-please.outputs.prs_created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Run CI on the release PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ needs.release-please.outputs.pr_branch }}
+        run: |
+          [[ "$BRANCH" =~ ^release-please-- ]] || { echo "::error::unexpected branch '$BRANCH'"; exit 1; }
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
 
   # Отдельная job, чтобы `actions: write` не получал сторонний release-please-action.
   publish:
