@@ -240,8 +240,10 @@ function onGridKey(e: KeyboardEvent) {
           </h1>
           <p class="mt-3 text-(--tai-text-2)">
             {{ iconCount || '…' }} иконок коллекции Iconify <code class="font-mono">bx24</code><template v-if="summary?.version">{{ ' ' }}<a class="vsk-link" :href="`https://www.npmjs.com/package/@bxshefby/icons-json/v/${summary.version}`" target="_blank">v{{ summary.version }}</a></template> для Nuxt, b24-ui, Vue, React и SVG.
-            <span class="max-sm:hidden">Размеры и стили одной иконки собраны в одну карточку — всего {{ total || '…' }} карточек.
-            Клик по иконке копирует её имя; ищите по-русски, по-английски и по старому имени компонента.</span>
+            <!-- Абзац целиком и на телефоне: короче — крупнее него становится баннер cookie, и LCP уезжает
+                 на показ баннера (Lighthouse 02.12: 4,3 с, #72). Поиск всё равно на первом экране. -->
+            Размеры и стили одной иконки собраны в одну карточку — всего {{ total || '…' }} карточек.
+            Клик по иконке копирует её имя; ищите по-русски, по-английски и по старому имени компонента.
           </p>
           <!-- «Для AI»: три пути, как на главных b24-ui и b24-js-sdk (контракт сайтов, bx-shef/b24-ui#193) -->
           <section aria-labelledby="home-ai" class="mt-4">
