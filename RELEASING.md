@@ -20,8 +20,10 @@
 
 Выпуск не поднимают коммиты, которые меняют только сайт и его проверки: `exclude-paths` в
 `release-please-config.json` — `site`, `deploy`, `.github`, `admin`, `AGENTS.md`, `RELEASING.md`, `scripts/site.mjs`,
-`scripts/site-check.mjs`. `pnpm-lock.yaml` и `pnpm-workspace.yaml` не исключены: версии инструментов сборки
-(`@iconify/tools`, SVGO) меняют содержимое пакетов. Коммит со смешанными файлами считается целиком.
+`scripts/site-check.mjs`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`. Lockfile общий с сайтом: любое обновление
+зависимостей сайта или аудит (`tar` 8, #84) иначе выпускали бы пакеты без изменений — так вышел PR 0.6.0 (#77),
+пакеты которого побайтно равны 0.5.0. Инструменты сборки (`@iconify/tools`, SVGO) записаны в корневом
+`package.json`, он не исключён: их обновление выпуск поднимает. Коммит со смешанными файлами считается целиком.
 
 Версии с дефисом (`0.2.0-rc.1`) публикуются с dist-tag `next`, обычные — с `latest`.
 
@@ -46,8 +48,17 @@ bx-shef/b24-js-sdk (#55), разобрано в bx-shef/b24-ui (`.github/contrib
    (*Approve and run*) и дождаться зелёных `ci` и `title`.
 2. Если после слияния любого другого PR в `main` кнопка слияния заблокирована — ветка отстала
    (strict): нажать *Update branch*, подтвердить новый запуск, дождаться проверок.
-3. Запасной путь для владельца: bypass в ruleset (*Merge without waiting for requirements to be
+3. `release-please.yml` (job `ci-release-pr`, как в bx-shef/b24-ui, #86) сам запускает `ci` на ветке PR выпуска
+   через `workflow_dispatch`: результат проверок виден сразу. Удержанный запуск PR это не снимает — шаг 1 нужен.
+4. Запасной путь для владельца: bypass в ruleset (*Merge without waiting for requirements to be
    met*). Использовать только когда проверки заведомо не могут появиться.
+
+## Сторож выпуска
+
+`release-watchdog.yml` (раз в день, как в bx-shef/b24-ui, #86) открывает issue «chore: выпуск ждёт», если PR выпуска
+открыт дольше 14 дней (2 дней при открытом issue с меткой `severity:crash`) или тег выпуска есть, а версии
+`@bxshefby/icons-json` в npm нет. Повторная находка — комментарий в том же issue. Скрипты —
+`.github/scripts/watchdog-*.sh`, тест — `test/watchdog.test.mjs`. Ручной запуск с `max_open_days=0` проверяет путь отчёта.
 
 ## Настройки владельца (один раз)
 
