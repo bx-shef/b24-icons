@@ -1,0 +1,63 @@
+name: Release watchdog
+
+# Сторож выпуска — как в bx-shef/b24-ui (#86). Выпуск автоматический, но может застрять молча:
+#  1. PR выпуска release-please долго открыт — его никто не слил;
+#  2. тег и GitHub Release есть, а версии в npm нет — публикация не дошла.
+# Раз в день проверяет оба случая и открывает (или дополняет) одно issue. Без находок — тихо.
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+    inputs:
+      max_open_days:
+        description: 'Порог в днях вместо MAX_OPEN_DAYS (0 — сообщить о любом открытом PR выпуска)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-watchdog
+  cancel-in-progress: false
+
+env:
+  # Открытый дольше PR выпуска — повод напомнить. Те же числа, что в RELEASING.md.
+  MAX_OPEN_DAYS: 14
+  # При открытом issue с меткой severity:crash выпуск обещан в течение двух дней.
+  CRASH_MAX_OPEN_DAYS: 2
+  MARKER: '<!-- release-watchdog -->'
+
+jobs:
+  watch:
+    if: github.repository == 'bx-shef/b24-icons' && vars.NPM_RELEASE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      OVERRIDE_DAYS: ${{ inputs.max_open_days }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Collect findings
+        id: check
+        shell: bash
+        run: .github/scripts/watchdog-collect.sh
+
+      - name: Open or update the issue
+        if: steps.check.outputs.found == 'true'
+        shell: bash
+        run: .github/scripts/watchdog-report.sh

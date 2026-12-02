@@ -4,6 +4,8 @@ on:
   push:
     branches: [ main ]
   pull_request:
+  # ci-release-pr в release-please.yml запускает ci на ветке PR выпуска (#86)
+  workflow_dispatch:
 
 permissions:
   contents: read
