@@ -10,3 +10,8 @@ overrides:
   # Каталог на b24-ui (bx-shef/b24-icons#72): модуль b24-ui регистрирует коллекцию bx24 из своей зависимости
   # @bxshefby/icons-json — подставляем собранную здесь, чтобы сайт показывал ту же версию, что в public/data.
   '@bxshefby/icons-json': 'workspace:*'
+  # 17 уязвимостей high в tar < 8 (01.12.2026, GHSA-25mm-r35j-6hgm и др.), запрос bx-shef/b24-ui#229 → #83.
+  # tar приходит только в сборку сайта: nuxt → nitropack → @vercel/nft → @mapbox/node-pre-gyp (просит ^7, API
+  # extract/create в 8 тот же; tar 8 требует Node 22 — он во всех CI и в deploy/Dockerfile). Снять, когда
+  # node-pre-gyp сам перейдёт на tar 8.
+  tar: ^8.0.5
