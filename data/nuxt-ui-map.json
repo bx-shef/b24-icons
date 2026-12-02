@@ -1,0 +1,1748 @@
+{
+  "description": "Иконки шаблонов Nuxt UI (nuxt-ui-templates: starter, dashboard, chat, docs, landing, saas, editor, calendar и Vue-версии) → bx24. match: exact — тот же смысл и рисунок; close — тот же смысл, другой рисунок (см. note); none — честной замены нет, оставить исходную коллекцию. Ключ — имя в шаблоне без формы записи (i-lucide-x и lucide:x — одно и то же).",
+  "icons": {
+    "i-logos-nuxt-icon": {
+      "bx24": "file-type-nuxt",
+      "match": "exact",
+      "note": "Тот же цветной знак Nuxt; в bx24 он в наборе file-type (цвета сохраняются). Можно оставить logos.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-logos-tailwindcss-icon": {
+      "bx24": null,
+      "match": "none",
+      "note": "Бренда нет — оставить @iconify-json/logos.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-logos-unjs": {
+      "bx24": null,
+      "match": "none",
+      "note": "Бренда нет — оставить logos.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-logos-vue": {
+      "bx24": "file-type-vue",
+      "match": "exact",
+      "note": "Тот же цветной знак Vue (набор file-type).",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-logos-vueuse": {
+      "bx24": null,
+      "match": "none",
+      "note": "Бренда нет — оставить logos.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-accessibility": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет иконки доступности (человечек в круге). Фича «Accessible by Default» в saas — оставить lucide.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-lucide-alert-circle": {
+      "bx24": "outline-alert",
+      "match": "exact",
+      "note": "Круг с «!».",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "editor"
+      ]
+    },
+    "i-lucide-arrow-down": {
+      "bx24": "outline-arrow-down-l",
+      "match": "exact",
+      "note": "Пара к arrow-up (outline-arrow-top-l): «Move down» в меню блока.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-arrow-down-wide-narrow": {
+      "bx24": "outline-letter-sort-down",
+      "match": "close",
+      "note": "Сортировка desc колонки Email: у bx24 стрелка + «A» вместо полосок. Держать тройку в outline: arrow-up-down → change-order-2, asc → letter-sort-up. Вариант с полосками есть только залитый (main-descending-sort).",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-arrow-right": {
+      "bx24": "outline-arrow-right-l",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "docs",
+        "saas",
+        "starter",
+        "starter-vue"
+      ]
+    },
+    "i-lucide-arrow-up": {
+      "bx24": "outline-arrow-top-l",
+      "match": "exact",
+      "note": "В bx24 «up» называется top.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-arrow-up-down": {
+      "bx24": "outline-change-order-2",
+      "match": "exact",
+      "note": "Две стрелки вверх/вниз — «не отсортировано».",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-arrow-up-narrow-wide": {
+      "bx24": "outline-letter-sort-up",
+      "match": "close",
+      "note": "Сортировка asc; см. arrow-down-wide-narrow. Залитая альтернатива с полосками — main-ascending-sort.",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-arrow-up-right": {
+      "bx24": "outline-go-to-l",
+      "match": "close",
+      "note": "Голой диагональной стрелки нет; в SourceLink это знак внешней ссылки — go-to (стрелка из квадрата) тот же смысл, но с рамкой.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-at-sign": {
+      "bx24": "outline-mention",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-bell": {
+      "bx24": "outline-notification",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-between-horizontal-end": {
+      "bx24": null,
+      "match": "none",
+      "note": "Таблица: «Add column after». В bx24 нет иконок вставки строк/столбцов (editor-table-editor — просто сетка, одинаковая для всех 4 действий). Оставить lucide.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-between-horizontal-start": {
+      "bx24": null,
+      "match": "none",
+      "note": "Таблица: «Add column before». Нет аналога, оставить lucide.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-between-vertical-end": {
+      "bx24": null,
+      "match": "none",
+      "note": "Таблица: «Add row below». Нет аналога, оставить lucide.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-between-vertical-start": {
+      "bx24": null,
+      "match": "none",
+      "note": "Таблица: «Add row above». Нет аналога, оставить lucide.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-blocks": {
+      "bx24": "outline-apps",
+      "match": "close",
+      "note": "«100+ components»: сетка 2×2 квадратов, у lucide один блок смещён.",
+      "templates": [
+        "starter",
+        "starter-vue"
+      ]
+    },
+    "i-lucide-bold": {
+      "bx24": "outline-bold",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-book": {
+      "bx24": "outline-knowledge-base",
+      "match": "close",
+      "note": "Книга; на обложке bx24 строки текста. Ссылка «Docs» в saas.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-lucide-book-open": {
+      "bx24": "crm-book-open",
+      "match": "exact",
+      "note": "Открытая книга в линейном стиле (набор crm, но контурная).",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue",
+        "docs"
+      ]
+    },
+    "i-lucide-brain": {
+      "bx24": "outline-ai-reflection",
+      "match": "close",
+      "note": "Мозга нет. «Extended thinking» (чекбокс в PromptMenu) — AI-рассуждение: звёздочка в круговых стрелках. Другая метафора.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-calendar": {
+      "bx24": "outline-calendar-empty",
+      "match": "exact",
+      "note": "Пустой календарь: вид «Month» и выбор диапазона дат. outline-calendar (с «1») занят под «Day».",
+      "templates": [
+        "calendar",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-calendar-check": {
+      "bx24": "outline-calendar-with-checks",
+      "match": "close",
+      "note": "«Go to today»: в bx24 двойная галочка вместо одной.",
+      "templates": [
+        "calendar"
+      ]
+    },
+    "i-lucide-calendar-days": {
+      "bx24": "outline-calendar-with-slots",
+      "match": "exact",
+      "note": "Вид «Week»: календарь с точками.",
+      "templates": [
+        "calendar"
+      ]
+    },
+    "i-lucide-calendar-fold": {
+      "bx24": null,
+      "match": "none",
+      "note": "Вид «Year». Четвёртого различимого календаря в bx24 нет (empty/with-slots/«1» уже заняты Month/Week/Day). Оставить lucide или нарисовать.",
+      "templates": [
+        "calendar"
+      ]
+    },
+    "i-lucide-calendar-plus": {
+      "bx24": "outline-add-event",
+      "match": "exact",
+      "note": "Календарь с «+».",
+      "templates": [
+        "calendar"
+      ]
+    },
+    "i-lucide-calendar-range": {
+      "bx24": "outline-calendar",
+      "match": "close",
+      "note": "Вид «Day»: календарь с «1» вместо полос диапазона — смысл «один день» передаёт лучше.",
+      "templates": [
+        "calendar"
+      ]
+    },
+    "i-lucide-chart-area": {
+      "bx24": null,
+      "match": "none",
+      "note": "Тип графика «area» в Chart.vue. Нет площадного графика; trend-up уже занят под line — оставить lucide.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-chart-column": {
+      "bx24": "outline-graphs-diagram",
+      "match": "close",
+      "note": "Тип «bar»: столбики без осей.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-chart-line": {
+      "bx24": "outline-trend-up",
+      "match": "close",
+      "note": "Тип «line»: ломаная стрелка вверх без осей.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-chart-pie": {
+      "bx24": null,
+      "match": "none",
+      "note": "Круговой диаграммы нет (main-clock-sector — часы). Используется в Chart.vue (donut) и в статистике dashboard «Conversions». Оставить lucide.",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-check": {
+      "bx24": "outline-check-l",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-check-circle": {
+      "bx24": "outline-circle-check",
+      "match": "exact",
+      "note": "Алиас lucide circle-check-big.",
+      "templates": [
+        "dashboard",
+        "dashboard-vue",
+        "docs"
+      ]
+    },
+    "i-lucide-chevron-down": {
+      "bx24": "outline-chevron-down-l",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue",
+        "docs",
+        "editor",
+        "landing",
+        "saas",
+        "starter",
+        "starter-vue"
+      ]
+    },
+    "i-lucide-chevron-left": {
+      "bx24": "outline-chevron-left-l",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar",
+        "saas"
+      ]
+    },
+    "i-lucide-chevron-right": {
+      "bx24": "outline-chevron-right-l",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar"
+      ]
+    },
+    "i-lucide-chevrons-up-down": {
+      "bx24": "actions-expand-1",
+      "match": "exact",
+      "note": "Шевроны вверх/вниз (trailing у UserMenu/TeamsMenu). В outline такого нет, actions-expand-1 контурный.",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-circle-check": {
+      "bx24": "outline-circle-check",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "saas"
+      ]
+    },
+    "i-lucide-circle-dollar-sign": {
+      "bx24": "outline-money",
+      "match": "close",
+      "note": "Статистика «Revenue»: купюра с $ вместо монеты.",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-circle-help": {
+      "bx24": "outline-question",
+      "match": "exact",
+      "note": "Круг с «?».",
+      "templates": [
+        "docs",
+        "saas"
+      ]
+    },
+    "i-lucide-circle-pause": {
+      "bx24": "outline-notification-off",
+      "match": "close",
+      "note": "Пункт «Mute thread»: перечёркнутый колокольчик передаёт смысл лучше паузы. Паузы в круге в bx24 нет (outline-pause-l без круга).",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-circle-plus": {
+      "bx24": "outline-circle-plus",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-clipboard": {
+      "bx24": "outline-copy",
+      "match": "close",
+      "note": "Планшета нет. В editor «Copy to clipboard» стоит рядом с «Duplicate» (i-lucide-copy) — чтобы иконки не совпали, Duplicate перевести на outline-duplicate.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-cloud": {
+      "bx24": "outline-cloud",
+      "match": "exact",
+      "note": "Погода «Cloudy».",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-cloud-fog": {
+      "bx24": null,
+      "match": "none",
+      "note": "Погода «Foggy». Погодных иконок в bx24 нет — оставить lucide (весь набор погоды одной коллекцией).",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-cloud-off": {
+      "bx24": "outline-no-wifi",
+      "match": "close",
+      "note": "Бейдж «offline» в calendar: перечёркнутый Wi-Fi вместо облака.",
+      "templates": [
+        "calendar"
+      ]
+    },
+    "i-lucide-cloud-rain": {
+      "bx24": null,
+      "match": "none",
+      "note": "Погода «Rainy». Нет, оставить lucide.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-cloud-sun": {
+      "bx24": null,
+      "match": "none",
+      "note": "Погода «Partly Cloudy» и статус загрузки Weather. Нет, оставить lucide.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-code": {
+      "bx24": "outline-developer-resources",
+      "match": "exact",
+      "note": "«</>»: у bx24 со слэшем. Inline code в editor, вкладка «Code».",
+      "templates": [
+        "docs",
+        "editor",
+        "saas"
+      ]
+    },
+    "i-lucide-code-2": {
+      "bx24": "outline-developer-resources",
+      "match": "exact",
+      "note": "code-2 = старое имя code-xml.",
+      "templates": [
+        "starter",
+        "starter-vue"
+      ]
+    },
+    "i-lucide-code-xml": {
+      "bx24": "outline-developer-resources",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "docs",
+        "saas"
+      ]
+    },
+    "i-lucide-cog": {
+      "bx24": "outline-settings",
+      "match": "exact",
+      "note": "Шестерёнка (у lucide cog и settings разные шестерёнки, у bx24 одна).",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-columns-3": {
+      "bx24": "outline-columns",
+      "match": "exact",
+      "note": "«Delete column» в таблице — та же иконка столбцов, что у lucide.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-component": {
+      "bx24": "outline-main-tool",
+      "match": "exact",
+      "note": "Четыре ромба — тот же рисунок; имя bx24 другое.",
+      "templates": [
+        "docs",
+        "saas"
+      ]
+    },
+    "i-lucide-copy": {
+      "bx24": "outline-copy",
+      "match": "exact",
+      "note": "В меню блока editor (Duplicate) лучше outline-duplicate, см. clipboard.",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue",
+        "docs",
+        "editor",
+        "landing",
+        "saas"
+      ]
+    },
+    "i-lucide-copy-check": {
+      "bx24": "outline-multichoice-on",
+      "match": "close",
+      "note": "Состояние «скопировано» (пара к copy): тот же рисунок двух листов с галочкой, но имя bx24 про мультивыбор.",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "docs",
+        "landing",
+        "saas"
+      ]
+    },
+    "i-lucide-corner-down-left": {
+      "bx24": "outline-lower-right-arrow",
+      "match": "exact",
+      "note": "Стрелка «Enter» в LinkPopover.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-cpu": {
+      "bx24": null,
+      "match": "none",
+      "note": "Процессора нет. Навигация docs «MCP» — оставить lucide.",
+      "templates": [
+        "docs"
+      ]
+    },
+    "i-lucide-credit-card": {
+      "bx24": "main-credit-debit-card",
+      "match": "exact",
+      "note": "Контурная банковская карта (набор main). outline-card — карточка-документ, не банковская.",
+      "templates": [
+        "dashboard",
+        "dashboard-vue",
+        "saas"
+      ]
+    },
+    "i-lucide-database": {
+      "bx24": "outline-database",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "docs"
+      ]
+    },
+    "i-lucide-download": {
+      "bx24": "outline-download",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "docs",
+        "editor",
+        "saas"
+      ]
+    },
+    "i-lucide-droplets": {
+      "bx24": null,
+      "match": "none",
+      "note": "Влажность в Weather. Нет, оставить lucide.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-ellipsis": {
+      "bx24": "outline-more-l",
+      "match": "exact",
+      "note": "Три точки; у bx24 точки полые.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-ellipsis-vertical": {
+      "bx24": "outline-more-vertical-l",
+      "match": "exact",
+      "note": "Вертикальные три точки; полые.",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-external-link": {
+      "bx24": "outline-go-to-l",
+      "match": "exact",
+      "note": "Стрелка из квадрата.",
+      "templates": [
+        "docs",
+        "editor"
+      ]
+    },
+    "i-lucide-eye": {
+      "bx24": "outline-observer",
+      "match": "exact",
+      "note": "Глаз (вкладка «Preview»).",
+      "templates": [
+        "docs",
+        "saas"
+      ]
+    },
+    "i-lucide-file": {
+      "bx24": "outline-file",
+      "match": "close",
+      "note": "У bx24 на листе строки текста; общая иконка файла в chat станет такой же, как file-text.",
+      "templates": [
+        "chat"
+      ]
+    },
+    "i-lucide-file-code": {
+      "bx24": null,
+      "match": "none",
+      "note": "Листа с кодом нет. Фича docs «Frontmatter Support» — оставить lucide.",
+      "templates": [
+        "docs"
+      ]
+    },
+    "i-lucide-file-spreadsheet": {
+      "bx24": null,
+      "match": "none",
+      "note": "Иконка CSV-вложения в chat. Монохромной таблицы-файла нет (file-type-csv цветной). Оставить lucide, иначе CSV/PDF/прочие станут одинаковыми.",
+      "templates": [
+        "chat"
+      ]
+    },
+    "i-lucide-file-text": {
+      "bx24": "outline-file",
+      "match": "exact",
+      "note": "Лист с текстом.",
+      "templates": [
+        "chat",
+        "docs"
+      ]
+    },
+    "i-lucide-filter": {
+      "bx24": "outline-filter-funnel",
+      "match": "exact",
+      "note": "Воронка.",
+      "templates": [
+        "landing"
+      ]
+    },
+    "i-lucide-flame": {
+      "bx24": "outline-fire",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-lucide-fold-vertical": {
+      "bx24": "editor-make-shorter",
+      "match": "close",
+      "note": "AI «Reduce text»: короче строки (набор editor, залитый) вместо стрелок к линии. Смысл точнее.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-git-branch": {
+      "bx24": null,
+      "match": "none",
+      "note": "Ветки git нет. outline-structure-horizontal похож на дерево, но означает оргструктуру — не подменять. Оставить lucide.",
+      "templates": [
+        "docs"
+      ]
+    },
+    "i-lucide-git-commit-horizontal": {
+      "bx24": null,
+      "match": "none",
+      "note": "Фича «Deploy Tracking» в landing. Нет, оставить lucide.",
+      "templates": [
+        "landing"
+      ]
+    },
+    "i-lucide-globe": {
+      "bx24": "outline-earth",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "saas"
+      ]
+    },
+    "i-lucide-grip-vertical": {
+      "bx24": "outline-drag-l",
+      "match": "exact",
+      "note": "Шесть точек, ручка перетаскивания.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-heading-1": {
+      "bx24": "editor-header",
+      "match": "exact",
+      "note": "«H1» (набор editor, глиф жирнее).",
+      "templates": [
+        "docs",
+        "editor",
+        "saas"
+      ]
+    },
+    "i-lucide-heading-2": {
+      "bx24": null,
+      "match": "none",
+      "note": "Есть только H1 (editor-header). H2 оставить lucide, чтобы уровни различались.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-heading-3": {
+      "bx24": null,
+      "match": "none",
+      "note": "Есть только H1. Оставить lucide.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-heading-4": {
+      "bx24": null,
+      "match": "none",
+      "note": "Есть только H1. Оставить lucide.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-history": {
+      "bx24": "outline-clock-back",
+      "match": "close",
+      "note": "Ссылка «Changelog» в saas: дуга со стрелкой и стрелкой часов, меньше деталей, чем у lucide.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-lucide-house": {
+      "bx24": "outline-home",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "dashboard",
+        "dashboard-vue",
+        "docs",
+        "saas"
+      ]
+    },
+    "i-lucide-image": {
+      "bx24": "outline-image",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "docs",
+        "editor",
+        "saas"
+      ]
+    },
+    "i-lucide-inbox": {
+      "bx24": "outline-mail",
+      "match": "close",
+      "note": "Лотка «входящие» нет; раздел «Inbox» почты в dashboard — конверт.",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-info": {
+      "bx24": "outline-info-circle",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-italic": {
+      "bx24": "outline-italic",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-languages": {
+      "bx24": "outline-translation",
+      "match": "exact",
+      "note": "«文A».",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-layers": {
+      "bx24": "outline-layers",
+      "match": "exact",
+      "note": "У bx24 два слоя, у lucide три.",
+      "templates": [
+        "docs",
+        "landing"
+      ]
+    },
+    "i-lucide-layout-template": {
+      "bx24": "outline-browser",
+      "match": "close",
+      "note": "Пункт «Templates»: окно браузера вместо макета из блоков. main-templates — залитая версия того же.",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-lightbulb": {
+      "bx24": "outline-idea-lamp",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-line-chart": {
+      "bx24": "outline-trend-up",
+      "match": "close",
+      "note": "Алиас chart-line: статус «Generating chart» и подсказка в chat. Брать ту же иконку, что chart-line.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-link": {
+      "bx24": "outline-link",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "docs",
+        "editor"
+      ]
+    },
+    "i-lucide-list": {
+      "bx24": "outline-bulleted-list",
+      "match": "exact",
+      "note": "Маркированный список. В editor ещё и AI «Summarize».",
+      "templates": [
+        "dashboard",
+        "dashboard-vue",
+        "editor",
+        "saas"
+      ]
+    },
+    "i-lucide-list-check": {
+      "bx24": "outline-check-list",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-list-ordered": {
+      "bx24": "outline-numbered-list",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-loader-circle": {
+      "bx24": "animated-loader-wait",
+      "match": "close",
+      "note": "Спиннер с собственной анимацией (12 лучей); класс animate-spin в Chart/Weather/ImageUploadNode убрать, иначе двойное вращение. Дуговой спиннер specialized-spinner слишком тонкий, button-specialized-btn-spinner рисуется со сбитым viewBox. Проверить, что ставит b24-ui для ui.icons.loading.",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "editor"
+      ]
+    },
+    "i-lucide-lock": {
+      "bx24": "outline-lock-l",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "saas"
+      ]
+    },
+    "i-lucide-log-in": {
+      "bx24": "outline-log-in",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-lucide-log-out": {
+      "bx24": "outline-log-out",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-menu": {
+      "bx24": "outline-hamburger-menu",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar"
+      ]
+    },
+    "i-lucide-message-circle": {
+      "bx24": "outline-messenger",
+      "match": "exact",
+      "note": "Круглый пузырь.",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-message-circle-code": {
+      "bx24": null,
+      "match": "none",
+      "note": "Пузырь с кодом (docs «LLMs.txt»). Нет, оставить lucide.",
+      "templates": [
+        "docs"
+      ]
+    },
+    "i-lucide-mic": {
+      "bx24": "outline-microphone-on",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-moon": {
+      "bx24": "outline-moon",
+      "match": "exact",
+      "note": "Пара к sun.",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue",
+        "docs",
+        "saas"
+      ]
+    },
+    "i-lucide-navigation": {
+      "bx24": "outline-compass",
+      "match": "exact",
+      "note": "Рисунок — та же стрелка-навигатор, имя bx24 «compass».",
+      "templates": [
+        "docs"
+      ]
+    },
+    "i-lucide-newspaper": {
+      "bx24": "outline-newsfeed",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-lucide-notebook-pen": {
+      "bx24": null,
+      "match": "none",
+      "note": "Блокнота с ручкой нет (фича «Team Notebooks»). По смыслу можно outline-knowledge-base, но это книга, не блокнот. Оставить lucide.",
+      "templates": [
+        "landing"
+      ]
+    },
+    "i-lucide-package": {
+      "bx24": "outline-product",
+      "match": "exact",
+      "note": "Коробка-куб.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-lucide-palette": {
+      "bx24": "outline-palette",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue",
+        "docs",
+        "saas",
+        "starter",
+        "starter-vue"
+      ]
+    },
+    "i-lucide-paperclip": {
+      "bx24": "outline-attach",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-pencil": {
+      "bx24": "outline-edit-l",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "saas"
+      ]
+    },
+    "i-lucide-plus": {
+      "bx24": "outline-plus-l",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue",
+        "editor"
+      ]
+    },
+    "i-lucide-radar": {
+      "bx24": null,
+      "match": "none",
+      "note": "Радара нет (фича «Topology Mapping»). По смыслу подошёл бы outline-structure-vertical (граф), но это другая метафора. Оставить lucide.",
+      "templates": [
+        "landing"
+      ]
+    },
+    "i-lucide-redo": {
+      "bx24": "outline-redo",
+      "match": "exact",
+      "note": "Пара к undo.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-refresh-cw": {
+      "bx24": "outline-refresh",
+      "match": "exact",
+      "note": "«Replace» картинки в editor.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-repeat-2": {
+      "bx24": "outline-repeat-cycle",
+      "match": "exact",
+      "note": "«Turn into».",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-reply": {
+      "bx24": "outline-reply",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-rocket": {
+      "bx24": "outline-rocket",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "saas",
+        "starter",
+        "starter-vue"
+      ]
+    },
+    "i-lucide-rotate-ccw": {
+      "bx24": "editor-remove-formatting",
+      "match": "close",
+      "note": "Единственное место — «Reset formatting» в меню блока. Контурной стрелки против часовой в bx24 нет; «Tx» точнее по смыслу (набор editor, залитый).",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-rotate-cw": {
+      "bx24": "outline-resume",
+      "match": "exact",
+      "note": "«Regenerate» в chat: стрелка по часовой.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-rows-3": {
+      "bx24": null,
+      "match": "none",
+      "note": "Таблица: «Delete row». Иконки строк нет (пара к columns-3 → outline-columns). Оставить lucide.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-search": {
+      "bx24": "outline-search",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue",
+        "docs",
+        "saas"
+      ]
+    },
+    "i-lucide-send": {
+      "bx24": "outline-send",
+      "match": "exact",
+      "note": "Бумажный самолётик.",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-separator-horizontal": {
+      "bx24": "editor-hr",
+      "match": "close",
+      "note": "Вставка разделителя: «горизонтальная линия» из набора editor (залитая), у lucide линия со стрелками.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-settings": {
+      "bx24": "outline-settings",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar",
+        "dashboard",
+        "dashboard-vue",
+        "saas"
+      ]
+    },
+    "i-lucide-settings-2": {
+      "bx24": "outline-filter-2-lines",
+      "match": "exact",
+      "note": "Два ползунка («Display» в customers).",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-share": {
+      "bx24": "outline-share",
+      "match": "exact",
+      "note": "Стрелка из лотка.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-shield": {
+      "bx24": "outline-shield",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "dashboard",
+        "dashboard-vue",
+        "saas"
+      ]
+    },
+    "i-lucide-shield-check": {
+      "bx24": "outline-shield-checked",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "starter",
+        "starter-vue"
+      ]
+    },
+    "i-lucide-shopping-cart": {
+      "bx24": "outline-shopping-cart",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-sliders": {
+      "bx24": "outline-filter",
+      "match": "close",
+      "note": "Три ползунка; у bx24 горизонтальные, у lucide вертикальные.",
+      "templates": [
+        "docs",
+        "saas"
+      ]
+    },
+    "i-lucide-smile-plus": {
+      "bx24": "editor-insert-emoji",
+      "match": "close",
+      "note": "Вставка эмодзи: смайл со стрелкой меню вместо «+».",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-sparkles": {
+      "bx24": "outline-ai-stars",
+      "match": "exact",
+      "note": "Звёздочки AI.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-spell-check": {
+      "bx24": "editor-check-grammar",
+      "match": "close",
+      "note": "«AB✓» (набор editor, жирнее) вместо «A✓».",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-square-code": {
+      "bx24": "editor-enclose-text-in-code-tag",
+      "match": "close",
+      "note": "Блок кода: «‹•••›» без рамки (набор editor, залитый). Отличается от inline code (outline-developer-resources).",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-square-x": {
+      "bx24": "outline-text-format-cancel",
+      "match": "exact",
+      "note": "Квадрат с крестом («Clear all contents»).",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-star": {
+      "bx24": "outline-favorite",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "dashboard",
+        "dashboard-vue",
+        "docs"
+      ]
+    },
+    "i-lucide-strikethrough": {
+      "bx24": "outline-strikethrough",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-sun": {
+      "bx24": "outline-sun",
+      "match": "exact",
+      "note": "Пара к moon; ещё погода «Sunny».",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-sun-moon": {
+      "bx24": "outline-contrast",
+      "match": "close",
+      "note": "Подменю темы: круг полусветлый с лучами вместо солнца с луной.",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-table": {
+      "bx24": "editor-table-editor",
+      "match": "exact",
+      "note": "Сетка таблицы (вставка таблицы).",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-terminal": {
+      "bx24": "outline-developer-resources",
+      "match": "close",
+      "note": "Только фича saas «Developer Experience»: «</>» вместо приглашения «>_». Для настоящего терминала не подходит.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-lucide-text": {
+      "bx24": "editor-text-amount",
+      "match": "close",
+      "note": "AI «Continue sentence»: строки текста (набор editor, залитые).",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-text-quote": {
+      "bx24": "outline-quote",
+      "match": "close",
+      "note": "Цитата: кавычки вместо полосы с текстом.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-thumbs-down": {
+      "bx24": "outline-dislike",
+      "match": "exact",
+      "note": "Пара к thumbs-up.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-thumbs-up": {
+      "bx24": "outline-like",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-trash": {
+      "bx24": "outline-trashcan",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue",
+        "editor"
+      ]
+    },
+    "i-lucide-trash-2": {
+      "bx24": "outline-trashcan",
+      "match": "exact",
+      "note": "В текущей lucide trash-2 — алиас trash.",
+      "templates": [
+        "calendar"
+      ]
+    },
+    "i-lucide-triangle-alert": {
+      "bx24": "outline-alert-accent",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-type": {
+      "bx24": "outline-text",
+      "match": "close",
+      "note": "«Paragraph»: «T» со строками.",
+      "templates": [
+        "docs",
+        "editor"
+      ]
+    },
+    "i-lucide-underline": {
+      "bx24": "outline-underline",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-undo": {
+      "bx24": "outline-undo",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-unfold-vertical": {
+      "bx24": "editor-make-longer",
+      "match": "close",
+      "note": "AI «Extend text»: длиннее строки (набор editor, залитый). Пара к fold-vertical.",
+      "templates": [
+        "editor"
+      ]
+    },
+    "i-lucide-user": {
+      "bx24": "outline-person",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-user-plus": {
+      "bx24": "outline-add-person",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-users": {
+      "bx24": "outline-group",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-wallet": {
+      "bx24": "outline-wallet",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-wind": {
+      "bx24": null,
+      "match": "none",
+      "note": "Ветер в Weather. Нет, оставить lucide.",
+      "templates": [
+        "chat",
+        "chat-vue"
+      ]
+    },
+    "i-lucide-x": {
+      "bx24": "outline-cross-l",
+      "match": "exact",
+      "note": "",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue"
+      ]
+    },
+    "i-lucide-zap": {
+      "bx24": "outline-stress",
+      "match": "exact",
+      "note": "Молния, имя bx24 «stress».",
+      "templates": [
+        "landing",
+        "saas",
+        "starter",
+        "starter-vue"
+      ]
+    },
+    "i-ph-terminal-window-duotone": {
+      "bx24": null,
+      "match": "none",
+      "note": "Иконка вкладки terminal в code-group (ui.prose). Нет, оставить @iconify-json/ph.",
+      "templates": [
+        "docs",
+        "saas"
+      ]
+    },
+    "i-simple-icons-amazonwebservices": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-simple-icons-anthropic": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "docs"
+      ]
+    },
+    "i-simple-icons-bitcoin": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-simple-icons-bitcoincash": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-simple-icons-cardano": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-simple-icons-cloudflare": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-simple-icons-discord": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "docs",
+        "saas"
+      ]
+    },
+    "i-simple-icons-ethereum": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-simple-icons-github": {
+      "bx24": "social-github",
+      "match": "exact",
+      "note": "Тот же монохромный знак GitHub (currentColor).",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue",
+        "docs",
+        "editor",
+        "landing",
+        "saas",
+        "starter",
+        "starter-vue"
+      ]
+    },
+    "i-simple-icons-google": {
+      "bx24": "common-service-google",
+      "match": "close",
+      "note": "Монохромная «G», но глиф маленький в поле 42×42 — визуально мельче simple-icons. Лучше оставить simple-icons.",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "saas"
+      ]
+    },
+    "i-simple-icons-heroku": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-simple-icons-linear": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "landing"
+      ]
+    },
+    "i-simple-icons-litecoin": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-simple-icons-markdown": {
+      "bx24": "file-type-markdown",
+      "match": "close",
+      "note": "Знак «M↓» есть, но цветной (коричневый, контурный) из набора file-type, не currentColor. Для монохромной кнопки оставить simple-icons.",
+      "templates": [
+        "docs"
+      ]
+    },
+    "i-simple-icons-netlify": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-simple-icons-nuxtdotjs": {
+      "bx24": "file-type-nuxt",
+      "match": "close",
+      "note": "Знак Nuxt есть, но зелёный (file-type), не монохромный. Для монохромного использования оставить simple-icons.",
+      "templates": [
+        "docs",
+        "saas",
+        "starter"
+      ]
+    },
+    "i-simple-icons-openai": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "chat",
+        "chat-vue",
+        "docs"
+      ]
+    },
+    "i-simple-icons-ripple": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "saas"
+      ]
+    },
+    "i-simple-icons-stripe": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "landing"
+      ]
+    },
+    "i-simple-icons-supabase": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "landing"
+      ]
+    },
+    "i-simple-icons-vercel": {
+      "bx24": null,
+      "match": "none",
+      "note": "Нет, оставить simple-icons.",
+      "templates": [
+        "calendar",
+        "chat",
+        "chat-vue",
+        "dashboard",
+        "dashboard-vue",
+        "landing",
+        "saas"
+      ]
+    },
+    "i-simple-icons-vuedotjs": {
+      "bx24": "file-type-vue",
+      "match": "close",
+      "note": "Нет в icons-all.txt: встречается только в форме simple-icons:vuedotjs (starter-vue). Знак Vue есть, но цветной (file-type).",
+      "templates": [
+        "starter-vue"
+      ]
+    },
+    "i-simple-icons-x": {
+      "bx24": null,
+      "match": "none",
+      "note": "X нет; common-service-twitter — старая птица Twitter, подменять нельзя. Оставить simple-icons.",
+      "templates": [
+        "docs",
+        "saas"
+      ]
+    }
+  }
+}

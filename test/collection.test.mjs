@@ -61,3 +61,21 @@ test('renamed after publication: the old name stays an alias, hidden from search
     assert.ok(!searchable.has(from), `${from} is not in search`)
   }
 })
+
+test('nuxt-ui-map: замены шаблонов Nuxt UI — существующие видимые иконки bx24', () => {
+  const { icons: map } = read('../data/nuxt-ui-map.json')
+  assert.ok(Object.keys(map).length > 100)
+  for (const [from, { bx24, match, note }] of Object.entries(map)) {
+    assert.match(from, /^i-[a-z0-9]+(-[a-z0-9]+)+$/, from)
+    assert.ok(['exact', 'close', 'none'].includes(match), `${from}: match`)
+    if (match === 'none') {
+      assert.equal(bx24, null, `${from}: none без замены`)
+      assert.ok(note, `${from}: none — что делать`)
+      continue
+    }
+    if (match === 'close') assert.ok(note, `${from}: close — чем отличается`)
+    const target = icons.icons[bx24] ?? icons.aliases?.[bx24]
+    assert.ok(target, `${from} → ${bx24}: нет в коллекции`)
+    assert.ok(!target.hidden, `${from} → ${bx24}: скрытая иконка`)
+  }
+})
