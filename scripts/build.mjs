@@ -264,6 +264,8 @@ export declare const metadata: IconifyMetaData
 
   // packages/icons-migrate ships the legacy name map
   await fs.copyFile(resolve(DATA_DIR, 'legacy-map.json'), resolve(ROOT, 'packages/icons-migrate/legacy-map.json'))
+  // иконки шаблонов Nuxt UI → bx24 (перенос шаблонов b24-ui 1:1)
+  await fs.copyFile(resolve(DATA_DIR, 'nuxt-ui-map.json'), resolve(ROOT, 'packages/icons-migrate/nuxt-ui-map.json'))
 
   console.log('✓ packages/icons-json, packages/icons-svg, packages/icons-migrate')
   console.table(stats)

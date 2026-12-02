@@ -121,3 +121,26 @@ Also check:
 3. In the summary, list the files changed and every `manual:` item and how it was resolved.
 
 Do not rename icons yourself: if an icon is missing from the map, report it instead of guessing.
+
+## Porting a Nuxt UI template (lucide → bx24)
+
+Templates ported from Nuxt UI (`nuxt-ui-templates/*`) use `i-lucide-*` and brand icons (`i-simple-icons-*`, `i-logos-*`).
+`nuxt-ui-map.json` in this package maps each of them (as used in starter, dashboard, chat, docs, landing, saas, editor,
+calendar and the Vue versions) to `bx24`, checked side by side by eye and by meaning in the template:
+
+```json
+"i-lucide-bell": { "bx24": "outline-notification", "match": "exact", "note": "", "templates": ["dashboard"] }
+```
+
+- `exact` — replace (`i-lucide-bell` → `i-bx24-outline-notification`; in `@iconify/vue` `lucide:bell` → `bx24:outline-notification`).
+- `close` — same meaning, different picture: replace, and read `note` (e.g. `loader-circle` → `animated-loader-wait`
+  animates by itself: drop `animate-spin`).
+- `none` — no honest bx24 icon (weather, chart types, table row/column inserts, H2–H4, most brands): **keep the original
+  collection** (`@iconify-json/lucide`, `@iconify-json/simple-icons`) for these icons; never substitute a look-alike.
+- Not in the map — search the catalog / `b24-ui-search-icons`; if nothing fits by meaning, keep lucide and report it.
+- Icon names built at runtime (sort direction, chart type, weather, copy ↔ copied) — map every possible value; pairs must
+  stay consistent (`sun`/`moon`, `copy`/`copy-check`, `chevron-*`).
+- Size: bx24 outline icons draw about 20% smaller inside the same 24px box and with thinner lines than lucide. Keep the
+  template's size classes, then compare with the original in light and dark theme; if the toolbar or nav looks lighter,
+  raise the size one step for that place only.
+
