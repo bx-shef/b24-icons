@@ -14,7 +14,9 @@
         ".github",
         "admin",
         "AGENTS.md",
-        "RELEASING.md"
+        "RELEASING.md",
+        "scripts/site.mjs",
+        "scripts/site-check.mjs"
       ],
       "extra-files": [
         {

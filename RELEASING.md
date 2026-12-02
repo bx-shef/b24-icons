@@ -18,6 +18,11 @@
    - job `publish` (окружение `npm-release`, OIDC) проверяет sha256 и публикует их с provenance.
      Уже опубликованное пропускается, поэтому упавший запуск можно перезапустить.
 
+Выпуск не поднимают коммиты, которые меняют только сайт и его проверки: `exclude-paths` в
+`release-please-config.json` — `site`, `deploy`, `.github`, `admin`, `AGENTS.md`, `RELEASING.md`, `scripts/site.mjs`,
+`scripts/site-check.mjs`. `pnpm-lock.yaml` и `pnpm-workspace.yaml` не исключены: версии инструментов сборки
+(`@iconify/tools`, SVGO) меняют содержимое пакетов. Коммит со смешанными файлами считается целиком.
+
 Версии с дефисом (`0.2.0-rc.1`) публикуются с dist-tag `next`, обычные — с `latest`.
 
 Ручной запуск: Actions → NPM publish → Run workflow → выбрать **тег** `vX.Y.Z` (с ветки не публикует:
