@@ -27,12 +27,14 @@
   },
   "exports": {
     "./legacy-map.json": "./legacy-map.json",
+    "./nuxt-ui-map.json": "./nuxt-ui-map.json",
     "./package.json": "./package.json"
   },
   "files": [
     "README.md",
     "bin",
     "legacy-map.json",
+    "nuxt-ui-map.json",
     "skills"
   ],
   "engines": {
