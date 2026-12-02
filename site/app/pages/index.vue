@@ -68,6 +68,8 @@ function syncUrl(force = false, push = false) {
 const format = ref<CopyFormat>('nuxt')
 // на телефоне набор, формат, размер и выбор нескольких — под кнопкой, чтобы поиск и сетка были на первом экране
 const showOptions = ref(false)
+const detailsMounted = ref(false)
+watch(openName, (n) => { if (n) detailsMounted.value = true }, { immediate: true })
 const showInstall = ref(false)
 const iconSize = ref(32)
 onMounted(() => {
@@ -87,9 +89,12 @@ const results = computed<Bx24SearchResult[]>(() => state.ready
   ? find(debounced.value, { set: set.value || undefined, theme: theme.value || undefined })
   : [])
 
+// Первая порция — с запасом на первый экран широкого монитора; остальное — при прокрутке.
+// 240 карточек сразу давали два длинных таска при гидрации (TBT главной на телефоне ~700 мс, #72).
+const FIRST = 72
 const STEP = 240
-const limit = ref(STEP)
-watch(results, () => { limit.value = STEP })
+const limit = ref(FIRST)
+watch(results, () => { limit.value = FIRST })
 const shown = computed(() => results.value.slice(0, limit.value))
 const sentinel = ref<HTMLElement | null>(null)
 useIntersectionObserver(sentinel, ([entry]) => {
@@ -265,7 +270,8 @@ function onGridKey(e: KeyboardEvent) {
           />
         </div>
         <!-- На телефоне и планшете подключение раскрывается кнопкой, чтобы поиск был на первом экране (bx-shef/b24-icons#72) -->
-        <InstallTabs id="install" :class="showInstall ? '' : 'max-lg:hidden'" />
+        <!-- гидрация, когда блок виден: на телефоне он скрыт до кнопки «Как подключить» (TBT главной, #72) -->
+        <LazyInstallTabs id="install" hydrate-on-visible :class="showInstall ? '' : 'max-lg:hidden'" />
       </div>
       <nav v-if="summary?.popular.length" aria-label="Популярные иконки" class="mt-6 text-sm text-(--tai-text-2) flex flex-wrap gap-x-3 gap-y-1">
         <span>Часто ищут:</span>
@@ -301,6 +307,7 @@ function onGridKey(e: KeyboardEvent) {
         <B24Select v-model="setModel" :items="setItems" class="w-full sm:w-52" aria-label="Набор" />
         <B24Select
           v-model="format"
+         
           :items="COPY_FORMATS"
           class="w-full sm:w-60"
           aria-label="Что копировать по клику"
@@ -348,6 +355,7 @@ function onGridKey(e: KeyboardEvent) {
         <div class="lg:hidden mb-3">
           <B24Select
             v-model="themeModel"
+           
             :items="[{ label: 'Все темы', value: ALL }, ...themeItems.map(t => ({ label: `${t.title} · ${t.count}`, value: t.title }))]"
             class="w-full"
             aria-label="Тема"
@@ -435,7 +443,9 @@ function onGridKey(e: KeyboardEvent) {
     </div>
     <div v-if="selecting" class="h-16" />
 
-    <IconDetails
+    <!-- панель монтируется при первом открытии и дальше остаётся (анимация закрытия) — гидрация главной легче -->
+    <LazyIconDetails
+      v-if="detailsMounted"
       :group="openGroup"
       :name="openName"
       @update:name="openName = $event"
