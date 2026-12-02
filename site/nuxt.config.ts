@@ -15,6 +15,12 @@ const iconRoutes = Object.entries(collection.icons as Record<string, { hidden?: 
 export default defineNuxtConfig({
   modules: ['@bxshefby/b24ui-nuxt'],
 
+  // CSS только для компонентов, которые есть в каталоге, а не для всей библиотеки: entry.css блокирует первую
+  // отрисовку (Lighthouse mobile, #72). Опция модуля b24-ui (как в Nuxt UI) — ищет B24* в app/.
+  b24ui: {
+    experimental: { componentDetection: true }
+  },
+
   devtools: { enabled: false },
 
   css: ['~/assets/css/main.css'],
