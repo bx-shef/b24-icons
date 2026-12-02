@@ -55,7 +55,7 @@ bx-shef/b24-js-sdk: `deploy/README.md`. Проверка сайта агенто
   `packages/icons-json/search.mjs`, общий для каталога и MCP `b24-ui-search-icons` в bx-shef/b24-ui.
 - `site/` — публичный каталог: Nuxt на b24-ui (`@bxshefby/b24ui-nuxt` 2.18, иконки — строки `i-bx24-…` из этой же коллекции через `overrides`; оформление «Василёк» из документации
   b24-ui). `pnpm site` кладёт коллекцию в `site/public/data`, файлы иконок в `site/public/svg`, делает
-  `nuxt generate` и собирает `site-dist/`. Поиск на странице — тот же `searchIcons()`. Страница на каждую видимую
+  `nuxt generate` и собирает `site-dist/`. Поиск на странице — тот же `searchIcons()`. Сетка главной держит в DOM только видимые строки, SVG карточек и панели — файлы `/svg/<имя>.svg` по мере показа; `icons.json` странице не нужен (#95). Страница на каждую видимую
   иконку — `/icons/<имя>` (`site/app/pages/icons/[name].vue`, данные из `site/server/api/icon` только при генерации,
   на сервере API нет); они же в `sitemap.xml`. `/icons/` — все иконки списком ссылками; `/ai` — «Для AI» (три пути, MCP b24-ui, навыки, codemod, справочник; своего MCP нет). Шапка и главная — по контракту сайтов семейства (bx-shef/b24-ui `.github/contributing/site-contract.md`, проверка `test/smoke/site-contract.mjs --site icons`); «Создать с AI» — `CREATE_APP_URL` в `site/app/utils/resources.ts`; главная берёт число иконок,
   темы и популярные иконки из `site/server/api/summary` при генерации, поэтому они есть в HTML без JS. `llms.txt`, `llms-full.txt` (все иконки), `raw/index.md`, `raw/ai.md` и sitemap
