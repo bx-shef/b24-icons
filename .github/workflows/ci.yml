@@ -32,6 +32,10 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      # Уязвимости high в зависимостях — красный CI (bx-shef/b24-ui#229 → #83: tar < 8 не поймали,
+      # dependency-review смотрит только зависимости, которые меняет PR, а не новые advisory к старым).
+      - name: Audit
+        run: pnpm audit --audit-level high
       - run: pnpm build
       - run: pnpm test
 
