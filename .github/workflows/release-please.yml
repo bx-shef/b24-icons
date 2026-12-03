@@ -34,19 +34,33 @@ jobs:
       prs_created: ${{ steps.release.outputs.prs_created }}
       pr_branch: ${{ fromJSON(steps.release.outputs.pr || '{}').headBranchName }}
     steps:
+      # PR выпуска от GitHub App, а не от github-actions[bot]: проверки такого PR GitHub не держит в action_required,
+      # и ruleset засчитывает их без Approve and run (#97). Без приложения — GITHUB_TOKEN, как раньше (RELEASING.md).
+      - name: Token of the release app
+        id: app
+        if: vars.RELEASE_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          repositories: b24-icons
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
       - name: Propose or cut the release
         id: release
         uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         with:
+          token: ${{ steps.app.outputs.token || secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-  # Запуск `ci`, который действительно выполняется, на ветке PR выпуска (как в bx-shef/b24-ui, #86).
-  # Свой pull_request-запуск PR выпуска GitHub держит в action_required; этот запуск даёт результат
-  # проверок, но обязательную проверку не снимает — Approve and run по-прежнему нужен (RELEASING.md).
+  # Только без приложения выпуска: запуск `ci` на ветке PR выпуска (как в bx-shef/b24-ui, #86).
+  # Свой pull_request-запуск PR от GITHUB_TOKEN GitHub держит в action_required; этот запуск даёт результат
+  # проверок, но к PR не привязан и обязательную проверку не снимает — нужен Approve and run (RELEASING.md, #97).
   ci-release-pr:
     needs: release-please
-    if: needs.release-please.outputs.prs_created == 'true'
+    if: needs.release-please.outputs.prs_created == 'true' && vars.RELEASE_APP_CLIENT_ID == ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
