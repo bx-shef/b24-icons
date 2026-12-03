@@ -36,7 +36,12 @@ job `build` пропускается, а `publish` ждёт его и тоже �
 слияние только squash, ветка должна быть обновлена до `main` (strict). У владельца (роль admin)
 есть bypass.
 
-PR выпуска создаёт release-please от имени `GITHUB_TOKEN`. Запуски его проверок GitHub удерживает
+**С приложением выпуска (#97).** Если заданы переменная `RELEASE_APP_CLIENT_ID` и секрет `RELEASE_APP_PRIVATE_KEY`,
+release-please работает от GitHub App: PR выпуска открывает приложение, его `pull_request`-проверки запускаются сами,
+ruleset их засчитывает — одобрять ничего не нужно. Если ветка отстала (strict), *Update branch* тоже запускает проверки сами.
+Настройка — в таблице «Настройки владельца» ниже.
+
+**Без приложения** (как было до #97) PR выпуска создаёт release-please от имени `GITHUB_TOKEN`. Запуски его проверок GitHub удерживает
 в состоянии `action_required`: job не создаются, check run нет, ruleset ждёт `ci` и `title`, и PR
 остаётся `blocked` («Required status check is expected»). Так это выглядит на release PR в
 bx-shef/b24-js-sdk (#55), разобрано в bx-shef/b24-ui (`.github/contributing/releasing.md`,
@@ -49,7 +54,8 @@ bx-shef/b24-js-sdk (#55), разобрано в bx-shef/b24-ui (`.github/contrib
 2. Если после слияния любого другого PR в `main` кнопка слияния заблокирована — ветка отстала
    (strict): нажать *Update branch*, подтвердить новый запуск, дождаться проверок.
 3. `release-please.yml` (job `ci-release-pr`, как в bx-shef/b24-ui, #86) сам запускает `ci` на ветке PR выпуска
-   через `workflow_dispatch`: результат проверок виден сразу. Удержанный запуск PR это не снимает — шаг 1 нужен.
+   через `workflow_dispatch`: результат проверок виден сразу. Но такой запуск к PR не привязан, ruleset его
+   не засчитывает (проверено на 0.6.0, #97) — шаг 1 нужен. С приложением выпуска этот job не запускается.
 4. Запасной путь для владельца: bypass в ruleset (*Merge without waiting for requirements to be
    met*). Использовать только когда проверки заведомо не могут появиться.
 
@@ -70,6 +76,8 @@ bx-shef/b24-js-sdk (#55), разобрано в bx-shef/b24-ui (`.github/contrib
 | GitHub → Settings → Environments | Создать `npm-release`; *Deployment branches and tags* → Selected: `main` и теги `v*`; без Required reviewers. |
 | GitHub → Settings → Actions → General → Workflow permissions | *Allow GitHub Actions to create and approve pull requests* (иначе release-please не откроет PR). |
 | GitHub → Settings → Secrets and variables → Actions → Variables | `NPM_RELEASE` = `true` — выключатель всей схемы. |
+| github.com/organizations/bx-shef/settings/apps → New GitHub App | Приложение выпуска (#97), например `bx-shef-release`: Webhook — выключить; Repository permissions: **Contents — Read and write**, **Pull requests — Read and write**, **Issues — Read and write** (метки `autorelease:*`), остальное No access; *Only on this account*. Сгенерировать private key (.pem). Install App → Only select repositories → `b24-icons`. |
+| GitHub → Settings → Secrets and variables → Actions | Variable `RELEASE_APP_CLIENT_ID` = Client ID приложения; Secret `RELEASE_APP_PRIVATE_KEY` = содержимое .pem. Без них всё работает через `GITHUB_TOKEN` и одобрение проверок кликом. Проверка: Actions → Release Please → Run workflow; PR выпуска (если есть изменения) — от `bx-shef-release[bot]`, проверки без *Approve and run*. |
 | GitHub → Settings → Advanced Security | *Private vulnerability reporting* — Enable (на него ведёт `SECURITY.md`). |
 | GitHub → Settings → Advanced Security | *Dependabot alerts* и *Dependabot security updates* — Enable; *Secret scanning* и *Push protection* — Enable; *Code scanning* → *Default setup* (CodeQL). |
 | GitHub → Settings → Rules → Rulesets | `Protect main` на default-ветку: запрет удаления и force-push, PR с 0 одобрений, только squash, обязательные проверки `ci` и `title` со strict, bypass для роли Repository admin. |
