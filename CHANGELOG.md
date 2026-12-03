@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.6.0](https://github.com/bx-shef/b24-icons/compare/v0.5.0...v0.6.0) (2026-12-03)
+
+
+### Новое
+
+* **migrate:** карта иконок шаблонов Nuxt UI → bx24 и раздел навыка ([#92](https://github.com/bx-shef/b24-icons/issues/92)) ([#93](https://github.com/bx-shef/b24-icons/issues/93)) ([0cd7c3f](https://github.com/bx-shef/b24-icons/commit/0cd7c3f60a6673d5ea9d30c9f79de0570aa12663))
+* **site:** каталог на собственном B24 UI 2.18, поиск выше на телефоне, «Для AI» — три пути ([#76](https://github.com/bx-shef/b24-icons/issues/76)) ([e9b3d17](https://github.com/bx-shef/b24-icons/commit/e9b3d171022913d0fe31466cbbb18caaab8b2497))
+* **site:** шапка и главная по контракту сайтов семейства, llms-full.txt и Markdown страниц ([#72](https://github.com/bx-shef/b24-icons/issues/72)) ([#78](https://github.com/bx-shef/b24-icons/issues/78)) ([fbe4b3d](https://github.com/bx-shef/b24-icons/commit/fbe4b3d5013a4d87ec608d103255605815f420cb))
+
+
+### Исправления
+
+* **deps:** tar 8.0.5 вместо 7.x (17 уязвимостей high), pnpm audit в CI ([#83](https://github.com/bx-shef/b24-icons/issues/83)) ([#84](https://github.com/bx-shef/b24-icons/issues/84)) ([70bff77](https://github.com/bx-shef/b24-icons/commit/70bff774ce8a1a99eab478d4378523ebf27a3c39))
+* **site:** адрес сайта без схемы и в --url проверки профиля ([#72](https://github.com/bx-shef/b24-icons/issues/72)) ([#80](https://github.com/bx-shef/b24-icons/issues/80)) ([228cc3a](https://github.com/bx-shef/b24-icons/commit/228cc3ae6f4c2d0aa700d8617f2a4bb580c90a31))
+
+
+### Производительность
+
+* **site:** сетка каталога — в DOM только видимые строки, SVG файлами по мере показа ([#95](https://github.com/bx-shef/b24-icons/issues/95)) ([#96](https://github.com/bx-shef/b24-icons/issues/96)) ([30a36f9](https://github.com/bx-shef/b24-icons/commit/30a36f99b3d14c9ad3687a6510f80e73d10be902))
+
+
+### Документация
+
+* унифицировать паспорт публичного репозитория ([#82](https://github.com/bx-shef/b24-icons/issues/82)) ([1beb77d](https://github.com/bx-shef/b24-icons/commit/1beb77dabc47a476e6818101f260c18414be5f7e))
+
 ## [0.5.0](https://github.com/bx-shef/b24-icons/compare/v0.4.2...v0.5.0) (2026-12-01)
 
 
