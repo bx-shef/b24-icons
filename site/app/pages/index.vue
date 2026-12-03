@@ -108,6 +108,7 @@ const cols = computed(() => Math.max(1, Math.floor((gridWidth.value + GAP) / (ca
 const rows = computed(() => Math.ceil(results.value.length / cols.value))
 const view = ref({ first: 0, last: 6 })
 let frame = 0
+let lastFocused = 0
 function measure() {
   frame = 0
   const el = gridBox.value
@@ -115,7 +116,17 @@ function measure() {
   const top = el.getBoundingClientRect().top
   const first = Math.max(0, Math.floor(-top / rowHeight.value) - OVERSCAN)
   const last = Math.min(rows.value, Math.ceil((window.innerHeight - top) / rowHeight.value) + OVERSCAN)
-  if (first !== view.value.first || last !== view.value.last) view.value = { first, last: Math.max(first, last) }
+  if (first === view.value.first && last === view.value.last) return
+  // сфокусированная карточка уходит из DOM — фокус на сетку, а не на body; стрелки вернут его к ней (#99)
+  const active = document.activeElement as HTMLElement | null
+  if (active?.dataset.card !== undefined) {
+    const i = Number(active.dataset.index)
+    if (i < first * cols.value || i >= last * cols.value) {
+      lastFocused = i
+      el.focus({ preventScroll: true })
+    }
+  }
+  view.value = { first, last: Math.max(first, last) }
 }
 function schedule() {
   if (!frame) frame = requestAnimationFrame(measure)
@@ -246,6 +257,11 @@ function focusFirstCard() {
 }
 
 function onGridKey(e: KeyboardEvent) {
+  if (e.target === gridBox.value && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Enter', 'Tab'].includes(e.key) && !e.shiftKey) {
+    e.preventDefault()
+    focusCard(Math.min(lastFocused, results.value.length - 1))
+    return
+  }
   const card = (e.target as HTMLElement).closest<HTMLElement>('[data-card]')
   if (!card) return
   const move: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols.value, ArrowUp: -cols.value }
@@ -415,12 +431,15 @@ async function focusCard(index: number) {
         <div
           v-if="state.ready && results.length && gridWidth"
           ref="gridBox"
+          tabindex="-1"
+          aria-label="Иконки"
+          class="outline-none"
           :style="{ height: `${rows * rowHeight - GAP}px` }"
+          @keydown="onGridKey"
         >
         <div
           class="grid gap-2"
           :style="{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, transform: `translateY(${view.first * rowHeight}px)` }"
-          @keydown="onGridKey"
         >
           <div v-for="{ group, index } in shown" :key="group.base" class="group relative">
           <div
