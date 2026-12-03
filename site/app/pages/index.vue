@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { Bx24SearchResult } from '@bxshefby/icons-json/search'
-import { refDebounced, useIntersectionObserver } from '@vueuse/core'
+import { refDebounced, useElementSize, useEventListener } from '@vueuse/core'
 import { strToU8, zipSync } from 'fflate'
 
 const router = useRouter()
 const route = useRoute()
 const toast = useToast()
-const { state, find, svg, svgFile, snippet } = useCatalog()
+const { state, find, svg, svgFile, snippet, ensure } = useCatalog()
 const config = useRuntimeConfig()
 
 // Сводка, отрисованная при генерации: число иконок, темы и популярные иконки есть в HTML без JS (#46)
@@ -89,17 +89,37 @@ const results = computed<Bx24SearchResult[]>(() => state.ready
   ? find(debounced.value, { set: set.value || undefined, theme: theme.value || undefined })
   : [])
 
-// Первая порция — с запасом на первый экран широкого монитора; остальное — при прокрутке.
-// 240 карточек сразу давали два длинных таска при гидрации (TBT главной на телефоне ~700 мс, #72).
-const FIRST = 72
-const STEP = 240
-const limit = ref(FIRST)
-watch(results, () => { limit.value = FIRST })
-const shown = computed(() => results.value.slice(0, limit.value))
-const sentinel = ref<HTMLElement | null>(null)
-useIntersectionObserver(sentinel, ([entry]) => {
-  if (entry?.isIntersecting && limit.value < results.value.length) limit.value += STEP
-}, { rootMargin: '600px' })
+// ---- grid: in the DOM only the rows on screen (and a few around), not all 1264 cards (#95) ----
+// Карточки одной высоты (имя — не больше двух строк), поэтому строку и ряд считаем без замеров.
+const GAP = 8
+const OVERSCAN = 3
+const gridBox = ref<HTMLElement | null>(null)
+const { width: gridWidth } = useElementSize(gridBox)
+const cardMin = computed(() => Math.max(104, iconSize.value * 2.4))
+const cardHeight = computed(() => iconSize.value + 90)
+const rowHeight = computed(() => cardHeight.value + GAP)
+const cols = computed(() => Math.max(1, Math.floor((gridWidth.value + GAP) / (cardMin.value + GAP))))
+const rows = computed(() => Math.ceil(results.value.length / cols.value))
+const view = ref({ first: 0, last: 6 })
+let frame = 0
+function measure() {
+  frame = 0
+  const el = gridBox.value
+  if (!el) return
+  const top = el.getBoundingClientRect().top
+  const first = Math.max(0, Math.floor(-top / rowHeight.value) - OVERSCAN)
+  const last = Math.min(rows.value, Math.ceil((window.innerHeight - top) / rowHeight.value) + OVERSCAN)
+  if (first !== view.value.first || last !== view.value.last) view.value = { first, last: Math.max(first, last) }
+}
+function schedule() {
+  if (!frame) frame = requestAnimationFrame(measure)
+}
+useEventListener(import.meta.client ? window : null, 'scroll', schedule, { passive: true })
+useEventListener(import.meta.client ? window : null, 'resize', schedule, { passive: true })
+watch([results, cols, rowHeight, gridBox], () => nextTick(measure))
+const shown = computed(() => results.value
+  .slice(view.value.first * cols.value, view.value.last * cols.value)
+  .map((group, i) => ({ group, index: view.value.first * cols.value + i })))
 
 // ---- filters ----
 const setItems = computed(() => {
@@ -147,6 +167,7 @@ function nameFor(group: Bx24SearchResult) {
 }
 
 async function copy(name: string, fmt: CopyFormat = format.value) {
+  if (fmt === 'svg' || fmt === 'datauri') await ensure(name)
   const text = snippet(name, fmt)
   try {
     await navigator.clipboard.writeText(text)
@@ -173,12 +194,13 @@ function stopSelecting() {
   selected.value = []
 }
 function selectShown() {
-  for (const g of shown.value) {
+  for (const g of results.value) {
     const n = nameFor(g)
     if (!selected.value.includes(n)) selected.value.push(n)
   }
 }
 async function copySelected() {
+  if (format.value === 'svg' || format.value === 'datauri') await Promise.all(selected.value.map(ensure))
   const text = selected.value.map(n => snippet(n, format.value)).join('\n')
   try {
     await navigator.clipboard.writeText(text)
@@ -187,7 +209,8 @@ async function copySelected() {
     toast.add({ title: 'Не удалось скопировать', color: 'air-primary-alert', duration: 2500 })
   }
 }
-function downloadZip() {
+async function downloadZip() {
+  await Promise.all(selected.value.map(ensure))
   const files: Record<string, Uint8Array> = {}
   for (const n of selected.value) files[`${n}.svg`] = strToU8(svgFile(n) + '\n')
   const blob = new Blob([zipSync(files, { level: 6 })], { type: 'application/zip' })
@@ -217,21 +240,31 @@ function focusFirstCard() {
 }
 
 function onGridKey(e: KeyboardEvent) {
-  const el = e.target as HTMLElement
-  const card = el.closest<HTMLElement>('[data-card]')
+  const card = (e.target as HTMLElement).closest<HTMLElement>('[data-card]')
   if (!card) return
-  const cards = [...(card.parentElement?.querySelectorAll<HTMLElement>('[data-card]') ?? [])]
-  const i = cards.indexOf(card)
-  const columns = cards.findIndex(c => c.offsetTop !== cards[0]!.offsetTop)
-  const perRow = columns > 0 ? columns : cards.length
-  const move: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: perRow, ArrowUp: -perRow }
+  const move: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols.value, ArrowUp: -cols.value }
   if (e.key in move) {
     e.preventDefault()
-    cards[Math.min(cards.length - 1, Math.max(0, i + move[e.key]!))]?.focus()
+    const to = Math.min(results.value.length - 1, Math.max(0, Number(card.dataset.index) + move[e.key]!))
+    focusCard(to)
   } else if (e.key === 'i' || e.key === 'ш') {
     e.preventDefault()
     open(card.dataset.name!)
   }
+}
+// соседняя карточка может быть ещё не в DOM: сначала прокрутить к её строке
+async function focusCard(index: number) {
+  const find = () => gridBox.value?.querySelector<HTMLElement>(`[data-index="${index}"]`)
+  let el = find()
+  const r = el?.getBoundingClientRect()
+  if (!el || !r || r.top < 0 || r.bottom > window.innerHeight) {
+    const top = gridBox.value!.getBoundingClientRect().top + window.scrollY + Math.floor(index / cols.value) * rowHeight.value
+    window.scrollTo({ top: top - window.innerHeight / 2 + rowHeight.value / 2 })
+    measure()
+    await nextTick()
+    el = find()
+  }
+  el?.focus({ preventScroll: true })
 }
 </script>
 
@@ -375,14 +408,20 @@ function onGridKey(e: KeyboardEvent) {
 
         <div
           v-if="state.ready && results.length"
+          ref="gridBox"
+          :style="{ height: `${rows * rowHeight - GAP}px` }"
+        >
+        <div
           class="grid gap-2"
-          :style="{ gridTemplateColumns: `repeat(auto-fill, minmax(${Math.max(104, iconSize * 2.4)}px, 1fr))` }"
+          :style="{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, transform: `translateY(${view.first * rowHeight}px)` }"
           @keydown="onGridKey"
         >
           <div
-            v-for="group in shown"
+            v-for="{ group, index } in shown"
             :key="group.base"
             data-card
+            :data-index="index"
+            :style="{ height: `${cardHeight}px` }"
             :data-name="nameFor(group)"
             tabindex="0"
             role="button"
@@ -399,8 +438,8 @@ function onGridKey(e: KeyboardEvent) {
               :style="{ width: `${iconSize}px`, height: `${iconSize}px` }"
               v-html="svg(nameFor(group), iconSize)"
             />
-            <span class="text-xs text-(--tai-text-2) text-center break-all leading-tight">{{ group.base }}</span>
-            <span class="text-[10px] text-(--tai-text-2) opacity-70 text-center">
+            <span class="text-xs text-(--tai-text-2) text-center break-all leading-tight line-clamp-2 min-h-[2lh]" :title="group.base">{{ group.base }}</span>
+            <span class="text-[10px] leading-[15px] text-(--tai-text-2) opacity-70 text-center line-clamp-1">
               {{ SET_TITLES[setOf(nameFor(group), group)] ?? '' }}<template v-if="group.variants.length > 1"> · {{ variantsLabel(group.variants.length) }}</template>
             </span>
             <!-- имя для чтения с экрана — из видимого текста карточки и действия (WCAG 2.5.3) -->
@@ -416,13 +455,13 @@ function onGridKey(e: KeyboardEvent) {
             </button>
           </div>
         </div>
+        </div>
         <B24Empty
           v-else-if="state.ready"
           title="Ничего не нашлось"
           description="Попробуйте другое слово: по-русски, по-английски или старое имя компонента. Или сбросьте фильтры."
           :actions="[{ label: 'Сбросить фильтры', onClick: resetFilters }]"
         />
-        <div ref="sentinel" class="h-1" />
       </section>
     </B24Container>
 
@@ -436,7 +475,7 @@ function onGridKey(e: KeyboardEvent) {
         <span class="text-sm text-[#1b1a22] dark:text-white me-2">Выбрано: {{ selected.length }}</span>
         <B24Button size="sm" color="air-primary" label="Скачать ZIP" :disabled="!selected.length" @click="downloadZip" />
         <B24Button size="sm" color="air-secondary" label="Копировать список" :disabled="!selected.length" @click="copySelected" />
-        <B24Button size="sm" color="air-tertiary" label="Выбрать показанные" @click="selectShown" />
+        <B24Button size="sm" color="air-tertiary" label="Выбрать найденные" @click="selectShown" />
         <B24Button size="sm" color="air-tertiary" label="Снять выбор" :disabled="!selected.length" @click="selected = []" />
         <span class="hidden md:inline text-xs text-(--tai-text-2) ms-auto">Клик или пробел — выбрать, список копируется в формате «{{ COPY_FORMATS.find(f => f.value === format)?.label }}»</span>
       </B24Container>

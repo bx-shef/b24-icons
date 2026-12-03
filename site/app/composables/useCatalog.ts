@@ -1,7 +1,6 @@
 import { createSearch } from '@bxshefby/icons-json/search'
 import type { Bx24SearchIndex, Bx24IconGroup, Bx24SearchResult } from '@bxshefby/icons-json/search'
-import type { IconifyJSON } from '@iconify/types'
-import { getIconData, iconToSVG, iconToHTML, replaceIDs } from '@iconify/utils'
+import { replaceIDs } from '@iconify/utils'
 
 export const PREFIX = 'bx24'
 
@@ -38,26 +37,53 @@ export const COPY_FORMATS: { value: CopyFormat, label: string }[] = [
 interface CatalogState {
   ready: boolean
   error: string
-  icons: IconifyJSON | null
   index: Bx24SearchIndex | null
   themes: string[]
 }
 
-const state = reactive<CatalogState>({ ready: false, error: '', icons: null, index: null, themes: [] })
+const state = reactive<CatalogState>({ ready: false, error: '', index: null, themes: [] })
 let search: ReturnType<typeof createSearch> | null = null
 let loading: Promise<void> | null = null
+// SVG одной иконки — файл /svg/<имя>.svg (его пишет scripts/site.mjs, тот же, что svgFile из коллекции).
+// Грузим только то, что показано: вся коллекция (icons.json, 1,35 МБ) странице не нужна (#95).
+const files = shallowReactive(new Map<string, string>())
+const pending = new Map<string, Promise<string>>()
 const svgCache = new Map<string, string>()
 
-/** Collection data is fetched once in the browser (public/data, put there by scripts/site.mjs). */
+function ensure(name: string): Promise<string> {
+  const have = files.get(name)
+  if (have !== undefined) return Promise.resolve(have)
+  let p = pending.get(name)
+  if (!p) {
+    p = $fetch<string>(`/svg/${name}.svg`, { responseType: 'text' })
+      .then((text) => {
+        const svg = String(text).trim()
+        files.set(name, svg)
+        return svg
+      })
+      .catch(() => '')
+      .finally(() => pending.delete(name))
+    pending.set(name, p)
+  }
+  return p
+}
+
+/** Height = size, width keeps the icon's aspect ratio (viewBox). */
+function sized(file: string, size: number | string) {
+  const box = /viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"/.exec(file)
+  const h = Number(size)
+  const w = box ? Math.round(h * Number(box[1]) / Number(box[2]) * 100) / 100 : h
+  return file.replace(/^<svg([^>]*?) width="[^"]*" height="[^"]*"/, `<svg$1 width="${w}" height="${h}" aria-hidden="true"`)
+}
+
+/** Search index and themes are fetched once in the browser (public/data, put there by scripts/site.mjs). */
 export function useCatalog() {
   if (import.meta.client && !loading) {
     loading = Promise.all([
-      $fetch<IconifyJSON>('/data/icons.json'),
       $fetch<Bx24SearchIndex>('/data/search.json'),
       $fetch<{ categories?: Record<string, string[]> }>('/data/metadata.json')
-    ]).then(([icons, index, metadata]) => {
+    ]).then(([index, metadata]) => {
       state.themes = Object.keys(metadata.categories ?? {})
-      state.icons = markRaw(icons)
       state.index = markRaw(index)
       search = createSearch(index)
       state.ready = true
@@ -71,26 +97,24 @@ export function useCatalog() {
     return search(query, { ...options, limit: 100000 }).results
   }
 
-  /** Inline SVG for a variant; ids are made unique so gradients do not clash on the page. */
-  function svg(name: string, size?: number | string): string {
-    const key = `${name}@${size ?? ''}`
+  /** Inline SVG for a variant, empty until its file is loaded (reactive); ids are made unique so gradients do not clash. */
+  function svg(name: string, size: number | string = 24): string {
+    const file = files.get(name)
+    if (file === undefined) {
+      if (import.meta.client) ensure(name)
+      return ''
+    }
+    const key = `${name}@${size}`
     const cached = svgCache.get(key)
     if (cached) return cached
-    const data = state.icons && getIconData(state.icons, name)
-    if (!data) return ''
-    const r = iconToSVG(data, { height: size ?? 'auto' })
-    const html = iconToHTML(replaceIDs(r.body, `${name}-`), { ...r.attributes, 'aria-hidden': 'true' })
+    const html = file ? replaceIDs(sized(file, size), `${name}-`) : ''
     svgCache.set(key, html)
     return html
   }
 
-  /** Standalone SVG file content (real size, currentColor stays). */
+  /** Standalone SVG file content (real size, currentColor stays); call `ensure` first for icons not shown yet. */
   function svgFile(name: string): string {
-    const data = state.icons && getIconData(state.icons, name)
-    if (!data) return ''
-    // реальный размер иконки; xmlns iconToHTML добавляет сам (второй — невалидный XML)
-    const r = iconToSVG(data, { height: 'auto' })
-    return iconToHTML(r.body, r.attributes)
+    return files.get(name) ?? ''
   }
 
   function snippet(name: string, format: CopyFormat): string {
@@ -105,7 +129,7 @@ export function useCatalog() {
     }
   }
 
-  return { state, find, svg, svgFile, snippet }
+  return { state, find, svg, svgFile, snippet, ensure }
 }
 
 /** Variant chosen inside a group: by set and size. */
