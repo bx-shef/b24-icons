@@ -94,7 +94,13 @@ const results = computed<Bx24SearchResult[]>(() => state.ready
 const GAP = 8
 const OVERSCAN = 3
 const gridBox = ref<HTMLElement | null>(null)
-const { width: gridWidth } = useElementSize(gridBox)
+// ширина — у секции, которая есть с первой отрисовки: у gridBox до замера 0, сетка сначала встала бы в одну колонку (CLS, #99)
+// ResizeObserver отдаёт ширину асинхронно — первую берём сразу при монтировании.
+const gridArea = ref<HTMLElement | null>(null)
+const { width: observedWidth } = useElementSize(gridArea)
+const gridWidth = ref(0)
+onMounted(() => { gridWidth.value = gridArea.value?.clientWidth ?? 0 })
+watch(observedWidth, (w) => { if (w) gridWidth.value = w })
 const cardMin = computed(() => Math.max(104, iconSize.value * 2.4))
 const cardHeight = computed(() => iconSize.value + 90)
 const rowHeight = computed(() => cardHeight.value + GAP)
@@ -102,6 +108,7 @@ const cols = computed(() => Math.max(1, Math.floor((gridWidth.value + GAP) / (ca
 const rows = computed(() => Math.ceil(results.value.length / cols.value))
 const view = ref({ first: 0, last: 6 })
 let frame = 0
+let lastFocused = 0
 function measure() {
   frame = 0
   const el = gridBox.value
@@ -109,7 +116,17 @@ function measure() {
   const top = el.getBoundingClientRect().top
   const first = Math.max(0, Math.floor(-top / rowHeight.value) - OVERSCAN)
   const last = Math.min(rows.value, Math.ceil((window.innerHeight - top) / rowHeight.value) + OVERSCAN)
-  if (first !== view.value.first || last !== view.value.last) view.value = { first, last: Math.max(first, last) }
+  if (first === view.value.first && last === view.value.last) return
+  // сфокусированная карточка уходит из DOM — фокус на сетку, а не на body; стрелки вернут его к ней (#99)
+  const active = document.activeElement as HTMLElement | null
+  if (active?.dataset.card !== undefined) {
+    const i = Number(active.dataset.index)
+    if (i < first * cols.value || i >= last * cols.value) {
+      lastFocused = i
+      el.focus({ preventScroll: true })
+    }
+  }
+  view.value = { first, last: Math.max(first, last) }
 }
 function schedule() {
   if (!frame) frame = requestAnimationFrame(measure)
@@ -240,6 +257,11 @@ function focusFirstCard() {
 }
 
 function onGridKey(e: KeyboardEvent) {
+  if (e.target === gridBox.value && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Enter', 'Tab'].includes(e.key) && !e.shiftKey) {
+    e.preventDefault()
+    focusCard(Math.min(lastFocused, results.value.length - 1))
+    return
+  }
   const card = (e.target as HTMLElement).closest<HTMLElement>('[data-card]')
   if (!card) return
   const move: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols.value, ArrowUp: -cols.value }
@@ -368,7 +390,7 @@ async function focusCard(index: number) {
             :class="!theme ? 'bg-black/10 dark:bg-white/15 text-[#1b1a22] dark:text-white' : 'text-(--tai-text-2) hover:bg-black/5 dark:hover:bg-white/10'"
             @click="theme = ''"
           >
-            <span>Все темы</span><span class="opacity-60">{{ total }}</span>
+            <span>Все темы</span><span class="text-(--tai-text-2)">{{ total }}</span>
           </button>
           <button
             v-for="t in themeItems"
@@ -378,13 +400,13 @@ async function focusCard(index: number) {
             :class="theme === t.title ? 'bg-black/10 dark:bg-white/15 text-[#1b1a22] dark:text-white' : 'text-(--tai-text-2) hover:bg-black/5 dark:hover:bg-white/10'"
             @click="theme = t.title"
           >
-            <span>{{ t.title }}</span><span class="opacity-60">{{ t.count }}</span>
+            <span>{{ t.title }}</span><span class="text-(--tai-text-2)">{{ t.count }}</span>
           </button>
         </div>
       </nav>
 
       <!-- высота под сетку до загрузки коллекции: иначе подвал виден и потом уезжает вниз (CLS, #46) -->
-      <section aria-live="polite" class="min-w-0 min-h-screen">
+      <section ref="gridArea" aria-live="polite" class="min-w-0 min-h-screen">
         <div class="lg:hidden mb-3">
           <B24Select
             v-model="themeModel"
@@ -407,18 +429,20 @@ async function focusCard(index: number) {
         </p>
 
         <div
-          v-if="state.ready && results.length"
+          v-if="state.ready && results.length && gridWidth"
           ref="gridBox"
+          tabindex="-1"
+          aria-label="Иконки"
+          class="outline-none"
           :style="{ height: `${rows * rowHeight - GAP}px` }"
+          @keydown="onGridKey"
         >
         <div
           class="grid gap-2"
           :style="{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, transform: `translateY(${view.first * rowHeight}px)` }"
-          @keydown="onGridKey"
         >
+          <div v-for="{ group, index } in shown" :key="group.base" class="group relative">
           <div
-            v-for="{ group, index } in shown"
-            :key="group.base"
             data-card
             :data-index="index"
             :style="{ height: `${cardHeight}px` }"
@@ -427,7 +451,7 @@ async function focusCard(index: number) {
             role="button"
             :aria-pressed="selecting ? selected.includes(nameFor(group)) : undefined"
             :class="selecting && selected.includes(nameFor(group)) ? 'ring-2 ring-(--tai-accent) border-(--tai-accent) bg-black/5 dark:bg-white/10' : ''"
-            class="group relative flex flex-col items-center gap-2 rounded-lg border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 hover:border-(--tai-accent) focus-visible:outline-2 px-2 pt-4 pb-2 cursor-pointer text-[#1b1a22] dark:text-white transition-colors"
+            class="relative h-full flex flex-col items-center gap-2 rounded-lg border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 hover:border-(--tai-accent) focus-visible:outline-2 px-2 pt-4 pb-2 cursor-pointer text-[#1b1a22] dark:text-white transition-colors"
             @click="activate(nameFor(group))"
             @keydown.enter.prevent="activate(nameFor(group))"
             @keydown.space.prevent="selecting && toggle(nameFor(group))"
@@ -439,11 +463,13 @@ async function focusCard(index: number) {
               v-html="svg(nameFor(group), iconSize)"
             />
             <span class="text-xs text-(--tai-text-2) text-center break-all leading-tight line-clamp-2 min-h-[2lh]" :title="group.base">{{ group.base }}</span>
-            <span class="text-[10px] leading-[15px] text-(--tai-text-2) opacity-70 text-center line-clamp-1">
+            <span class="text-[10px] leading-[15px] text-(--tai-text-2) text-center line-clamp-1">
               {{ SET_TITLES[setOf(nameFor(group), group)] ?? '' }}<template v-if="group.variants.length > 1"> · {{ variantsLabel(group.variants.length) }}</template>
             </span>
             <!-- имя для чтения с экрана — из видимого текста карточки и действия (WCAG 2.5.3) -->
             <span class="sr-only">: {{ nameFor(group) }}, {{ selecting ? 'выбрать' : 'копировать' }}</span>
+          </div>
+            <!-- кнопка рядом с карточкой, а не внутри: вложенные интерактивные элементы (axe nested-interactive, #99) -->
             <button
               type="button"
               class="absolute top-0.5 end-0.5 size-8 sm:size-6 rounded-md text-sm sm:text-xs text-(--tai-text-2) hover:text-[#1b1a22] dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/15 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 focus-visible:opacity-100"
@@ -457,7 +483,7 @@ async function focusCard(index: number) {
         </div>
         </div>
         <B24Empty
-          v-else-if="state.ready"
+          v-else-if="state.ready && !results.length"
           title="Ничего не нашлось"
           description="Попробуйте другое слово: по-русски, по-английски или старое имя компонента. Или сбросьте фильтры."
           :actions="[{ label: 'Сбросить фильтры', onClick: resetFilters }]"
