@@ -85,6 +85,7 @@ data/legacy-map.json ────┘               ├─ @bxshefby/icons-svg  �
 
 ```bash
 pnpm add @bxshefby/icons-json
+npx nuxi module add icon   # только без Nuxt UI: Nuxt UI ставит @nuxt/icon сам
 ```
 
 ```ts
@@ -110,7 +111,8 @@ export default defineNuxtConfig({
 ### b24-ui
 
 С `@bxshefby/b24ui-nuxt` **2.17.0** ([bx-shef/b24-ui#69](https://github.com/bx-shef/b24-ui/issues/69)) пропы иконок принимают строки,
-а коллекцию `bx24` модуль регистрирует сам — настраивать `@nuxt/icon` не нужно:
+а коллекцию `bx24` модуль регистрирует сам — ставить `@bxshefby/icons-json` и настраивать `@nuxt/icon` не нужно
+(каталог сам работает на b24-ui 2.20):
 
 ```vue
 <B24Button icon="i-bx24-outline-check-l" label="Готово" />
@@ -121,7 +123,12 @@ export default defineNuxtConfig({
 
 ### Vue (`@iconify/vue`)
 
+```bash
+pnpm add @bxshefby/icons-json @iconify/vue
+```
+
 ```ts
+// main.ts — один раз, до монтирования приложения
 import { addCollection } from '@iconify/vue'
 import { icons as bx24 } from '@bxshefby/icons-json'
 
@@ -129,8 +136,17 @@ addCollection(bx24)
 ```
 
 ```vue
-<Icon icon="bx24:outline-check-l" />
+<script setup lang="ts">
+import { Icon } from '@iconify/vue'
+</script>
+
+<template>
+  <Icon icon="bx24:outline-check-l" class="size-5" />
+</template>
 ```
+
+`addCollection` кладёт в бандл всю коллекцию (≈1,3 МБ, ≈420 КБ gzip). Если нужны несколько иконок — передайте
+только их: `getIcons(bx24, ['outline-check-l', 'outline-search'])` из `@iconify/utils`.
 
 ### React (`@iconify/react`)
 
@@ -164,6 +180,18 @@ pnpm add @bxshefby/icons-svg
 
 `@bxshefby/icons-svg/svg/<набор>/<имя>.svg`, например `svg/outline/check-l.svg`.
 Одноцветные иконки рисуются `currentColor`: вставленные в HTML, они берут цвет текста (в `<img>` — чёрные).
+
+### Правила использования
+
+- **Имя — `<набор>-<имя>`**; префикс `i-bx24-` в Nuxt, Nuxt UI и b24-ui, `bx24:` в Iconify (Vue, React, HTML).
+  Размеры — частью имени (`outline-check-l`, `-m`, `-s`, `-xs`); выбирайте вариант под размер, а не масштабируйте один.
+- **Цвет.** Почти все иконки — `currentColor`: цвет задаёт текст (`class="text-…"`). Типы файлов (`file-type-*`) и иллюстрации
+  (`specialized-*`) — в собственных цветах, у части из них `currentColor` только в отдельных деталях.
+- **Размер** — классом (`size-5`) или `width`/`height`; у 69 иконок `viewBox` не квадратный — задавайте одну сторону.
+- **Имена стабильны.** До 1.0 переименование возможно только со старым именем-алиасом (`data/renames.json`);
+  после 1.0 имена не меняются. Старое имя компонента `@bitrix24/b24icons-vue` ищется в каталоге (`CheckLIcon`).
+- **Скрытые иконки** (10 иллюстраций `specialized-*`) есть в коллекции, но не в каталоге и не в поиске.
+- Версия: `@bxshefby/icons-json` — [npm](https://www.npmjs.com/package/@bxshefby/icons-json), журнал — [CHANGELOG.md](CHANGELOG.md).
 
 ### TypeScript
 
@@ -201,8 +229,9 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 | `b24-ui-search-icons` | поиск: `query` (по-русски, по-английски, `CheckLIcon`), `limit`, `set`, `theme`; возвращает имена `i-bx24-…`, картинку из каталога, варианты, темы, старое имя |
 | `b24-ui-get-icon` | одна иконка: SVG, варианты, примеры для @nuxt/icon, Vue, React, b24-ui |
 
-Инструменты работают с той версией `@bxshefby/icons-json`, что стоит в b24-ui (сейчас `^0.1`).
-Подробная страница про MCP в документации b24-ui — [bx-shef/b24-ui#93](https://github.com/bx-shef/b24-ui/issues/93).
+Инструменты работают с той версией `@bxshefby/icons-json`, что стоит в b24-ui; она видна в ответе (`collectionVersion`).
+На 03.12 это 0.5.0 — данные совпадают с 0.6.0, обновление — [bx-shef/b24-ui#259](https://github.com/bx-shef/b24-ui/issues/259).
+Подробно про MCP — [в документации b24-ui](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/).
 
 ## Переход со старой библиотеки
 
