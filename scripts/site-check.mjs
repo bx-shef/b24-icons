@@ -56,6 +56,8 @@ async function get(path) {
 }
 const canonicals = html => [...html.matchAll(/<link[^>]+rel="canonical"[^>]*>/g)].map(m => m[0].match(/href="([^"]+)"/)?.[1])
 const hrefs = html => [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'))
+/** Абсолютные адреса в тексте (HTML, Markdown) — сверка ссылок целиком, а не подстрокой. */
+const urls = text => new Set([...(text.match(/https?:\/\/[^\s"'<>()`\]]+/g) ?? []), ...hrefs(text)].map(u => u.replace(/&amp;/g, '&').replace(/[.,;:]+$/, '')))
 
 // ── Данные: схема, имена, связи ────────────────────────────────────────────
 step('данные каталога')
@@ -108,7 +110,7 @@ pageCanonical('/', home.text, '/')
 check('/: один h1', (home.text.match(/<h1[\s>]/g) ?? []).length === 1)
 check(`/: версия ${version} на странице (без JS)`, !!version && home.text.includes(`v${version}`))
 check(`/: число иконок ${visible.length} в HTML (без JS)`, home.text.includes(String(visible.length)))
-check(`/: «Создать приложение с AI» → ${VIBECODING}`, hrefs(home.text).includes(VIBECODING))
+check(`/: «Создать приложение с AI» → ${VIBECODING}`, urls(home.text).has(VIBECODING))
 check('/: поле поиска каталога с доступным именем', /<input[^>]+aria-label="Поиск иконок"/.test(home.text))
 check('/: Markdown страницы для агентов (rel=alternate)', /rel="alternate"[^>]+text\/markdown/.test(home.text))
 
@@ -138,8 +140,8 @@ const ai = await get('/ai')
 check('/ai — 200', ai.status === 200, `${ai.status}`)
 pageCanonical('/ai', ai.text, '/ai')
 const aiLinks = hrefs(ai.text)
-check('/ai: MCP b24-ui, навыки и «Создать приложение»', ai.text.includes(MCP) && aiLinks.some(h => h.includes('/docs/getting-started/ai/skills/'))
-  && aiLinks.includes(VIBECODING))
+check('/ai: MCP b24-ui, навыки и «Создать приложение»', urls(ai.text).has(MCP) && aiLinks.some(h => h.includes('/docs/getting-started/ai/skills/'))
+  && urls(ai.text).has(VIBECODING))
 
 const nope = await get('/nope-not-an-icon')
 check('неизвестный адрес — 404 страницей каталога', nope.status === 404 && /text\/html/.test(nope.type) && nope.text.includes('bx24'), `${nope.status} ${nope.type}`)
@@ -149,8 +151,8 @@ step('llms.txt, sitemap, robots')
 const llms = await get('/llms.txt')
 check('/llms.txt — 200, text/plain; charset=utf-8', llms.status === 200 && /text\/plain/.test(llms.type) && /utf-8/i.test(llms.type), `${llms.status} ${llms.type}`)
 check('llms.txt — компактный индекс Markdown (< 8 КБ, заголовок #)', /^# /.test(llms.text) && Buffer.byteLength(llms.text) < 8192, `${Buffer.byteLength(llms.text)} байт`)
-check(`llms.txt — версия ${version}, MCP, данные и «Создать приложение»`, llms.text.includes(version) && llms.text.includes(MCP)
-  && llms.text.includes('/data/search.json') && llms.text.includes(VIBECODING))
+check(`llms.txt — версия ${version}, MCP, данные и «Создать приложение»`, llms.text.includes(version) && urls(llms.text).has(MCP)
+  && llms.text.includes('/data/search.json') && urls(llms.text).has(VIBECODING))
 
 if (origin) {
   const sitemap = await get('/sitemap.xml')
