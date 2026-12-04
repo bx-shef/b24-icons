@@ -53,7 +53,7 @@ bx-shef/b24-js-sdk: `deploy/README.md`. Проверка сайта агенто
 - `data/keywords.json` — ключевые слова (ru/en) по имени группы без набора и размера (`check`, `trash-bin`).
   Правятся в `pnpm admin` (выделить одну иконку). Сборка кладёт индекс в `search.json`; поиск —
   `packages/icons-json/search.mjs`, общий для каталога и MCP `b24-ui-search-icons` в bx-shef/b24-ui.
-- `site/` — публичный каталог: Nuxt на b24-ui (`@bxshefby/b24ui-nuxt` 2.20, иконки — строки `i-bx24-…` из этой же коллекции через `overrides`; оформление «Василёк» из документации
+- `site/` — публичный каталог: Nuxt на b24-ui (`@bxshefby/b24ui-nuxt` 2.21, `tokens: 'components'`, иконки — строки `i-bx24-…` из этой же коллекции через `overrides`; оформление «Василёк» из документации
   b24-ui). `pnpm site` кладёт коллекцию в `site/public/data`, файлы иконок в `site/public/svg`, делает
   `nuxt generate` и собирает `site-dist/`. Поиск на странице — тот же `searchIcons()`. Сетка главной держит в DOM только видимые строки, SVG карточек и панели — файлы `/svg/<имя>.svg` по мере показа; `icons.json` странице не нужен (#95). Страница на каждую видимую
   иконку — `/icons/<имя>` (`site/app/pages/icons/[name].vue`, данные из `site/server/api/icon` только при генерации,
