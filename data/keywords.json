@@ -1441,6 +1441,14 @@
     "booking",
     "planner"
   ],
+  "calendar-year": [
+    "год",
+    "календарь на год",
+    "годовой",
+    "year",
+    "annual",
+    "calendar"
+  ],
   "call": [
     "звонок",
     "позвонить",
@@ -5062,6 +5070,14 @@
     "hat",
     "study"
   ],
+  "graphs-area": [
+    "график с областями",
+    "диаграмма",
+    "площадь",
+    "area chart",
+    "chart",
+    "graph"
+  ],
   "graphs-diagram": [
     "графики",
     "диаграмма",
@@ -5071,6 +5087,14 @@
     "chart",
     "diagrams",
     "scheme"
+  ],
+  "graphs-pie": [
+    "круговая диаграмма",
+    "кольцевая",
+    "доли",
+    "pie chart",
+    "donut",
+    "chart"
   ],
   "graphs-settings": [
     "графики",
@@ -5160,6 +5184,27 @@
     "шапка",
     "title",
     "heading"
+  ],
+  "header-2": [
+    "заголовок 2",
+    "подзаголовок",
+    "h2",
+    "heading 2",
+    "subheading"
+  ],
+  "header-3": [
+    "заголовок 3",
+    "подзаголовок",
+    "h3",
+    "heading 3",
+    "subheading"
+  ],
+  "header-4": [
+    "заголовок 4",
+    "подзаголовок",
+    "h4",
+    "heading 4",
+    "subheading"
   ],
   "headset": [
     "гарнитура",
@@ -5433,6 +5478,22 @@
     "paste",
     "add"
   ],
+  "insert-column-left": [
+    "вставить столбец слева",
+    "добавить колонку",
+    "таблица",
+    "add column before",
+    "insert column",
+    "table"
+  ],
+  "insert-column-right": [
+    "вставить столбец справа",
+    "добавить колонку",
+    "таблица",
+    "add column after",
+    "insert column",
+    "table"
+  ],
   "insert-emoji": [
     "вставить",
     "эмодзи",
@@ -5463,6 +5524,22 @@
     "picture",
     "add",
     "photo"
+  ],
+  "insert-row-above": [
+    "вставить строку сверху",
+    "добавить строку",
+    "таблица",
+    "add row above",
+    "insert row",
+    "table"
+  ],
+  "insert-row-below": [
+    "вставить строку снизу",
+    "добавить строку",
+    "таблица",
+    "add row below",
+    "insert row",
+    "table"
   ],
   "insert-spoiler": [
     "спойлер",
@@ -9109,6 +9186,15 @@
     "lease",
     "hall",
     "hire"
+  ],
+  "rows": [
+    "строки",
+    "ряды",
+    "таблица",
+    "удалить строку",
+    "rows",
+    "table",
+    "delete row"
   ],
   "ruby": [
     "руби",

@@ -135,8 +135,10 @@ calendar and the Vue versions) to `bx24`, checked side by side by eye and by mea
 - `exact` — replace (`i-lucide-bell` → `i-bx24-outline-notification`; in `@iconify/vue` `lucide:bell` → `bx24:outline-notification`).
 - `close` — same meaning, different picture: replace, and read `note` (e.g. `loader-circle` → `animated-loader-wait`
   animates by itself: drop `animate-spin`).
-- `none` — no honest bx24 icon (weather, chart types, table row/column inserts, H2–H4, most brands): **keep the original
+- `none` — no honest bx24 icon (weather, brands, decorative landing icons such as cpu, git, radar): **keep the original
   collection** (`@iconify-json/lucide`, `@iconify-json/simple-icons`) for these icons; never substitute a look-alike.
+- H2–H4, table row/column inserts, `rows`, area and pie charts and the year calendar are `exact` since
+  `@bxshefby/icons-json` 0.7.0; with an older version installed, update it first or keep lucide for these.
 - Not in the map — search the catalog / `b24-ui-search-icons`; if nothing fits by meaning, keep lucide and report it.
 - Icon names built at runtime (sort direction, chart type, weather, copy ↔ copied) — map every possible value; pairs must
   stay consistent (`sun`/`moon`, `copy`/`copy-check`, `chevron-*`).
