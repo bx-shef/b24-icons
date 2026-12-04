@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.7.0](https://github.com/bx-shef/b24-icons/compare/v0.6.0...v0.7.0) (2026-12-04)
+
+
+### Новое
+
+* **icons:** H2–H4, вставка строк и столбцов, строки, графики area и pie, календарь «год» ([#92](https://github.com/bx-shef/b24-icons/issues/92)) ([#107](https://github.com/bx-shef/b24-icons/issues/107)) ([2663f3f](https://github.com/bx-shef/b24-icons/commit/2663f3f13685238fef18f4c2bc18ac33719a4ad9))
+
+
+### Исправления
+
+* **site-check:** ссылки сверяются целиком, а не подстрокой (CodeQL) ([#105](https://github.com/bx-shef/b24-icons/issues/105)) ([cabe9a1](https://github.com/bx-shef/b24-icons/commit/cabe9a18feb1d25f9478f9c2d443264b1786ffa8))
+
+
+### Документация
+
+* README — установка @nuxt/icon и Vue, правила использования, версия коллекции в MCP ([#99](https://github.com/bx-shef/b24-icons/issues/99)) ([#100](https://github.com/bx-shef/b24-icons/issues/100)) ([c8f484f](https://github.com/bx-shef/b24-icons/commit/c8f484ffc970ac15f5024b842040906d684a06ea))
+
 ## [0.6.0](https://github.com/bx-shef/b24-icons/compare/v0.5.0...v0.6.0) (2026-12-03)
 
 
