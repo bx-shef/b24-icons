@@ -98,7 +98,7 @@ const downloadHref = computed(() => props.name ? `data:image/svg+xml;charset=utf
           <div v-for="row in rows" :key="row.value" class="space-y-1">
             <p class="text-xs text-(--tai-text-2)">{{ row.label }}</p>
             <div class="flex flex-col sm:flex-row gap-2 min-w-0">
-              <code class="flex-1 min-w-0 max-h-32 overflow-auto whitespace-pre-wrap break-all rounded-md bg-black/5 dark:bg-white/[0.08] ring-1 ring-inset ring-black/5 dark:ring-white/10 px-3 py-2 text-xs font-mono text-[#1b1a22] dark:text-[#e6e8eb]">{{ row.text }}</code>
+              <code tabindex="0" class="flex-1 min-w-0 max-h-32 overflow-auto whitespace-pre-wrap break-all rounded-md bg-black/5 dark:bg-white/[0.08] ring-1 ring-inset ring-black/5 dark:ring-white/10 px-3 py-2 text-xs font-mono text-[#1b1a22] dark:text-[#e6e8eb]">{{ row.text }}</code>
               <B24Button size="sm" color="air-secondary-accent" label="Копировать" @click="emit('copy', name, row.value)" />
             </div>
           </div>

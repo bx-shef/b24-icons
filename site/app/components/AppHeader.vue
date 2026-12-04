@@ -32,8 +32,12 @@ const mobileLinks = computed(() => [
 /** Поиск — поле каталога на главной; с других страниц — переход на главную, поле в фокусе (autofocus). */
 async function openSearch() {
   if (route.path !== '/') await navigateTo('/')
-  await nextTick()
-  const input = document.querySelector<HTMLInputElement>('input[aria-label="Поиск иконок"]')
+  // после перехода поле появляется не сразу (гидрация главной): ждём до ~1 с, иначе фокус остаётся на кнопке (#99)
+  let input: HTMLInputElement | null = null
+  for (let i = 0; i < 60 && !input; i++) {
+    await new Promise(r => requestAnimationFrame(r))
+    input = document.querySelector<HTMLInputElement>('input[aria-label="Поиск иконок"]')
+  }
   input?.focus()
   input?.scrollIntoView({ block: 'center' })
 }

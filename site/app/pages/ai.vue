@@ -89,7 +89,7 @@ useHead({
 
 <template>
   <B24Container class="py-8 max-w-4xl">
-    <nav class="text-sm text-(--tai-text-2) mb-4"><NuxtLink to="/" class="vsk-link">Каталог</NuxtLink> / Для AI</nav>
+    <nav aria-label="Навигационная цепочка" class="text-sm text-(--tai-text-2) mb-4"><NuxtLink to="/" class="vsk-link">Каталог</NuxtLink> / Для AI</nav>
     <h1 class="text-2xl sm:text-3xl font-semibold text-[#1b1a22] dark:text-white">Иконки bx24 для AI-агентов</h1>
     <p class="mt-2 text-(--tai-text-2)">
       {{ summary?.icons ?? '' }} иконок коллекции <code class="font-mono">bx24</code><template v-if="summary?.version"> v{{ summary.version }}</template>.

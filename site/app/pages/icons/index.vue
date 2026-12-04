@@ -24,7 +24,7 @@ useHead({
 
 <template>
   <B24Container class="py-8">
-    <nav class="text-sm text-(--tai-text-2) mb-4"><NuxtLink to="/" class="vsk-link">Каталог</NuxtLink> / Все иконки</nav>
+    <nav aria-label="Навигационная цепочка" class="text-sm text-(--tai-text-2) mb-4"><NuxtLink to="/" class="vsk-link">Каталог</NuxtLink> / Все иконки</nav>
     <h1 class="text-2xl sm:text-3xl font-semibold text-[#1b1a22] dark:text-white">Все иконки списком</h1>
     <p class="mt-1 text-(--tai-text-2)">{{ total }} иконок, {{ groups.length }} групп. Поиск и предпросмотр — в <NuxtLink to="/" class="vsk-link">каталоге</NuxtLink>.</p>
     <p class="mt-3 flex flex-wrap gap-1 text-sm">
