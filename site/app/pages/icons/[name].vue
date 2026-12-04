@@ -50,7 +50,7 @@ useHead({
 
 <template>
   <B24Container class="py-8 max-w-4xl">
-    <nav class="text-sm text-(--tai-text-2) mb-4 flex flex-wrap gap-1">
+    <nav aria-label="Навигационная цепочка" class="text-sm text-(--tai-text-2) mb-4 flex flex-wrap gap-1">
       <NuxtLink to="/" class="vsk-link">Каталог</NuxtLink>
       <template v-if="icon.group?.themes[0]">
         <span>/</span>
@@ -98,7 +98,7 @@ useHead({
         <div v-for="row in rows" :key="row.label" class="space-y-1 min-w-0">
           <p class="text-xs text-(--tai-text-2)">{{ row.label }}</p>
           <div class="flex flex-col sm:flex-row gap-2 min-w-0">
-            <code class="flex-1 min-w-0 max-h-32 overflow-auto whitespace-pre-wrap break-all rounded-md bg-black/5 dark:bg-white/[0.08] ring-1 ring-inset ring-black/5 dark:ring-white/10 px-3 py-2 text-xs font-mono text-[#1b1a22] dark:text-[#e6e8eb]">{{ row.text }}</code>
+            <code tabindex="0" class="flex-1 min-w-0 max-h-32 overflow-auto whitespace-pre-wrap break-all rounded-md bg-black/5 dark:bg-white/[0.08] ring-1 ring-inset ring-black/5 dark:ring-white/10 px-3 py-2 text-xs font-mono text-[#1b1a22] dark:text-[#e6e8eb]">{{ row.text }}</code>
             <B24Button size="sm" color="air-secondary-accent" label="Копировать" @click="copy(row.text)" />
           </div>
         </div>

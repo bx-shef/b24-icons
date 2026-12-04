@@ -12,8 +12,13 @@
     --air-theme-bg-repeat: no-repeat;
     --air-theme-bg-attachment: fixed;
   }
+  /* основной цвет текста: без него в тёмной теме всё, что не задаёт цвет само, наследует чёрный (#99) */
   body {
     font-family: var(--tai-font);
+    color: #1b1a22;
+  }
+  .dark body {
+    color: #f3f2f8;
   }
 }
 

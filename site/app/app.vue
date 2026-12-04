@@ -12,8 +12,9 @@ useSeoMeta({
 
 <template>
   <B24App :locale="ru">
+    <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 focus:rounded-md focus:px-3 focus:py-2 focus:bg-white focus:text-[#1b1a22] focus:shadow">К содержимому</a>
     <AppHeader />
-    <B24Main>
+    <B24Main id="content" tabindex="-1">
       <NuxtPage />
     </B24Main>
     <AppFooter />
