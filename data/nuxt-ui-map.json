@@ -145,33 +145,33 @@
       ]
     },
     "i-lucide-between-horizontal-end": {
-      "bx24": null,
-      "match": "none",
-      "note": "Таблица: «Add column after». В bx24 нет иконок вставки строк/столбцов (editor-table-editor — просто сетка, одинаковая для всех 4 действий). Оставить lucide.",
+      "bx24": "outline-insert-column-right",
+      "match": "exact",
+      "note": "Таблица: «Add column after» — нарисована в bx24 (#92).",
       "templates": [
         "editor"
       ]
     },
     "i-lucide-between-horizontal-start": {
-      "bx24": null,
-      "match": "none",
-      "note": "Таблица: «Add column before». Нет аналога, оставить lucide.",
+      "bx24": "outline-insert-column-left",
+      "match": "exact",
+      "note": "Таблица: «Add column before» — нарисована в bx24 (#92).",
       "templates": [
         "editor"
       ]
     },
     "i-lucide-between-vertical-end": {
-      "bx24": null,
-      "match": "none",
-      "note": "Таблица: «Add row below». Нет аналога, оставить lucide.",
+      "bx24": "outline-insert-row-below",
+      "match": "exact",
+      "note": "Таблица: «Add row below» — нарисована в bx24 (#92).",
       "templates": [
         "editor"
       ]
     },
     "i-lucide-between-vertical-start": {
-      "bx24": null,
-      "match": "none",
-      "note": "Таблица: «Add row above». Нет аналога, оставить lucide.",
+      "bx24": "outline-insert-row-above",
+      "match": "exact",
+      "note": "Таблица: «Add row above» — нарисована в bx24 (#92).",
       "templates": [
         "editor"
       ]
@@ -250,9 +250,9 @@
       ]
     },
     "i-lucide-calendar-fold": {
-      "bx24": null,
-      "match": "none",
-      "note": "Вид «Year». Четвёртого различимого календаря в bx24 нет (empty/with-slots/«1» уже заняты Month/Week/Day). Оставить lucide или нарисовать.",
+      "bx24": "outline-calendar-year",
+      "match": "exact",
+      "note": "Вид «Year» — нарисован в bx24 (#92).",
       "templates": [
         "calendar"
       ]
@@ -274,9 +274,9 @@
       ]
     },
     "i-lucide-chart-area": {
-      "bx24": null,
-      "match": "none",
-      "note": "Тип графика «area» в Chart.vue. Нет площадного графика; trend-up уже занят под line — оставить lucide.",
+      "bx24": "outline-graphs-area",
+      "match": "exact",
+      "note": "Тип графика «area» в Chart.vue — нарисован в bx24 (#92).",
       "templates": [
         "chat",
         "chat-vue"
@@ -301,9 +301,9 @@
       ]
     },
     "i-lucide-chart-pie": {
-      "bx24": null,
-      "match": "none",
-      "note": "Круговой диаграммы нет (main-clock-sector — часы). Используется в Chart.vue (donut) и в статистике dashboard «Conversions». Оставить lucide.",
+      "bx24": "outline-graphs-pie",
+      "match": "exact",
+      "note": "Круговая/кольцевая диаграмма (Chart.vue donut, «Conversions») — нарисована в bx24 (#92).",
       "templates": [
         "chat",
         "chat-vue",
@@ -751,25 +751,25 @@
       ]
     },
     "i-lucide-heading-2": {
-      "bx24": null,
-      "match": "none",
-      "note": "Есть только H1 (editor-header). H2 оставить lucide, чтобы уровни различались.",
+      "bx24": "editor-header-2",
+      "match": "exact",
+      "note": "H2 — пара к editor-header (H1), тот же шрифт.",
       "templates": [
         "editor"
       ]
     },
     "i-lucide-heading-3": {
-      "bx24": null,
-      "match": "none",
-      "note": "Есть только H1. Оставить lucide.",
+      "bx24": "editor-header-3",
+      "match": "exact",
+      "note": "H3 — пара к editor-header (H1).",
       "templates": [
         "editor"
       ]
     },
     "i-lucide-heading-4": {
-      "bx24": null,
-      "match": "none",
-      "note": "Есть только H1. Оставить lucide.",
+      "bx24": "editor-header-4",
+      "match": "exact",
+      "note": "H4 — пара к editor-header (H1).",
       "templates": [
         "editor"
       ]
@@ -1156,9 +1156,9 @@
       ]
     },
     "i-lucide-rows-3": {
-      "bx24": null,
-      "match": "none",
-      "note": "Таблица: «Delete row». Иконки строк нет (пара к columns-3 → outline-columns). Оставить lucide.",
+      "bx24": "outline-rows",
+      "match": "exact",
+      "note": "Таблица: «Delete row» — пара к outline-columns (#92).",
       "templates": [
         "editor"
       ]
