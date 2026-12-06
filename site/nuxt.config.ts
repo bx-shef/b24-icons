@@ -17,7 +17,10 @@ export default defineNuxtConfig({
 
   // CSS только для компонентов, которые есть в каталоге, а не для всей библиотеки: entry.css блокирует первую
   // отрисовку (Lighthouse mobile, #72). Опция модуля b24-ui (как в Nuxt UI) — ищет B24* в app/.
+  // tokens: 'components' — только токены Air, которые читают компоненты (b24-ui 2.21, bx-shef/b24-ui#261): без токенов
+  // чата, левого меню, bitrix-gpt и палитры, каталог их не использует.
   b24ui: {
+    tokens: 'components',
     experimental: { componentDetection: true }
   },
 
