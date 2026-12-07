@@ -169,6 +169,16 @@ if (origin) {
   check('/robots.txt — User-agent и Sitemap', robots.status === 200 && /^User-agent:/m.test(robots.text) && robots.text.includes(`Sitemap: ${origin}/sitemap.xml`), `${robots.status}`)
 }
 
+// ── Сжатие: CSS блокирует отрисовку, данные и sitemap — самые тяжёлые файлы (приёмка 07.12, #99) ─────
+step('сжатие')
+const css = home.text.match(/\/_nuxt\/entry\.[\w-]+\.css/)?.[0]
+for (const path of [css, '/data/icons.json', '/data/search.json', origin && '/sitemap.xml'].filter(Boolean)) {
+  const res = await fetch(base + path, { headers: { 'Accept-Encoding': 'gzip' } })
+  await res.arrayBuffer()
+  const enc = res.headers.get('content-encoding') ?? ''
+  check(`${path} — сжат (gzip/br)`, res.status === 200 && /gzip|br/.test(enc), `${res.status} ${enc || 'без сжатия'}`)
+}
+
 console.log()
 if (failures.length) {
   console.log(`icons: FAIL ${failures.length}`)

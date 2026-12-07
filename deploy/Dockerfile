@@ -16,6 +16,9 @@ ENV SITE_URL=${SITE_URL} \
     NUXT_PUBLIC_YANDEX_METRIKA_ID=${YANDEX_METRIKA_ID}
 COPY . .
 RUN corepack install && pnpm install --frozen-lockfile && pnpm build && pnpm site
+# Сжатие заранее для gzip_static в nginx.conf: -9 один раз при сборке вместо уровня 1 на каждый запрос; -n — без даты в .gz.
+RUN find site-dist -type f -size +1k \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.svg' \
+      -o -name '*.txt' -o -name '*.md' -o -name '*.xml' \) -exec gzip -9 -k -n {} +
 
 FROM nginxinc/nginx-unprivileged:1.29-alpine
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
