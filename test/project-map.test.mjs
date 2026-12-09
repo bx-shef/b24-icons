@@ -37,7 +37,12 @@ test('карта: команды pnpm есть в package.json', () => {
 test('карта: версии коллекции и b24-ui совпадают с package.json', () => {
   const head = map.split('\n').find(l => l.startsWith('> Последняя сверка:'))
   assert.ok(head, 'нет строки штампа')
-  assert.ok(head.includes(`коллекция ${json('packages/icons-json/package.json').version}`), head)
+  // PR выпуска поднимает версию в package.json раньше, чем карта сверена: обычная проверка
+  // допускает и предыдущий выпуск из CHANGELOG, ночная (MAP_STRICT) — только текущую версию.
+  const version = json('packages/icons-json/package.json').version
+  const released = [...readFileSync(resolve(root, 'CHANGELOG.md'), 'utf8').matchAll(/^## \[(\d+\.\d+\.\d+[^\]]*)\]/gm)].map(m => m[1])
+  const allowed = process.env.MAP_STRICT ? [version] : [version, released[released[0] === version ? 1 : 0]]
+  assert.ok(allowed.some(v => v && head.includes(`коллекция ${v} `)), `${head}\nожидается коллекция ${allowed.join(' или ')}`)
   assert.ok(head.includes(`b24ui-nuxt\` ${json('site/package.json').dependencies['@bxshefby/b24ui-nuxt']}`), head)
 })
 
