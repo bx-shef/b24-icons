@@ -47,7 +47,11 @@ export default defineNuxtConfig({
       ],
       link: [
         // canonical — на каждой странице свой (index.vue, icons/*.vue), общий здесь дал бы два тега
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
+        // SVG — для браузеров, что его понимают; ICO и PNG — запасные (старые браузеры, закладки, iOS) (#114)
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
       ]
     }
   },
