@@ -48,17 +48,24 @@ const SAMPLE = ['outline-check-l', 'main-search-2', 'outline-trashcan', 'file-ty
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
 const failures = []
+/** Текст извне (ответы MCP, заголовки) — в одну строку, без управляющих символов и команд раннера `::`. */
+const clean = s => String(s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/::/g, ': :').slice(0, 200)
 function check(name, ok, detail = '') {
-  console.log(`${ok ? '  ok ' : ' FAIL'}  ${name}${!ok && detail ? `\n        ${detail}` : ''}`)
+  console.log(`${ok ? '  ok ' : ' FAIL'}  ${name}${!ok && detail ? `\n        ${clean(detail)}` : ''}`)
   if (!ok) failures.push(name)
   return ok
 }
 function step(title) {
   console.log(`\n${title}`)
 }
+const TIMEOUT = 20000
 async function get(path) {
-  const res = await fetch(base + path, { redirect: 'manual' })
-  return { status: res.status, type: res.headers.get('content-type') ?? '', text: await res.text() }
+  try {
+    const res = await fetch(base + path, { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT) })
+    return { status: res.status, type: res.headers.get('content-type') ?? '', text: await res.text() }
+  } catch (e) {
+    return { status: 0, type: '', text: '', error: e.message }
+  }
 }
 const canonicals = html => [...html.matchAll(/<link[^>]+rel="canonical"[^>]*>/g)].map(m => m[0].match(/href="([^"]+)"/)?.[1])
 const hrefs = html => [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'))
@@ -168,15 +175,17 @@ const svgMissing = []
 const names = Object.keys(all)
 for (let i = 0; i < names.length; i += 16) {
   await Promise.all(names.slice(i, i + 16).map(async n => {
-    const r = await fetch(`${base}/svg/${n}.svg`, { method: 'HEAD' }).catch(() => null)
+    const head = () => fetch(`${base}/svg/${n}.svg`, { method: 'HEAD', signal: AbortSignal.timeout(TIMEOUT) }).catch(() => null)
+    let r = await head()
+    // 429/503 от прокси и сбой сети — не «нет файла»: один повтор с паузой
+    if (!r || r.status === 429 || r.status === 503) { await new Promise(z => setTimeout(z, 2000)); r = await head() }
     if (r?.status !== 200) svgMissing.push(`${n} ${r?.status ?? 'сеть'}`)
   }))
 }
-check(`/svg/: файл у каждой из ${names.length} иконок`, svgMissing.length === 0, `нет ${svgMissing.length}: ${svgMissing.slice(0, 3).join(', ')}`)
+check(`/svg/: файл у каждой из ${names.length} иконок`, names.length > 0 && svgMissing.length === 0, `нет ${svgMissing.length}: ${svgMissing.slice(0, 3).join(', ')}`)
 
-const ogImage = await fetch(base + '/og-image.png')
-await ogImage.arrayBuffer()
-check('/og-image.png — 200, image/png', ogImage.status === 200 && /image\/png/.test(ogImage.headers.get('content-type') ?? ''), `${ogImage.status}`)
+const ogImage = await get('/og-image.png')
+check('/og-image.png — 200, image/png', ogImage.status === 200 && /image\/png/.test(ogImage.type), `${ogImage.status}`)
 
 const nope = await get('/nope-not-an-icon')
 check('неизвестный адрес — 404 страницей каталога', nope.status === 404 && /text\/html/.test(nope.type) && nope.text.includes('bx24'), `${nope.status} ${nope.type}`)
@@ -188,10 +197,10 @@ check('/llms.txt — 200, text/plain; charset=utf-8', llms.status === 200 && /te
 check('llms.txt — компактный индекс Markdown (< 8 КБ, заголовок #)', /^# /.test(llms.text) && Buffer.byteLength(llms.text) < 8192, `${Buffer.byteLength(llms.text)} байт`)
 check(`llms.txt — версия ${version}, MCP, данные и «Создать приложение»`, llms.text.includes(version) && urls(llms.text).has(MCP)
   && llms.text.includes('/data/search.json') && urls(llms.text).has(VIBECODING))
-check(`llms.txt — ${visible.length} иконок и ${hiddenNames.length} скрытых названы`, llms.text.includes(`${visible.length} иконок`)
-  && (!hiddenNames.length || llms.text.includes(`${hiddenNames.length} скрыт`)))
+check(`llms.txt — ${visible.length} иконок и ${hiddenNames.length} скрытых названы`, new RegExp(`(?<!\\d)${visible.length} иконок`).test(llms.text)
+  && (!hiddenNames.length || new RegExp(`(?<!\\d)${hiddenNames.length} скрыт`).test(llms.text)))
 const full = await get('/llms-full.txt')
-if (full.status === 200) {
+if (check('/llms-full.txt — 200, text/plain', full.status === 200 && /text\/plain/.test(full.type), `${full.status} ${full.type}`)) {
   // строка группы: «- `i-bx24-<основная>` — варианты: `i-bx24-…`, … — ключевые слова: …»
   const listed = new Set(full.text.split('\n').filter(l => l.startsWith('- `i-bx24-'))
     .flatMap(l => [...l.matchAll(/`i-bx24-([a-z0-9-]+)`/g)].map(m => m[1])))
@@ -217,47 +226,94 @@ if (origin) {
 }
 
 // ── MCP b24-ui: те же данные, что в каталоге (#111) ─────────────────────────
+// Сразу после выпуска MCP может отставать: b24-ui подтягивает коллекцию своим выпуском. Отставание до LAG_HOURS
+// от публикации версии в npm — не ошибка; дольше — FAIL («MCP не отстаёт», bx-shef/b24-ui#300).
+const LAG_HOURS = 48
 if (args.mcp) {
   step(`MCP ${args.mcp}`)
   let id = 1
+  const sleep = ms => new Promise(r => setTimeout(r, ms))
   const call = async (name, args_) => {
-    for (let attempt = 0; attempt < 5; attempt++) {
-      const res = await fetch(args.mcp, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
-        body: JSON.stringify({ jsonrpc: '2.0', id: id++, method: 'tools/call', params: { name, arguments: args_ } })
-      }).catch(() => null)
-      const text = res ? await res.text() : ''
-      const line = text.startsWith('{') ? text : text.split('\n').find(l => l.startsWith('data:'))?.slice(5)
-      if (res?.status === 200 && line) {
-        const j = JSON.parse(line)
-        if (j.result?.isError) return { error: j.result.content?.[0]?.text ?? 'ошибка' }
-        return j.result?.structuredContent ?? JSON.parse(j.result?.content?.[0]?.text ?? '{}')
+    const reqId = id++
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      let res = null, text = ''
+      try {
+        res = await fetch(args.mcp, {
+          method: 'POST',
+          signal: AbortSignal.timeout(15000),
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: reqId, method: 'tools/call', params: { name, arguments: args_ } })
+        })
+        text = await res.text()
+      } catch (e) {
+        if (attempt === 3) return { error: `сеть: ${e.message}` }
+        await sleep(2000 * attempt)
+        continue
       }
-      await new Promise(r => setTimeout(r, 2000 * (attempt + 1)))  // 429 и сбои — повтор с паузой
+      // повторяем только 429 и 5xx; 4xx — ошибка запроса, повтор не поможет
+      if (res.status === 429 || res.status >= 500) {
+        if (attempt === 3) return { error: `HTTP ${res.status}` }
+        await sleep(Math.min(10, Number(res.headers.get('retry-after')) || 2 * attempt) * 1000)
+        continue
+      }
+      if (res.status !== 200) return { error: `HTTP ${res.status}` }
+      try {
+        // JSON или SSE: в SSE берём событие с ответом на наш id, а не уведомление
+        const msgs = text.trimStart().startsWith('{') ? [text]
+          : text.split('\n').filter(l => l.startsWith('data:')).map(l => l.slice(5))
+        const j = msgs.map(m => JSON.parse(m)).find(m => m?.id === reqId)
+        if (!j) return { error: 'нет ответа с нужным id' }
+        if (j.error) return { error: j.error.message ?? 'ошибка JSON-RPC' }
+        if (j.result?.isError) return { error: j.result.content?.[0]?.text ?? 'ошибка инструмента' }
+        const out = j.result?.structuredContent ?? JSON.parse(j.result?.content?.[0]?.text ?? 'null')
+        return out && typeof out === 'object' ? out : { error: 'ответ не объект' }
+      } catch {
+        return { error: `ответ не JSON: ${text.slice(0, 120)}` }
+      }
     }
-    return { error: 'MCP не ответил' }
   }
   const probe = await call('b24-ui-search-icons', { query: 'check' })
-  check(`MCP: версия коллекции ${version}`, probe.collectionVersion === version, probe.error ?? `в MCP ${probe.collectionVersion}`)
-  const pick = [...SAMPLE, ...visible.filter((_, i) => i % 200 === 0)].filter(n => all[n])
-  const bad = []
-  for (const n of pick) {
-    const r = await call('b24-ui-get-icon', { name: n })
-    const body = r.svg?.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
-    if (body !== all[n].body) bad.push(`${n}: ${r.error ?? 'SVG другой'}`)
-  }
-  check(`MCP get-icon: SVG ${pick.length} иконок = каталог`, bad.length === 0, bad.slice(0, 3).join('; '))
-  if (hiddenNames.length) {
-    const h = hiddenNames[0]
-    const r = await call('b24-ui-get-icon', { name: h })
-    check(`MCP get-icon ${h}: отдаёт с пометкой hidden`, r.hidden === true, r.error ?? `hidden ${r.hidden}`)
-    const leaked = []
-    for (const n of hiddenNames.slice(0, 3)) {
-      const s = await call('b24-ui-search-icons', { query: n.replace(/^[a-z]+-/, '').replace(/-/g, ' ') })
-      for (const i of s.icons ?? []) if (all[String(i.name).replace(/^i-bx24-/, '')]?.hidden) leaked.push(i.name)
+  if (check('MCP отвечает (search-icons)', !probe.error && Array.isArray(probe.icons) && probe.icons.length > 0, probe.error ?? 'пустой ответ')) {
+    const mcpVersion = String(probe.collectionVersion ?? '')
+    if (mcpVersion === version) check(`MCP: версия коллекции ${version}`, true)
+    else {
+      let hours = Infinity
+      try {
+        const reg = await fetch('https://registry.npmjs.org/@bxshefby/icons-json', { signal: AbortSignal.timeout(TIMEOUT) }).then(r => r.json())
+        const at = Date.parse(reg.time?.[version])
+        if (at) hours = (Date.now() - at) / 3.6e6
+      } catch {}
+      const ok = hours < LAG_HOURS
+      check(`MCP: версия коллекции ${version}${ok ? ` (в MCP ${clean(mcpVersion)}: отставание ${Math.round(hours)} ч, допуск ${LAG_HOURS} ч)` : ''}`, ok,
+        `в MCP ${mcpVersion}; ${version} вышла в npm ${Number.isFinite(hours) ? `${Math.round(hours)} ч назад` : '— время неизвестно'}`)
     }
-    check('MCP search-icons: скрытые иконки не находятся', leaked.length === 0, leaked.slice(0, 3).join(', '))
+    // SVG выборки и одной скрытой иконки — тот же body, что в каталоге
+    const pick = [...SAMPLE, ...visible.filter((_, i) => i % 200 === 0), ...hiddenNames.slice(0, 1)].filter(n => all[n])
+    const bad = []
+    const svgs = {}
+    for (const n of pick) {
+      const r = await call('b24-ui-get-icon', { name: n })
+      svgs[n] = r
+      const body = typeof r.svg === 'string' ? r.svg.trim().replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') : null
+      if (body !== all[n].body) bad.push(`${n}: ${r.error ?? 'SVG другой'}`)
+    }
+    check(`MCP get-icon: SVG ${pick.length} иконок = каталог`, pick.length > 0 && bad.length === 0, bad.slice(0, 3).join('; '))
+    if (hiddenNames.length) {
+      const h = hiddenNames[0]
+      check(`MCP get-icon ${h}: отдаёт с пометкой hidden`, svgs[h]?.hidden === true, svgs[h]?.error ?? `hidden ${svgs[h]?.hidden}`)
+      // поиск по полному имени и по словам имени: скрытая не должна найтись ни так, ни так
+      const leaked = [], errors = []
+      const bare = s => String(s).replace(/^i-bx24-/, '').replace(/^bx24:/, '')
+      for (const n of hiddenNames) {
+        for (const query of [n, n.replace(/^[a-z]+-/, '').replace(/-/g, ' ')]) {
+          const s = await call('b24-ui-search-icons', { query })
+          if (s.error || !Array.isArray(s.icons)) { errors.push(`${query}: ${s.error ?? 'нет icons'}`); continue }
+          for (const i of s.icons) if (all[bare(i?.name)]?.hidden) leaked.push(bare(i.name))
+        }
+      }
+      check(`MCP search-icons: ${hiddenNames.length} скрытых не находятся`, leaked.length === 0 && errors.length === 0,
+        [...new Set(leaked)].slice(0, 3).join(', ') || errors.slice(0, 2).join('; '))
+    }
   }
 }
 

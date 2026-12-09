@@ -18,7 +18,7 @@ jobs:
   prod:
     if: github.repository == 'bx-shef/b24-icons'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,6 +33,10 @@ jobs:
           url="${url:-https://b24-icons.bx-shef.by}"
           status=0
           node scripts/site-check.mjs --url "$url" --mcp https://b24-ui.bx-shef.by/mcp > site-check.txt || status=$?
+          # вывод содержит текст MCP соседа: команды раннера «::» в нём не исполняем, в сводке — ограда ~~~~
+          token="$(openssl rand -hex 16)"
+          echo "::stop-commands::$token"
           cat site-check.txt
-          { echo "### Профиль Icons: $url"; echo '```'; grep -v '^  ok' site-check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::$token::"
+          { echo "### Профиль Icons: $url"; echo '~~~~'; grep -v '^  ok' site-check.txt | sed 's/~~~~/~ ~ ~ ~/g'; echo '~~~~'; } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
