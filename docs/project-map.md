@@ -33,7 +33,7 @@ b24-js-sdk и любых проектов. Имя в Nuxt и b24-ui — `i-bx24-
 | Каталог, поиск, `llms.txt`, SVG и MCP b24-ui отдают одну коллекцию | `scripts/site-check.mjs`, ночью с `--mcp` (#118) | ✅ |
 | Карта Nuxt UI → `bx24` для 11 шаблонов, без подстановок «похожих» | `data/nuxt-ui-map.json`, `test/collection.test.mjs` | ✅ 188 иконок, перенос — в b24-ui |
 | Переход со старой библиотеки: codemod и навык | `test/migrate.test.mjs`, практический прогон (`AGENTS.md`) | ✅ |
-| Каталог доступен (WCAG AA), быстрый, без регрессий виртуализации | Lighthouse, axe, контракт сайтов b24-ui | ✅ замеры #99; визуальный аудит — [#112](https://github.com/bx-shef/b24-icons/issues/112) |
+| Каталог доступен (WCAG AA), быстрый, без регрессий виртуализации | Lighthouse, axe, контракт сайтов b24-ui | ✅ замеры #99; визуальный аудит [#112](https://github.com/bx-shef/b24-icons/issues/112) исправлен (#124, #126), ждёт пересъёмки аудитом |
 | Шаблоны b24-ui на `bx24` → выпуск 1.0 | [bx-shef/b24-ui#246](https://github.com/bx-shef/b24-ui/issues/246) | ⏳ ждёт b24-ui |
 
 ## 2. Основная функция и её проверка
@@ -91,13 +91,14 @@ Node 22 (CI и образ; `engines` — ≥ 20), pnpm из `packageManager` (`c
 
 - Слияние в `main` → `site-image.yml` собирает образ `ghcr.io/bx-shef/b24-icons-site:latest` и `:sha-<коммит>` →
   Watchtower на сервере bx-shef подтягивает его за несколько минут. Подробно — [`deploy/README.md`](../deploy/README.md).
-- Какая коллекция на стенде: `curl -s https://b24-icons.bx-shef.by/data/search.json | head -c 80` (поле `version`)
-  или первая строка `llms.txt`. Какой коммит: тег `sha-…` образа в ghcr (Packages → b24-icons-site), который
-  совпадает с последним успешным `site-image` на `main`.
+- Что на стенде: `curl -s https://b24-icons.bx-shef.by/version.json` → `{"collection":"0.7.0","revision":"<коммит main>"}`
+  (пишет `scripts/site.mjs`, коммит передаёт `site-image.yml`; `site-check` сверяет `collection` с данными каталога).
+  Запасные пути: поле `version` в `/data/search.json`, тег `sha-…` образа в ghcr (Packages → b24-icons-site).
 - npm: release-please открывает PR выпуска по коммитам `feat`/`fix`; слияние PR выпуска публикует пакеты
   (`npm-publish.yml`). **Выпуск и публикация — только по разрешению владельца.** Правки только сайта и проверок
   не должны попадать в выпуск (`exclude-paths` в `release-please-config.json`); PR выпуска 0.8.0
-  ([#117](https://github.com/bx-shef/b24-icons/pull/117)) собран только из таких правок — разбор в разделе 8.
+  ([#117](https://github.com/bx-shef/b24-icons/pull/117)) сначала собрался из таких правок (`exclude-paths` дополнен в #121);
+  теперь в нём есть правка пакета — ключевые слова поиска (#123) — разбор в разделе 8.
 
 ## 7. Процесс
 
@@ -110,10 +111,10 @@ Node 22 (CI и образ; `engines` — ≥ 20), pnpm из `packageManager` (`c
 
 | Что | Где | Чьё |
 |---|---|---|
-| Визуальный аудит каталога: поиск ниже первого экрана, подписи 10 px, превью в тёмной теме, меню телефона | [#112](https://github.com/bx-shef/b24-icons/issues/112) | наше |
-| Превью ссылок: `favicon.ico`, `apple-touch-icon`, JSON-LD; лицензия на GitHub (NOASSERTION) | [#114](https://github.com/bx-shef/b24-icons/issues/114) | наше; файл `LICENSE` — по слову владельца |
+| Визуальный аудит каталога — исправлено и выложено (#124, #126), пересъёмка за сессией аудита | [#112](https://github.com/bx-shef/b24-icons/issues/112) | наше |
+| Лицензия на GitHub (NOASSERTION); превью, значки и JSON-LD уже выложены (#116, #121, #125) | [#114](https://github.com/bx-shef/b24-icons/issues/114) | файл `LICENSE` — по слову владельца |
 | Сопровождение по итогам приёмки аудита | [#111](https://github.com/bx-shef/b24-icons/issues/111) | наше |
-| PR выпуска 0.8.0 без изменений пакетов: release-please не отсеял правки сайта, CI и lockfile | [#117](https://github.com/bx-shef/b24-icons/pull/117) | владелец (выпуск), наше (настройка) |
+| PR выпуска 0.8.0: из пакетов меняются только ключевые слова поиска (#123), остальное — сайт и проверки; `exclude-paths` дополнен (#121). Выпускать ли и с каким номером — решение владельца | [#117](https://github.com/bx-shef/b24-icons/pull/117) | владелец |
 | Сжатие заранее (gzip_static) — слияние не разрешено владельцем | [#109](https://github.com/bx-shef/b24-icons/pull/109) | владелец |
 | Перевод шаблонов b24-ui на `bx24` → выпуск 1.0 | [bx-shef/b24-ui#246](https://github.com/bx-shef/b24-ui/issues/246) | b24-ui |
 | Приложение выпуска (GitHub App), чтобы проверки PR выпуска шли без *Approve and run* | [#97](https://github.com/bx-shef/b24-icons/issues/97), `RELEASING.md` | владелец |
