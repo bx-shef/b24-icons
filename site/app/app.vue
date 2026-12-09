@@ -3,6 +3,7 @@ import { ru } from '@bxshefby/b24ui-nuxt/locale'
 
 const config = useRuntimeConfig()
 const route = useRoute()
+const error = useError()
 const site = config.public.siteUrl
 // Общее для всех страниц: og:url — адрес самой страницы, картинка и карточка для соцсетей (#110).
 // Заголовок и описание по умолчанию — главной; страницы задают свои.
@@ -43,15 +44,16 @@ if (site) {
               'query-input': 'required name=search_term_string'
             }
           },
-          {
+          // у страницы 404 своего WebPage нет: адрес не существует
+          ...(error.value ? [] : [{
             '@type': 'WebPage',
             '@id': `${site}${route.path}#webpage`,
             'url': `${site}${route.path}`,
             'inLanguage': 'ru',
             'isPartOf': { '@id': `${site}/#website` },
             'about': { '@id': `${site}/#software` },
-            'primaryImageOfPage': { '@id': `${site}/#logo` }
-          },
+            'primaryImageOfPage': { '@type': 'ImageObject', 'url': `${site}/og-image.png`, 'width': 1200, 'height': 630 }
+          }]),
           {
             '@type': 'Organization',
             '@id': `${site}/#org`,
