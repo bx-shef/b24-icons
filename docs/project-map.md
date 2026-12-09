@@ -1,6 +1,6 @@
 # Карта проекта b24-icons
 
-> Последняя сверка: 2026-12-09 · коллекция 0.7.0 · сайт на `@bxshefby/b24ui-nuxt` 2.21.1
+> Последняя сверка: 2026-12-09 · коллекция 0.7.1 · сайт на `@bxshefby/b24ui-nuxt` 2.21.1
 
 Каноническая карта репозитория: цели, готовность, устройство, состояние. План работ и история решений — issue
 [#2](https://github.com/bx-shef/b24-icons/issues/2); правила для агентов — [`AGENTS.md`](../AGENTS.md); межпроектные цели
@@ -27,7 +27,7 @@ b24-js-sdk и любых проектов. Имя в Nuxt и b24-ui — `i-bx24-
 
 | Критерий | Проверка | Состояние |
 |---|---|---|
-| Пакеты выходят из CI с provenance | `npm-publish.yml`, [`RELEASING.md`](../RELEASING.md) | ✅ 0.7.0 |
+| Пакеты выходят из CI с provenance | `npm-publish.yml`, [`RELEASING.md`](../RELEASING.md) | ✅ 0.7.1 |
 | SVG пакета = коллекция, имена по правилам | `test/collection.test.mjs`, `test/svg-safety.test.mjs` | ✅ |
 | Поиск ru/en/назначение/старые имена | `test/search.test.mjs`; `site-check` (каждая видимая иконка находится) | ✅ |
 | Каталог, поиск, `llms.txt`, SVG и MCP b24-ui отдают одну коллекцию | `scripts/site-check.mjs`, ночью с `--mcp` (#118) | ✅ |
@@ -91,14 +91,14 @@ Node 22 (CI и образ; `engines` — ≥ 20), pnpm из `packageManager` (`c
 
 - Слияние в `main` → `site-image.yml` собирает образ `ghcr.io/bx-shef/b24-icons-site:latest` и `:sha-<коммит>` →
   Watchtower на сервере bx-shef подтягивает его за несколько минут. Подробно — [`deploy/README.md`](../deploy/README.md).
-- Что на стенде: `curl -s https://b24-icons.bx-shef.by/version.json` → `{"collection":"0.7.0","revision":"<коммит main>"}`
+- Что на стенде: `curl -s https://b24-icons.bx-shef.by/version.json` → `{"collection":"0.7.1","revision":"<коммит main>"}`
   (пишет `scripts/site.mjs`, коммит передаёт `site-image.yml`; `site-check` сверяет `collection` с данными каталога).
   Запасные пути: поле `version` в `/data/search.json`, тег `sha-…` образа в ghcr (Packages → b24-icons-site).
 - npm: release-please открывает PR выпуска по коммитам `feat`/`fix`; слияние PR выпуска публикует пакеты
   (`npm-publish.yml`). **Выпуск и публикация — только по разрешению владельца.** Правки только сайта и проверок
-  не должны попадать в выпуск (`exclude-paths` в `release-please-config.json`); PR выпуска (предлагался как 0.8.0, выпускается 0.7.1 — `Release-As` в #128)
-  ([#117](https://github.com/bx-shef/b24-icons/pull/117)) сначала собрался из таких правок (`exclude-paths` дополнен в #121);
-  теперь в нём есть правка пакета — ключевые слова поиска (#123) — разбор в разделе 8.
+  не должны попадать в выпуск (`exclude-paths` в `release-please-config.json`). Тип заголовка PR задаёт номер:
+  0.7.1 ([#117](https://github.com/bx-shef/b24-icons/pull/117)) сначала предлагался как 0.8.0 из-за `feat` в PR сайта,
+  номер исправлен `Release-As` (#128). PR выпуска отстал от `main` — *Update branch*: проверки идут без *Approve and run*.
 
 ## 7. Процесс
 
@@ -112,9 +112,8 @@ Node 22 (CI и образ; `engines` — ≥ 20), pnpm из `packageManager` (`c
 | Что | Где | Чьё |
 |---|---|---|
 | Визуальный аудит каталога — исправлено и выложено (#124, #126), пересъёмка за сессией аудита | [#112](https://github.com/bx-shef/b24-icons/issues/112) | наше |
-| Превью, значки, JSON-LD выложены (#116, #121, #125); лицензия: атрибуция в `NOTICE`, GitHub узнаёт MIT, `LICENSE` и `NOTICE` в npm-пакетах и на сайте (#129) — закрыть после выпуска 0.7.1 | [#114](https://github.com/bx-shef/b24-icons/issues/114) | наше |
 | Сопровождение по итогам приёмки аудита | [#111](https://github.com/bx-shef/b24-icons/issues/111) | наше |
-| PR выпуска 0.7.1 (решение владельца 09.12, `Release-As` в #128): ключевые слова поиска (#123) и LICENSE/NOTICE в пакетах (#129) | [#117](https://github.com/bx-shef/b24-icons/pull/117) | владелец |
+| MCP b24-ui на `@bxshefby/icons-json` 0.7.1 — новые ключевые слова (#123) в `b24-ui-search-icons` | [bx-shef/b24-ui#349](https://github.com/bx-shef/b24-ui/issues/349) | b24-ui |
 | Сжатие заранее (gzip_static) — слияние не разрешено владельцем | [#109](https://github.com/bx-shef/b24-icons/pull/109) | владелец |
 | Перевод шаблонов b24-ui на `bx24` → выпуск 1.0 | [bx-shef/b24-ui#246](https://github.com/bx-shef/b24-ui/issues/246) | b24-ui |
 | Приложение выпуска (GitHub App), чтобы проверки PR выпуска шли без *Approve and run* | [#97](https://github.com/bx-shef/b24-icons/issues/97), `RELEASING.md` | владелец |
