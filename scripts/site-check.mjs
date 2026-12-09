@@ -144,7 +144,7 @@ check('/: Markdown страницы для агентов (rel=alternate)', /rel
 const ld = [...home.text.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m => {
   try { const j = JSON.parse(m[1]); return j['@graph'] ?? [j] } catch { return [{ '@type': 'ОШИБКА JSON' }] }
 })
-const ldTypes = ld.map(n => n['@type'])
+const ldTypes = ld.map(n => n?.['@type'])
 if (origin) {
   const ws = ld.find(n => n['@type'] === 'WebSite')
   check('/: JSON-LD — WebSite с поиском и Organization', ws?.url === `${origin}/` && ws?.potentialAction?.target?.urlTemplate === `${origin}/?q={search_term_string}`
