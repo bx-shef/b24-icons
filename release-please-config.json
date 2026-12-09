@@ -18,7 +18,12 @@
         "scripts/site.mjs",
         "scripts/site-check.mjs",
         "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
+        "pnpm-workspace.yaml",
+        "tools",
+        ".claude",
+        "docs",
+        "test",
+        ".gitattributes"
       ],
       "extra-files": [
         {

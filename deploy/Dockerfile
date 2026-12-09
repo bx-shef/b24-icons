@@ -11,8 +11,11 @@ ARG SITE_URL=""
 ARG YANDEX_METRIKA_ID=""
 # 1 — сборка для выкладки: без разобранного SITE_URL падает (scripts/site.mjs), а не выходит без canonical/sitemap.
 ARG SITE_STRICT=""
+# Коммит сборки — в /version.json (site-image.yml передаёт github.sha). Пусто — revision: null.
+ARG SITE_REVISION=""
 ENV SITE_URL=${SITE_URL} \
     SITE_STRICT=${SITE_STRICT} \
+    SITE_REVISION=${SITE_REVISION} \
     NUXT_PUBLIC_YANDEX_METRIKA_ID=${YANDEX_METRIKA_ID}
 COPY . .
 RUN corepack install && pnpm install --frozen-lockfile && pnpm build && pnpm site
