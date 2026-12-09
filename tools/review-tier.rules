@@ -1,0 +1,87 @@
+# Правила уровня ревью bx-shef/b24-icons. Формат и движок — tools/review-tier.sh (копия эталона bx-shef/toolsai;
+# здесь правят только этот файл). Навык — .claude/skills/review-panel/SKILL.md, правила — AGENTS.md, «Ревью PR».
+#
+# Первое подходящее правило выигрывает: исключения стоят выше общих. Не подошло ничего — уровень 1.
+# Уровень PR — наибольший по его файлам. Поднять уровень вручную можно, опустить — только владелец.
+
+# --- только по слову владельца: уровень 2 и пометка ----------------------------------------------
+hold LICENSE                          # лицензия репозитория
+hold site/app/assets/fonts/OFL.txt    # лицензия шрифта
+hold site/public/cookie-consent.js    # согласие на cookie: юридический текст, копия b24-ui
+
+# --- уровень 1: исключения из правил уровня 0 ниже --------------------------------------------------
+1 packages/icons-migrate/skills/*     # навык миграции едет в npm и ведёт агента к codemod --write
+1 icons/*                             # исходники иконок — сам продукт, не картинки
+
+# --- уровень 0: без ревью, только основная проверка (pnpm build && pnpm test) -----------------------
+0 .gitattributes|.gitignore|.github/PULL_REQUEST_TEMPLATE.md
+0 .release-please-manifest.json       # версии пакетов
+0 package.json|packages/*/package.json only:^[[:space:]]*"version":   # правка одной строки version
+0 .claude/*                           # навыки агентов
+0 docs/*                              # обложка README
+0 *.md                                # README, CHANGELOG, AGENTS, RELEASING, SECURITY, deploy/README
+0 test/*                              # тесты без кода: уровень задают остальные файлы
+0 *.png|*.svg                         # картинки сайта и README
+
+# --- уровень 2: двое проверяющих; панель из пяти — только деньги и лицензии ------------------------
+2 tools/review-tier.*                 # правила уровней: ошибка в них тихо снижает ревью
+2 .github/*                           # CI, релиз и публикация в npm
+2 package.json|packages/*/package.json|site/package.json|pnpm-lock.yaml|pnpm-workspace.yaml
+2 release-please-config.json
+2 deploy/*|.dockerignore              # образ сайта, nginx, выкладка
+2 scripts/build.mjs|scripts/lib/*     # сборка коллекции и пакетов
+2 scripts/site.mjs|scripts/site-check.mjs   # сборка сайта и проверка прода
+2 site/nuxt.config.ts                 # сборка сайта и заголовки
+2 site/app/plugins/metrika.client.ts  # аналитика: данные посетителей
+2 admin/server.mjs                    # локальный сервер, пишет файлы data/
+2 packages/icons-json/search.mjs|packages/icons-json/search.d.ts   # публичный API: каталог и MCP b24-ui
+2 packages/icons-migrate/bin/*        # codemod: переписывает чужой код
+
+# --- таблица случаев для --self-test ---------------------------------------------------------------
+case 0 README.md
+case 0 CHANGELOG.md
+case 0 deploy/README.md
+case 0 .github/contributing/site-check.md
+case 0 .github/PULL_REQUEST_TEMPLATE.md
+case 0 .gitignore
+case 0 .release-please-manifest.json
+case 0 .claude/skills/review-panel/SKILL.md
+case 0 docs/og-image.png
+case 0 test/search.test.mjs
+case 0 site/public/favicon.svg
+case 0 packages/icons-json/README.md
+case 1 icons/outline/check.svg
+case 1 icons/main/a-letter.svg
+case 1 packages/icons-migrate/skills/bx24-icons-migration/SKILL.md
+case 1 data/catalog.json
+case 1 data/legacy-map.json
+case 1 site/app/pages/index.vue
+case 1 site/server/api/summary.get.ts
+case 1 scripts/migrate/legacy-map.mjs
+case 1 admin/index.html
+case 2 tools/review-tier.rules
+case 2 tools/review-tier.sh
+case 2 .github/workflows/ci.yml
+case 2 .github/scripts/watchdog-report.sh
+case 2 package.json
+case 2 packages/icons-json/package.json
+case 2 site/package.json
+case 2 pnpm-lock.yaml
+case 2 pnpm-workspace.yaml
+case 2 release-please-config.json
+case 2 deploy/Dockerfile
+case 2 deploy/nginx.conf
+case 2 .dockerignore
+case 2 scripts/build.mjs
+case 2 scripts/lib/config.mjs
+case 2 scripts/site.mjs
+case 2 scripts/site-check.mjs
+case 2 site/nuxt.config.ts
+case 2 site/app/plugins/metrika.client.ts
+case 2 admin/server.mjs
+case 2 packages/icons-json/search.mjs
+case 2 packages/icons-json/search.d.ts
+case 2 packages/icons-migrate/bin/bx24-icons-migrate.mjs
+case 2 LICENSE
+case 2 site/app/assets/fonts/OFL.txt
+case 2 site/public/cookie-consent.js
