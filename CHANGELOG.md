@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.7.1](https://github.com/bx-shef/b24-icons/compare/v0.7.0...v0.7.1) (2026-12-09)
+
+
+### Новое
+
+* **site-check:** сверка каналов — поиск, llms, SVG и MCP b24-ui; скрытые иконки названы в llms.txt ([#118](https://github.com/bx-shef/b24-icons/issues/118)) ([fd6310f](https://github.com/bx-shef/b24-icons/commit/fd6310f9811c90475ddfec25505568f06dccee30))
+* **site:** b24-ui 2.21.1, Open Graph страниц, навык миграции через npx skills ([#116](https://github.com/bx-shef/b24-icons/issues/116)) ([d81536b](https://github.com/bx-shef/b24-icons/commit/d81536bef4fec9249a7efd60e35c2e635f15fe62))
+* **site:** значки сайта, JSON-LD и /version.json ([#121](https://github.com/bx-shef/b24-icons/issues/121)) ([f3052b3](https://github.com/bx-shef/b24-icons/commit/f3052b32ae411e5ccb855b01e69674dfdcab8897))
+
+
+### Исправления
+
+* **deps:** minimatch 11.0.12 — алерт Dependabot [#5](https://github.com/bx-shef/b24-icons/issues/5) ([#119](https://github.com/bx-shef/b24-icons/issues/119)) ([a74cc7c](https://github.com/bx-shef/b24-icons/commit/a74cc7c550a0fad4e8af2b8ca8498fa991a22468))
+* **keywords:** «строку выше/ниже», «колонка слева/справа» для вставки строк и столбцов ([#123](https://github.com/bx-shef/b24-icons/issues/123)) ([064060a](https://github.com/bx-shef/b24-icons/commit/064060addc84c250746803d0441dc2baa6cdd2ff))
+* **packages:** LICENSE и NOTICE в npm-пакетах, атрибуция в NOTICE — GitHub узнаёт MIT ([#129](https://github.com/bx-shef/b24-icons/issues/129)) ([f951173](https://github.com/bx-shef/b24-icons/commit/f9511739dca6a429c4194b44ead38519dddee2c8))
+
+
+### Документация
+
+* /version.json в README, тип заголовка PR и номер выпуска ([#128](https://github.com/bx-shef/b24-icons/issues/128)) ([87f5220](https://github.com/bx-shef/b24-icons/commit/87f522074279de1b60b9b919294ab525855661d5))
+* карта проекта docs/project-map.md и её проверка ([#120](https://github.com/bx-shef/b24-icons/issues/120)) ([05fd982](https://github.com/bx-shef/b24-icons/commit/05fd982762936cf96872fbaa8bd2c3d80ba012cc))
+
 ## [0.7.0](https://github.com/bx-shef/b24-icons/compare/v0.6.0...v0.7.0) (2026-12-04)
 
 
