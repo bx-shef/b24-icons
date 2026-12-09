@@ -82,10 +82,11 @@ if (SITE_URL) {
 const version = JSON.parse(await fs.readFile(resolve(JSON_PKG, 'package.json'), 'utf8')).version
 const base = SITE_URL || ''
 const visible = Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).length
+const hiddenCount = Object.keys(icons.icons).length - visible
 const llms = `# bx24 — иконки Битрикс24
 
 > ${visible} иконок Битрикс24 как коллекция Iconify \`bx24\` (версия ${version}). Имя: \`i-bx24-<набор>-<имя>\` в Nuxt, Nuxt UI и b24-ui; \`bx24:<набор>-<имя>\` в @iconify/vue, @iconify/react и <iconify-icon>.
-
+${hiddenCount ? `\n${hiddenCount} скрытых иконок есть в пакете и в ${base}/svg/ только для старых имён: в поиске, каталоге и этом файле их нет.\n` : ''}
 ## Подключение
 
 - npm: \`@bxshefby/icons-json\` (коллекция Iconify JSON и поиск \`createSearch\`), \`@bxshefby/icons-svg\` (файлы SVG), \`@bxshefby/icons-migrate\` (переход с \`@bitrix24/b24icons-vue\`)

@@ -1,7 +1,8 @@
 name: site-check
 
 # Ночная проверка прода каталога по профилю Icons (scripts/site-check.mjs, bx-shef/b24-icons#72):
-# данные и их схема, страницы и canonical, sitemap и robots, llms.txt, ссылки на общий AI и MCP.
+# данные и их схема, страницы и canonical, sitemap и robots, llms.txt, ссылки на общий AI и MCP;
+# MCP b24-ui отдаёт ту же коллекцию (версия, SVG, скрытые иконки — #111).
 # Версия не задаётся: прод может отставать от выпуска до выкладки образа — сверяются данные, главная и llms.txt
 # между собой. Браузерную часть (шапка, меню, ширины, темы, клавиатура) ночью проверяет site-contract.yml в b24-ui.
 
@@ -31,7 +32,7 @@ jobs:
           url="${SITE_URL%/}"
           url="${url:-https://b24-icons.bx-shef.by}"
           status=0
-          node scripts/site-check.mjs --url "$url" > site-check.txt || status=$?
+          node scripts/site-check.mjs --url "$url" --mcp https://b24-ui.bx-shef.by/mcp > site-check.txt || status=$?
           cat site-check.txt
           { echo "### Профиль Icons: $url"; echo '```'; grep -v '^  ok' site-check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"

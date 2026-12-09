@@ -13,6 +13,11 @@
  * --origin   адрес в canonical и sitemap; по умолчанию origin из --url; пусто (--origin '') — сборка без SITE_URL;
  * --version  ожидаемая версия коллекции (в CI — из packages/icons-json/package.json); без неё — версии сверяются
  *            между собой: данные, главная, llms.txt.
+ * --mcp      адрес MCP b24-ui (ночью по проду): версия коллекции в MCP = версия каталога, SVG выборки совпадает,
+ *            скрытые иконки поиск не находит, а get-icon отдаёт с пометкой hidden (#111).
+ *
+ * Скрытые иконки (data/catalog.json, hidden) — осознанное исключение: они есть в пакете и в /svg/ для старых имён,
+ * но не в поиске, llms.txt, llms-full.txt, sitemap и каталоге.
  * Без зависимостей: Node 20+ (fetch). Хоть одна ошибка — код выхода 1.
  */
 import { parseArgs } from 'node:util'
@@ -21,7 +26,8 @@ const { values: args } = parseArgs({
   options: {
     url: { type: 'string' },
     origin: { type: 'string' },
-    version: { type: 'string' }
+    version: { type: 'string' },
+    mcp: { type: 'string' }
   }
 })
 if (!args.url) {
@@ -92,6 +98,9 @@ check('каждый вариант поиска есть в коллекции',
 const inSearch = new Set(groups.flatMap(g => g.variants.map(v => v.name)))
 const notFound = visible.filter(n => !inSearch.has(n))
 check('каждую видимую иконку можно найти', notFound.length === 0, `${notFound.length}: ${notFound.slice(0, 5).join(', ')}`)
+const hiddenNames = Object.keys(all).filter(n => all[n].hidden)
+const hiddenFound = hiddenNames.filter(n => inSearch.has(n))
+check(`скрытых иконок (${hiddenNames.length}) нет в поиске`, hiddenFound.length === 0, hiddenFound.slice(0, 5).join(', '))
 const withKeywords = groups.filter(g => g.keywords.length).length
 check('ключевые слова у большинства групп (≥ 90 %)', withKeywords >= groups.length * 0.9, `${withKeywords} из ${groups.length}`)
 const version = index?.version ?? ''
@@ -154,6 +163,17 @@ const aiLinks = hrefs(ai.text)
 check('/ai: MCP b24-ui, навыки и «Создать приложение»', urls(ai.text).has(MCP) && aiLinks.some(h => h.includes('/docs/getting-started/ai/skills/'))
   && urls(ai.text).has(VIBECODING))
 
+// файл /svg/<имя>.svg у каждой иконки коллекции, скрытые тоже: на них ссылается MCP (preview)
+const svgMissing = []
+const names = Object.keys(all)
+for (let i = 0; i < names.length; i += 16) {
+  await Promise.all(names.slice(i, i + 16).map(async n => {
+    const r = await fetch(`${base}/svg/${n}.svg`, { method: 'HEAD' }).catch(() => null)
+    if (r?.status !== 200) svgMissing.push(`${n} ${r?.status ?? 'сеть'}`)
+  }))
+}
+check(`/svg/: файл у каждой из ${names.length} иконок`, svgMissing.length === 0, `нет ${svgMissing.length}: ${svgMissing.slice(0, 3).join(', ')}`)
+
 const ogImage = await fetch(base + '/og-image.png')
 await ogImage.arrayBuffer()
 check('/og-image.png — 200, image/png', ogImage.status === 200 && /image\/png/.test(ogImage.headers.get('content-type') ?? ''), `${ogImage.status}`)
@@ -168,6 +188,18 @@ check('/llms.txt — 200, text/plain; charset=utf-8', llms.status === 200 && /te
 check('llms.txt — компактный индекс Markdown (< 8 КБ, заголовок #)', /^# /.test(llms.text) && Buffer.byteLength(llms.text) < 8192, `${Buffer.byteLength(llms.text)} байт`)
 check(`llms.txt — версия ${version}, MCP, данные и «Создать приложение»`, llms.text.includes(version) && urls(llms.text).has(MCP)
   && llms.text.includes('/data/search.json') && urls(llms.text).has(VIBECODING))
+check(`llms.txt — ${visible.length} иконок и ${hiddenNames.length} скрытых названы`, llms.text.includes(`${visible.length} иконок`)
+  && (!hiddenNames.length || llms.text.includes(`${hiddenNames.length} скрыт`)))
+const full = await get('/llms-full.txt')
+if (full.status === 200) {
+  // строка группы: «- `i-bx24-<основная>` — варианты: `i-bx24-…`, … — ключевые слова: …»
+  const listed = new Set(full.text.split('\n').filter(l => l.startsWith('- `i-bx24-'))
+    .flatMap(l => [...l.matchAll(/`i-bx24-([a-z0-9-]+)`/g)].map(m => m[1])))
+  const absent = visible.filter(n => !listed.has(n))
+  const extra = [...listed].filter(n => !all[n] || all[n].hidden)
+  check(`llms-full.txt — ровно ${visible.length} видимых иконок`, absent.length === 0 && extra.length === 0,
+    `нет ${absent.length}: ${absent.slice(0, 3).join(', ')}; лишних ${extra.length}: ${extra.slice(0, 3).join(', ')}`)
+}
 
 if (origin) {
   const sitemap = await get('/sitemap.xml')
@@ -182,6 +214,51 @@ if (origin) {
   check(`sitemap: только ${origin}, без скрытых иконок`, foreign.length === 0 && hiddenIn.length === 0, [...foreign, ...hiddenIn].slice(0, 3).join(' '))
   const robots = await get('/robots.txt')
   check('/robots.txt — User-agent и Sitemap', robots.status === 200 && /^User-agent:/m.test(robots.text) && robots.text.includes(`Sitemap: ${origin}/sitemap.xml`), `${robots.status}`)
+}
+
+// ── MCP b24-ui: те же данные, что в каталоге (#111) ─────────────────────────
+if (args.mcp) {
+  step(`MCP ${args.mcp}`)
+  let id = 1
+  const call = async (name, args_) => {
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const res = await fetch(args.mcp, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: id++, method: 'tools/call', params: { name, arguments: args_ } })
+      }).catch(() => null)
+      const text = res ? await res.text() : ''
+      const line = text.startsWith('{') ? text : text.split('\n').find(l => l.startsWith('data:'))?.slice(5)
+      if (res?.status === 200 && line) {
+        const j = JSON.parse(line)
+        if (j.result?.isError) return { error: j.result.content?.[0]?.text ?? 'ошибка' }
+        return j.result?.structuredContent ?? JSON.parse(j.result?.content?.[0]?.text ?? '{}')
+      }
+      await new Promise(r => setTimeout(r, 2000 * (attempt + 1)))  // 429 и сбои — повтор с паузой
+    }
+    return { error: 'MCP не ответил' }
+  }
+  const probe = await call('b24-ui-search-icons', { query: 'check' })
+  check(`MCP: версия коллекции ${version}`, probe.collectionVersion === version, probe.error ?? `в MCP ${probe.collectionVersion}`)
+  const pick = [...SAMPLE, ...visible.filter((_, i) => i % 200 === 0)].filter(n => all[n])
+  const bad = []
+  for (const n of pick) {
+    const r = await call('b24-ui-get-icon', { name: n })
+    const body = r.svg?.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
+    if (body !== all[n].body) bad.push(`${n}: ${r.error ?? 'SVG другой'}`)
+  }
+  check(`MCP get-icon: SVG ${pick.length} иконок = каталог`, bad.length === 0, bad.slice(0, 3).join('; '))
+  if (hiddenNames.length) {
+    const h = hiddenNames[0]
+    const r = await call('b24-ui-get-icon', { name: h })
+    check(`MCP get-icon ${h}: отдаёт с пометкой hidden`, r.hidden === true, r.error ?? `hidden ${r.hidden}`)
+    const leaked = []
+    for (const n of hiddenNames.slice(0, 3)) {
+      const s = await call('b24-ui-search-icons', { query: n.replace(/^[a-z]+-/, '').replace(/-/g, ' ') })
+      for (const i of s.icons ?? []) if (all[String(i.name).replace(/^i-bx24-/, '')]?.hidden) leaked.push(i.name)
+    }
+    check('MCP search-icons: скрытые иконки не находятся', leaked.length === 0, leaked.slice(0, 3).join(', '))
+  }
 }
 
 console.log()
