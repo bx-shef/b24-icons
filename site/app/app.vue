@@ -19,13 +19,14 @@ useSeoMeta({
   ogImageAlt: 'bx24 icons — иконки Битрикс24 для Nuxt, b24-ui, Vue и React',
   twitterCard: 'summary_large_image'
 })
-// Структурированные данные для поисковиков (#114): сайт с поиском и автор. Без адреса сайта — без них.
+// Структурированные данные для поисковиков (#114): сайт с поиском, страница, автор, коллекция как программа —
+// не беднее b24-js-sdk. Без адреса сайта — без них. Страница — своя у каждого адреса (функция пересчитывает).
 if (site) {
   useHead({
     script: [{
       type: 'application/ld+json',
       key: 'ld-site',
-      innerHTML: JSON.stringify({
+      innerHTML: () => JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [
           {
@@ -43,11 +44,43 @@ if (site) {
             }
           },
           {
+            '@type': 'WebPage',
+            '@id': `${site}${route.path}#webpage`,
+            'url': `${site}${route.path}`,
+            'inLanguage': 'ru',
+            'isPartOf': { '@id': `${site}/#website` },
+            'about': { '@id': `${site}/#software` },
+            'primaryImageOfPage': { '@id': `${site}/#logo` }
+          },
+          {
             '@type': 'Organization',
             '@id': `${site}/#org`,
             'name': 'bx-shef',
             'url': 'https://github.com/bx-shef',
-            'logo': { '@type': 'ImageObject', 'url': `${site}/apple-touch-icon.png`, 'width': 180, 'height': 180 }
+            'sameAs': ['https://github.com/bx-shef'],
+            'logo': { '@id': `${site}/#logo` }
+          },
+          {
+            '@type': 'SoftwareApplication',
+            '@id': `${site}/#software`,
+            'name': 'bx24 icons',
+            'description': 'Иконки Битрикс24 как коллекция Iconify bx24 для Nuxt, b24-ui, Vue, React и SVG',
+            'applicationCategory': 'DeveloperApplication',
+            'operatingSystem': 'Web',
+            'isAccessibleForFree': true,
+            'license': 'https://github.com/bx-shef/b24-icons/blob/main/LICENSE',
+            'downloadUrl': 'https://www.npmjs.com/package/@bxshefby/icons-json',
+            'codeRepository': 'https://github.com/bx-shef/b24-icons',
+            'publisher': { '@id': `${site}/#org` }
+          },
+          {
+            '@type': 'ImageObject',
+            '@id': `${site}/#logo`,
+            'url': `${site}/apple-touch-icon.png`,
+            'contentUrl': `${site}/apple-touch-icon.png`,
+            'width': 180,
+            'height': 180,
+            'caption': 'bx24 icons'
           }
         ]
       }).replace(/</g, '\\u003c') // закрывающий тег скрипта в адресе не выйдет из блока
