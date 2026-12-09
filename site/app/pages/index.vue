@@ -71,6 +71,8 @@ const showOptions = ref(false)
 const detailsMounted = ref(false)
 watch(openName, (n) => { if (n) detailsMounted.value = true }, { immediate: true })
 const showInstall = ref(false)
+// ссылка /#install раскрывает подключение сразу
+onMounted(() => { if (location.hash === '#install') showInstall.value = true })
 const iconSize = ref(32)
 onMounted(() => {
   try {
@@ -292,13 +294,14 @@ async function focusCard(index: number) {
 
 <template>
   <div>
-    <B24Container class="pt-6 sm:pt-10 pb-6">
-      <div class="flex flex-col lg:flex-row gap-8 lg:items-start justify-between">
-        <div class="max-w-xl lg:pt-6">
-          <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1b1a22] dark:text-white">
+    <!-- Первый экран — поиск и каталог (визуальный аудит, #112): шапка страницы короткая, подключение раскрывается кнопкой -->
+    <B24Container class="pt-4 sm:pt-6 pb-4">
+      <div class="flex flex-col gap-4">
+        <div class="max-w-3xl">
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1b1a22] dark:text-white">
             Иконки <span class="vsk-gradient-text">Битрикс24</span>
           </h1>
-          <p class="mt-3 text-(--tai-text-2)">
+          <p class="mt-2 text-sm sm:text-base text-(--tai-text-2)">
             {{ iconCount || '…' }} иконок коллекции Iconify <code class="font-mono">bx24</code><template v-if="summary?.version">{{ ' ' }}<a class="vsk-link" :href="`https://www.npmjs.com/package/@bxshefby/icons-json/v/${summary.version}`" target="_blank">v{{ summary.version }}</a></template> для Nuxt, b24-ui, Vue, React и SVG.
             <!-- Абзац целиком и на телефоне: короче — крупнее него становится баннер cookie, и LCP уезжает
                  на показ баннера (Lighthouse 02.12: 4,3 с, #72). Поиск всё равно на первом экране. -->
@@ -306,9 +309,9 @@ async function focusCard(index: number) {
             Клик по иконке копирует её имя; ищите по-русски, по-английски и по старому имени компонента.
           </p>
           <!-- «Для AI»: три пути, как на главных b24-ui и b24-js-sdk (контракт сайтов, bx-shef/b24-ui#193) -->
-          <section aria-labelledby="home-ai" class="mt-4">
-            <h2 id="home-ai" class="text-sm font-semibold text-[#1b1a22] dark:text-white">Для AI</h2>
-            <div class="mt-2 flex flex-wrap gap-2">
+          <section aria-labelledby="home-ai" class="mt-3 flex flex-wrap items-center gap-2">
+            <h2 id="home-ai" class="text-sm font-semibold text-[#1b1a22] dark:text-white me-1">Для AI</h2>
+            <div class="contents">
               <B24Button :to="CREATE_APP_URL" target="_blank" color="air-primary" size="sm" icon="i-bx24-outline-ai-stars" label="Создать приложение с AI" />
               <B24Button :to="ASK_AI_URL" target="_blank" color="air-tertiary" size="sm" label="Спросить AI" />
               <B24Button to="/ai#mcp" color="air-tertiary" size="sm" label="Подключить агента: MCP, навыки" />
@@ -320,15 +323,15 @@ async function focusCard(index: number) {
             :label="showInstall ? 'Скрыть подключение' : 'Как подключить: Nuxt, Vue, React'"
             :aria-expanded="showInstall"
             aria-controls="install"
-            class="mt-2 lg:hidden"
+            class="mt-2"
             @click="showInstall = !showInstall"
           />
         </div>
-        <!-- На телефоне и планшете подключение раскрывается кнопкой, чтобы поиск был на первом экране (bx-shef/b24-icons#72) -->
+        <!-- Подключение раскрывается кнопкой на всех ширинах, чтобы поиск был на первом экране (#72, #112) -->
         <!-- гидрация, когда блок виден: на телефоне он скрыт до кнопки «Как подключить» (TBT главной, #72) -->
-        <LazyInstallTabs id="install" hydrate-on-visible :class="showInstall ? '' : 'max-lg:hidden'" />
+        <LazyInstallTabs id="install" hydrate-on-visible :class="showInstall ? '' : 'hidden'" />
       </div>
-      <nav v-if="summary?.popular.length" aria-label="Популярные иконки" class="mt-6 text-sm text-(--tai-text-2) flex flex-wrap gap-x-3 gap-y-1">
+      <nav v-if="summary?.popular.length" aria-label="Популярные иконки" class="max-sm:hidden mt-3 text-sm text-(--tai-text-2) flex flex-wrap gap-x-3 gap-y-1">
         <span>Часто ищут:</span>
         <a v-for="(name, i) in summary.popular" :key="name" :href="`/icons/${name}`" class="vsk-link font-mono text-xs inline-block py-1" :class="i >= 4 ? 'max-sm:hidden' : ''">{{ name }}</a>
         <a href="/icons/" class="vsk-link">все иконки списком →</a>
@@ -462,8 +465,8 @@ async function focusCard(index: number) {
               :style="{ width: `${iconSize}px`, height: `${iconSize}px` }"
               v-html="svg(nameFor(group), iconSize)"
             />
-            <span class="text-xs text-(--tai-text-2) text-center break-all leading-tight line-clamp-2 min-h-[2lh]" :title="group.base">{{ group.base }}</span>
-            <span class="text-[10px] leading-[15px] text-(--tai-text-2) text-center line-clamp-1">
+            <span class="text-xs text-(--tai-text-2) text-center break-words leading-tight line-clamp-2 min-h-[2lh]" :title="group.base">{{ group.base }}</span>
+            <span class="text-xs leading-4 text-(--tai-text-2) text-center line-clamp-1">
               {{ SET_TITLES[setOf(nameFor(group), group)] ?? '' }}<template v-if="group.variants.length > 1"> · {{ variantsLabel(group.variants.length) }}</template>
             </span>
             <!-- имя для чтения с экрана — из видимого текста карточки и действия (WCAG 2.5.3) -->
