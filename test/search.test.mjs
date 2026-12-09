@@ -66,3 +66,11 @@ test('частые запросы находят ходовую иконку п�
   assert.equal(first('галочка'), 'outline-check-l')
   assert.equal(first('CheckLIcon'), 'outline-check-l')
 })
+
+// Иконки 0.7.0 для шаблонов (#92): «выше/ниже» и «колонка» находят вставку строк и столбцов —
+// раньше MCP b24-ui на «вставить строку выше» не находил ничего
+test('ключевые слова вставки строк и столбцов', () => {
+  assert.equal(first('вставить строку выше'), 'outline-insert-row-above')
+  assert.equal(first('строка ниже'), 'outline-insert-row-below')
+  assert.equal(first('колонка справа'), 'outline-insert-column-right')
+})
