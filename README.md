@@ -234,6 +234,7 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 Инструменты работают с той версией `@bxshefby/icons-json`, что стоит в b24-ui; она видна в ответе (`collectionVersion`).
 Если она старше последней версии в npm, новые иконки MCP ещё не знает; ночная проверка каталога сверяет версии
 (`pnpm site:check --mcp`, допуск — 48 часов после выхода версии).
+Какая версия коллекции и какой коммит выложены в каталоге — `https://b24-icons.bx-shef.by/version.json`.
 Подробно про MCP — [в документации b24-ui](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/).
 
 ## Переход со старой библиотеки
