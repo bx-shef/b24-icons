@@ -50,7 +50,7 @@ if (site) {
             'logo': { '@type': 'ImageObject', 'url': `${site}/apple-touch-icon.png`, 'width': 180, 'height': 180 }
           }
         ]
-      }).replace(/</g, '\\u003c') // «</script>» в адресе не закроет тег
+      }).replace(/</g, '\\u003c') // закрывающий тег скрипта в адресе не выйдет из блока
     }]
   })
 }
