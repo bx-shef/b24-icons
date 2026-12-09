@@ -72,7 +72,11 @@ const detailsMounted = ref(false)
 watch(openName, (n) => { if (n) detailsMounted.value = true }, { immediate: true })
 const showInstall = ref(false)
 // ссылка /#install раскрывает подключение сразу
-onMounted(() => { if (location.hash === '#install') showInstall.value = true })
+onMounted(() => {
+  if (location.hash !== '#install') return
+  showInstall.value = true
+  nextTick(() => document.getElementById('install')?.scrollIntoView())
+})
 const iconSize = ref(32)
 onMounted(() => {
   try {
@@ -328,12 +332,12 @@ async function focusCard(index: number) {
           />
         </div>
         <!-- Подключение раскрывается кнопкой на всех ширинах, чтобы поиск был на первом экране (#72, #112) -->
-        <!-- гидрация, когда блок виден: на телефоне он скрыт до кнопки «Как подключить» (TBT главной, #72) -->
+        <!-- гидрация, когда блок виден: он скрыт до кнопки «Как подключить» (TBT главной, #72) -->
         <LazyInstallTabs id="install" hydrate-on-visible :class="showInstall ? '' : 'hidden'" />
       </div>
       <nav v-if="summary?.popular.length" aria-label="Популярные иконки" class="max-sm:hidden mt-3 text-sm text-(--tai-text-2) flex flex-wrap gap-x-3 gap-y-1">
         <span>Часто ищут:</span>
-        <a v-for="(name, i) in summary.popular" :key="name" :href="`/icons/${name}`" class="vsk-link font-mono text-xs inline-block py-1" :class="i >= 4 ? 'max-sm:hidden' : ''">{{ name }}</a>
+        <a v-for="name in summary.popular" :key="name" :href="`/icons/${name}`" class="vsk-link font-mono text-xs inline-block py-1">{{ name }}</a>
         <a href="/icons/" class="vsk-link">все иконки списком →</a>
       </nav>
     </B24Container>
