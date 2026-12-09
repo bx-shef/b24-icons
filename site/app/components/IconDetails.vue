@@ -23,7 +23,18 @@ function selectSize(size: string) {
   emit('update:name', pickVariant(props.group, variant.value.set, size).name)
 }
 
-const bg = ref<'dark' | 'light' | 'checker'>('dark')
+// Фон превью по умолчанию — как тема страницы; выбор кнопкой главнее (визуальный аудит, #112)
+// Класс bx-bg-auto красит по теме в CSS — без мигания на заранее собранной странице; кнопки и цвет
+// иконки узнают тему после монтирования (при гидрации Vue не правит расхождения в классах)
+const colorMode = useColorMode()
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+const chosenBg = ref<'dark' | 'light' | 'checker' | null>(null)
+const bg = computed({
+  get: () => chosenBg.value ?? (mounted.value && (colorMode.value === 'dark' || colorMode.value === 'edge-dark') ? 'dark' : 'light'),
+  set: (v: 'dark' | 'light' | 'checker') => { chosenBg.value = v }
+})
+const bgClass = computed(() => `bx-bg-${chosenBg.value ?? 'auto'}`)
 const color = ref('')
 const previewSize = ref(96)
 
@@ -45,7 +56,7 @@ const downloadHref = computed(() => props.name ? `data:image/svg+xml;charset=utf
       <div v-if="group && variant" class="space-y-5">
         <div
           class="rounded-xl flex items-center justify-center h-48 ring-1 ring-inset ring-black/10 dark:ring-white/15"
-          :class="`bx-bg-${bg}`"
+          :class="bgClass"
           :style="color ? { color } : {}"
         >
           <span :style="{ width: `${previewSize}px`, height: `${previewSize}px` }" v-html="svg(name, previewSize)" />
