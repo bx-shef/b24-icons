@@ -19,6 +19,41 @@ useSeoMeta({
   ogImageAlt: 'bx24 icons — иконки Битрикс24 для Nuxt, b24-ui, Vue и React',
   twitterCard: 'summary_large_image'
 })
+// Структурированные данные для поисковиков (#114): сайт с поиском и автор. Без адреса сайта — без них.
+if (site) {
+  useHead({
+    script: [{
+      type: 'application/ld+json',
+      key: 'ld-site',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            '@id': `${site}/#website`,
+            'url': `${site}/`,
+            'name': 'bx24 icons',
+            'description': 'Иконки Битрикс24 как коллекция Iconify bx24',
+            'inLanguage': 'ru',
+            'publisher': { '@id': `${site}/#org` },
+            'potentialAction': {
+              '@type': 'SearchAction',
+              'target': { '@type': 'EntryPoint', 'urlTemplate': `${site}/?q={search_term_string}` },
+              'query-input': 'required name=search_term_string'
+            }
+          },
+          {
+            '@type': 'Organization',
+            '@id': `${site}/#org`,
+            'name': 'bx-shef',
+            'url': 'https://github.com/bx-shef',
+            'logo': { '@type': 'ImageObject', 'url': `${site}/apple-touch-icon.png`, 'width': 180, 'height': 180 }
+          }
+        ]
+      })
+    }]
+  })
+}
 </script>
 
 <template>

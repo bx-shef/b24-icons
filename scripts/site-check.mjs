@@ -140,6 +140,17 @@ check(`/: число иконок ${visible.length} в HTML (без JS)`, home.t
 check(`/: «Создать приложение с AI» → ${VIBECODING}`, urls(home.text).has(VIBECODING))
 check('/: поле поиска каталога с доступным именем', /<input[^>]+aria-label="Поиск иконок"/.test(home.text))
 check('/: Markdown страницы для агентов (rel=alternate)', /rel="alternate"[^>]+text\/markdown/.test(home.text))
+// структурированные данные и значки сайта (#114)
+const ld = [...home.text.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m => {
+  try { const j = JSON.parse(m[1]); return j['@graph'] ?? [j] } catch { return [{ '@type': 'ОШИБКА JSON' }] }
+})
+const ldTypes = ld.map(n => n['@type'])
+if (origin) {
+  const ws = ld.find(n => n['@type'] === 'WebSite')
+  check('/: JSON-LD — WebSite с поиском и Organization', ws?.url === `${origin}/` && ws?.potentialAction?.target?.urlTemplate === `${origin}/?q={search_term_string}`
+    && ldTypes.includes('Organization') && !ldTypes.includes('ОШИБКА JSON'), ldTypes.join(', ') || 'нет')
+} else check('/: JSON-LD нет (сборка без SITE_URL)', ld.length === 0, ldTypes.join(', '))
+check('/: значки — favicon.ico, SVG, PNG 32, apple-touch-icon', ['/favicon.ico', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png'].every(h => hrefs(home.text).includes(h)))
 
 const list = await get('/icons/')
 check('/icons/ — 200', list.status === 200, `${list.status}`)
@@ -186,6 +197,16 @@ check(`/svg/: файл у каждой из ${names.length} иконок`, names
 
 const ogImage = await get('/og-image.png')
 check('/og-image.png — 200, image/png', ogImage.status === 200 && /image\/png/.test(ogImage.type), `${ogImage.status}`)
+for (const [path, type] of [['/favicon.ico', /image\/(x-icon|vnd\.microsoft\.icon)/], ['/favicon.svg', /image\/svg\+xml/], ['/favicon-32.png', /image\/png/], ['/apple-touch-icon.png', /image\/png/]]) {
+  const r = await get(path)
+  check(`${path} — 200, ${type.source.replace(/\\/g, '')}`, r.status === 200 && type.test(r.type), `${r.status} ${r.type}`)
+}
+// что выложено: версия коллекции = данные каталога; коммит — при сборке образа (#114)
+const ver = await get('/version.json')
+let deployed = null
+try { deployed = JSON.parse(ver.text) } catch {}
+check(`/version.json — коллекция ${version}`, ver.status === 200 && deployed?.collection === version
+  && (deployed.revision === null || /^[0-9a-f]{7,40}$/.test(deployed.revision)), `${ver.status} ${clean(ver.text.slice(0, 120))}`)
 
 const nope = await get('/nope-not-an-icon')
 check('неизвестный адрес — 404 страницей каталога', nope.status === 404 && /text\/html/.test(nope.type) && nope.text.includes('bx24'), `${nope.status} ${nope.type}`)

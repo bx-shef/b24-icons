@@ -40,3 +40,22 @@ jobs:
           echo "::$token::"
           { echo "### Профиль Icons: $url"; echo '~~~~'; grep -v '^  ok' site-check.txt | sed 's/~~~~/~ ~ ~ ~/g'; echo '~~~~'; } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+
+  # Карта проекта не устарела: сверке не больше 14 дней, issue из раздела «Открытое» ещё открыты (docs/project-map.md, #113)
+  map:
+    if: github.repository == 'bx-shef/b24-icons'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Карта проекта свежая
+        env:
+          MAP_STRICT: '1'
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node --test test/project-map.test.mjs
