@@ -48,6 +48,8 @@
   },
   "files": [
     "README.md",
+    "LICENSE",
+    "NOTICE",
     "index.mjs",
     "index.cjs",
     "index.d.ts",

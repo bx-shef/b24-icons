@@ -69,6 +69,8 @@ await fs.rm(OUT, { recursive: true, force: true })
 await fs.cp(resolve(SITE, '.output/public'), OUT, { recursive: true })
 // картинка для соцсетей (og:image, #110) — обложка README
 await fs.copyFile(resolve(ROOT, 'docs/og-image.png'), resolve(OUT, 'og-image.png'))
+// лицензия и атрибуция рядом с раздаваемыми SVG и данными, а не только ссылкой на GitHub (#114)
+for (const file of ['LICENSE', 'NOTICE']) await fs.copyFile(resolve(ROOT, file), resolve(OUT, `${file}.txt`))
 // Что выложено: версия коллекции и коммит сборки (SITE_REVISION из site-image.yml), без даты — сборка повторяема (#114)
 {
   const collection = JSON.parse(await fs.readFile(resolve(ROOT, 'packages/icons-json/package.json'), 'utf8')).version

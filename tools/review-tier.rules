@@ -6,6 +6,7 @@
 
 # --- только по слову владельца: уровень 2 и пометка ----------------------------------------------
 hold LICENSE                          # лицензия репозитория
+hold NOTICE                           # атрибуция иконок Bitrix24 (#114)
 hold site/app/assets/fonts/OFL.txt    # лицензия шрифта
 hold site/public/cookie-consent.js    # согласие на cookie: юридический текст, копия b24-ui
 
@@ -83,5 +84,6 @@ case 2 packages/icons-json/search.mjs
 case 2 packages/icons-json/search.d.ts
 case 2 packages/icons-migrate/bin/bx24-icons-migrate.mjs
 case 2 LICENSE
+case 2 NOTICE
 case 2 site/app/assets/fonts/OFL.txt
 case 2 site/public/cookie-consent.js

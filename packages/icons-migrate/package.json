@@ -32,6 +32,8 @@
   },
   "files": [
     "README.md",
+    "LICENSE",
+    "NOTICE",
     "bin",
     "legacy-map.json",
     "nuxt-ui-map.json",

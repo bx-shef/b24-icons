@@ -96,7 +96,7 @@ Node 22 (CI и образ; `engines` — ≥ 20), pnpm из `packageManager` (`c
   Запасные пути: поле `version` в `/data/search.json`, тег `sha-…` образа в ghcr (Packages → b24-icons-site).
 - npm: release-please открывает PR выпуска по коммитам `feat`/`fix`; слияние PR выпуска публикует пакеты
   (`npm-publish.yml`). **Выпуск и публикация — только по разрешению владельца.** Правки только сайта и проверок
-  не должны попадать в выпуск (`exclude-paths` в `release-please-config.json`); PR выпуска 0.8.0
+  не должны попадать в выпуск (`exclude-paths` в `release-please-config.json`); PR выпуска (предлагался как 0.8.0, выпускается 0.7.1 — `Release-As` в #128)
   ([#117](https://github.com/bx-shef/b24-icons/pull/117)) сначала собрался из таких правок (`exclude-paths` дополнен в #121);
   теперь в нём есть правка пакета — ключевые слова поиска (#123) — разбор в разделе 8.
 
@@ -112,9 +112,9 @@ Node 22 (CI и образ; `engines` — ≥ 20), pnpm из `packageManager` (`c
 | Что | Где | Чьё |
 |---|---|---|
 | Визуальный аудит каталога — исправлено и выложено (#124, #126), пересъёмка за сессией аудита | [#112](https://github.com/bx-shef/b24-icons/issues/112) | наше |
-| Лицензия на GitHub (NOASSERTION); превью, значки и JSON-LD уже выложены (#116, #121, #125) | [#114](https://github.com/bx-shef/b24-icons/issues/114) | файл `LICENSE` — по слову владельца |
+| Превью, значки, JSON-LD выложены (#116, #121, #125); лицензия: атрибуция в `NOTICE`, GitHub узнаёт MIT, `LICENSE` и `NOTICE` в npm-пакетах и на сайте (#129) — закрыть после выпуска 0.7.1 | [#114](https://github.com/bx-shef/b24-icons/issues/114) | наше |
 | Сопровождение по итогам приёмки аудита | [#111](https://github.com/bx-shef/b24-icons/issues/111) | наше |
-| PR выпуска 0.8.0: из пакетов меняются только ключевые слова поиска (#123), остальное — сайт и проверки; `exclude-paths` дополнен (#121). Выпускать ли и с каким номером — решение владельца | [#117](https://github.com/bx-shef/b24-icons/pull/117) | владелец |
+| PR выпуска 0.7.1 (решение владельца 09.12, `Release-As` в #128): ключевые слова поиска (#123) и LICENSE/NOTICE в пакетах (#129) | [#117](https://github.com/bx-shef/b24-icons/pull/117) | владелец |
 | Сжатие заранее (gzip_static) — слияние не разрешено владельцем | [#109](https://github.com/bx-shef/b24-icons/pull/109) | владелец |
 | Перевод шаблонов b24-ui на `bx24` → выпуск 1.0 | [bx-shef/b24-ui#246](https://github.com/bx-shef/b24-ui/issues/246) | b24-ui |
 | Приложение выпуска (GitHub App), чтобы проверки PR выпуска шли без *Approve and run* | [#97](https://github.com/bx-shef/b24-icons/issues/97), `RELEASING.md` | владелец |
