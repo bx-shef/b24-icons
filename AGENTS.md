@@ -50,6 +50,8 @@ bx-shef/b24-js-sdk: `deploy/README.md`. Проверка сайта агенто
   интерфейса Битрикс24 в `currentColor` (кроме `file-type`; `*specialized` — только hex-литералы, как
   в старой сборке), SVGO, экспорт.
 - `data/catalog.json` — темы (`categories`) и скрытые иконки (`hidden`). Правится в `pnpm admin`.
+  Скрытые — осознанное исключение: они есть в пакете, в `/svg/` и в MCP `get-icon` (с `hidden: true`) для старых имён,
+  но не в поиске, `llms.txt`, `llms-full.txt`, sitemap и каталоге; `llms.txt` называет их число. Сверяет `site-check` (ночью — и MCP b24-ui).
 - `data/keywords.json` — ключевые слова (ru/en) по имени группы без набора и размера (`check`, `trash-bin`).
   Правятся в `pnpm admin` (выделить одну иконку). Сборка кладёт индекс в `search.json`; поиск —
   `packages/icons-json/search.mjs`, общий для каталога и MCP `b24-ui-search-icons` в bx-shef/b24-ui.
