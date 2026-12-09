@@ -99,9 +99,20 @@ if (args.version) check(`версия данных = ${args.version}`, version =
 
 // ── HTML: главная, список, страницы иконок, «Для AI», 404 ──────────────────
 step('страницы')
+const metas = (html, key) => [...html.matchAll(/<meta[^>]+(?:property|name)="([^"]+)"[^>]*>/g)]
+  .filter(m => m[1] === key).map(m => m[0].match(/content="([^"]*)"/)?.[1])
+const ogTitles = new Map()
 const pageCanonical = (path, html, label) => {
   const c = canonicals(html)
+  // свои og:title и og:url у каждой страницы, картинка и карточка для соцсетей (#110)
+  const title = metas(html, 'og:title')
+  check(`${label}: один og:title, свой у страницы`, title.length === 1 && !ogTitles.has(title[0]), title.join(' | ') || 'нет')
+  ogTitles.set(title[0], label)
   if (!origin) return check(`${label}: canonical нет (сборка без SITE_URL)`, c.length === 0, c.join(' '))
+  const og = metas(html, 'og:url')
+  check(`${label}: og:url = canonical`, og.length === 1 && og[0] === `${origin}${path}`, og.join(' ') || 'нет')
+  check(`${label}: og:image ${origin}/og-image.png и twitter:card`, metas(html, 'og:image')[0] === `${origin}/og-image.png`
+    && metas(html, 'twitter:card')[0] === 'summary_large_image')
   return check(`${label}: один canonical ${origin}${path}`, c.length === 1 && c[0] === `${origin}${path}`, c.join(' ') || 'нет')
 }
 const home = await get('/')
@@ -142,6 +153,10 @@ pageCanonical('/ai', ai.text, '/ai')
 const aiLinks = hrefs(ai.text)
 check('/ai: MCP b24-ui, навыки и «Создать приложение»', urls(ai.text).has(MCP) && aiLinks.some(h => h.includes('/docs/getting-started/ai/skills/'))
   && urls(ai.text).has(VIBECODING))
+
+const ogImage = await fetch(base + '/og-image.png')
+await ogImage.arrayBuffer()
+check('/og-image.png — 200, image/png', ogImage.status === 200 && /image\/png/.test(ogImage.headers.get('content-type') ?? ''), `${ogImage.status}`)
 
 const nope = await get('/nope-not-an-icon')
 check('неизвестный адрес — 404 страницей каталога', nope.status === 404 && /text\/html/.test(nope.type) && nope.text.includes('bx24'), `${nope.status} ${nope.type}`)

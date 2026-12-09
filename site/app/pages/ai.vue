@@ -40,7 +40,7 @@ const blocks = [
     title: 'Переход со старой библиотеки',
     text: 'Codemod меняет компоненты @bitrix24/b24icons-vue на имена bx24. Навык для агента bx24-icons-migration — в том же пакете: порядок шагов и разбор каждого manual:.',
     code: 'npx @bxshefby/icons-migrate src            # отчёт\nnpx @bxshefby/icons-migrate src --write    # применить',
-    note: 'Навык: node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md. Для проектов на b24-ui — с @bxshefby/b24ui-nuxt 2.17.0 и новее: навык проверяет версию сам.',
+    note: 'Навык ставится командой npx skills add bx-shef/b24-icons --skill bx24-icons-migration или лежит в пакете: node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md. Для проектов на b24-ui — с @bxshefby/b24ui-nuxt 2.17.0 и новее: навык проверяет версию сам.',
     link: { label: 'Раздел «Переход» в README', to: 'https://github.com/bx-shef/b24-icons#readme' }
   },
   {
@@ -77,7 +77,9 @@ async function copy(text: string) {
 
 useSeoMeta({
   title: 'Иконки bx24 для AI-агентов — MCP, Skills, llms.txt, справочник',
-  description: 'Как AI-агенту найти и подключить иконки Битрикс24 bx24: MCP-сервер и навыки b24-ui, llms.txt, codemod перехода со старой библиотеки, справочник для b24-ui, Nuxt, Vue и React.'
+  description: 'Как AI-агенту найти и подключить иконки Битрикс24 bx24: MCP-сервер и навыки b24-ui, llms.txt, codemod перехода со старой библиотеки, справочник для b24-ui, Nuxt, Vue и React.',
+  ogTitle: 'Иконки bx24 для AI-агентов',
+  ogDescription: 'MCP и навыки b24-ui, llms.txt, codemod перехода со старой библиотеки, справочник имён иконок bx24.'
 })
 useHead({
   link: [
