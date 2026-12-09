@@ -19,7 +19,9 @@ test('карта: пути в обратных кавычках существу
     .filter(p => !/^https?:|^@|<|\*|^i-bx24|^bx24:|\/(mcp|svg|data)\/?$|^\/|^\.github\/audit/.test(p))
   // файлы соседних репозиториев, названные в карте: bx-shef/ecosystem и bx-shef/b24-ui
   const external = ['GOALS.md', 'ROADMAP.md', 'docs/server/utils/bx24Icons.ts']
-  const missing = [...new Set(paths)].filter(p => !external.includes(p)
+  // создаются сборкой и в git не лежат (.gitignore)
+  const generated = ['site-dist/']
+  const missing = [...new Set(paths)].filter(p => !external.includes(p) && !generated.includes(p)
     && ![p, `docs/${p}`, `.github/workflows/${p}`].some(c => existsSync(resolve(root, c))))
   assert.deepEqual(missing, [], `нет путей: ${missing.join(', ')}`)
   assert.ok(paths.length > 20, `проверено путей: ${paths.length}`)
