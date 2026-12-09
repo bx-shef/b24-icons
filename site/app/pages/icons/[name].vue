@@ -32,7 +32,18 @@ async function copy(text: string) {
   }
 }
 
-const bg = ref<'dark' | 'light' | 'checker'>('light')
+// Фон превью по умолчанию — как тема страницы; выбор кнопкой главнее (визуальный аудит, #112)
+// Класс bx-bg-auto красит по теме в CSS — без мигания на заранее собранной странице; кнопки и цвет
+// иконки узнают тему после монтирования (при гидрации Vue не правит расхождения в классах)
+const colorMode = useColorMode()
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+const chosenBg = ref<'dark' | 'light' | 'checker' | null>(null)
+const bg = computed({
+  get: () => chosenBg.value ?? (mounted.value && (colorMode.value === 'dark' || colorMode.value === 'edge-dark') ? 'dark' : 'light'),
+  set: (v: 'dark' | 'light' | 'checker') => { chosenBg.value = v }
+})
+const bgClass = computed(() => `bx-bg-${chosenBg.value ?? 'auto'}`)
 const download = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(icon.svg + '\n')}`
 const words = icon.group?.keywords.slice(0, 8).join(', ')
 
@@ -64,7 +75,7 @@ useHead({
 
     <div class="mt-6 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-6">
       <div>
-        <div class="rounded-xl flex items-center justify-center h-64 ring-1 ring-inset ring-black/10 dark:ring-white/15" :class="`bx-bg-${bg}`">
+        <div class="rounded-xl flex items-center justify-center h-64 ring-1 ring-inset ring-black/10 dark:ring-white/15" :class="bgClass">
           <span class="size-32 [&>svg]:size-full" v-html="icon.svg" />
         </div>
         <B24FieldGroup size="xs" class="mt-3">
