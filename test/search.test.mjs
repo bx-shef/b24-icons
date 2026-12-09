@@ -30,6 +30,10 @@ test('finds by name, Nuxt name, Iconify name and old component name', () => {
   assert.equal(first('i-bx24-outline-check-l'), 'outline-check-l')
   assert.equal(first('bx24:outline-check-l'), 'outline-check-l')
   assert.equal(first('CheckLIcon'), 'outline-check-l')
+  // «выше/ниже», «колонка» — не только формы из исходных ключевых слов (#113, промах MCP)
+  assert.equal(first('вставить строку выше'), 'outline-insert-row-above')
+  assert.equal(first('строка ниже'), 'outline-insert-row-below')
+  assert.equal(first('колонка справа'), 'outline-insert-column-right')
   assert.equal(first('@bitrix24/b24icons-vue/outline/CheckLIcon'), 'outline-check-l')
 })
 
