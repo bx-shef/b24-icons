@@ -79,3 +79,39 @@ test('nuxt-ui-map: замены шаблонов Nuxt UI — существую�
     assert.ok(!target.hidden, `${from} → ${bx24}: скрытая иконка`)
   }
 })
+
+// Одинаковые иконки в разных группах поиска (#113). Все пары ниже унаследованы от старой библиотеки
+// @bitrix24/b24icons-vue: там это разные компоненты, и их старые имена ведут сюда (data/legacy-map.json),
+// поэтому обе иконки остаются. Новая пара — повод слить иконки или объяснить различие, а не дописать её сюда.
+const KNOWN_DUPLICATES = [
+  ['actions-forward-1', 'actions-forward-3'],
+  ['button-btn-icon-note', 'main-receipt-1'],
+  ['button-btn-icon-script', 'main-receipt-2'],
+  ['common-service-blue-zoom', 'common-service-zoom'],
+  ['common-service-green-sberbank', 'common-service-sberbank'],
+  ['common-service-onec', 'common-service-red-1c'],
+  ['main-clock-blk', 'main-clock-fill'],
+  ['main-clock-blk-wht', 'main-clock-sector'],
+  ['main-home-page', 'main-main'],
+  ['main-list-blk', 'main-list-remove'],
+  ['main-low-wi-fi', 'main-observer'],
+  ['main-record-video', 'main-video-3'],
+  ['outline-fire-solid', 'solid-fire']
+]
+
+test('no new identical icons across search groups', () => {
+  const index = read('../packages/icons-json/search.json')
+  const groupOf = new Map(index.groups.flatMap(g => g.variants.map(v => [v.name, g.base])))
+  const byBody = new Map()
+  for (const [name, icon] of Object.entries(icons.icons)) {
+    if (icon.hidden) continue
+    const key = `${icon.width ?? icons.width}x${icon.height ?? icons.height}${icon.body}`
+    byBody.set(key, [...(byBody.get(key) ?? []), name])
+  }
+  const found = [...byBody.values()]
+    .filter(names => names.length > 1 && new Set(names.map(n => groupOf.get(n))).size > 1)
+    .map(names => names.sort().join(' = ')).sort()
+  assert.deepEqual(found, KNOWN_DUPLICATES.map(pair => pair.join(' = ')))
+  const legacyTargets = new Set(Object.values(legacy))
+  for (const name of KNOWN_DUPLICATES.flat()) assert.ok(legacyTargets.has(`bx24:${name}`), `${name}: нет в legacy-map — дубль без причины`)
+})
