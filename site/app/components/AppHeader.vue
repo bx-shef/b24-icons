@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Шапка по контракту сайтов семейства (bx-shef/b24-ui#193, .github/contributing/site-contract.md в b24-ui):
 // переключатель «UI | JS SDK | Icons», бейдж версии, поиск, «Создать с AI», «Спросить AI», тема, GitHub;
-// на узком экране то же — в шапке и в шторке меню.
+// на узком экране то же — в шапке и в шторке меню. Кнопки-значки — размера по умолчанию, как в шапке b24-ui (34 px, #112);
+// «Спросить AI» уже 360 px — в шторке: на 320 вместе с ней шапка шире окна.
 import { RESOURCES, CREATE_APP_URL, ASK_AI_URL } from '~/utils/resources'
 
 const route = useRoute()
@@ -26,7 +27,8 @@ const mobileLinks = computed(() => [
   { label: 'Каталог', to: '/', active: route.path === '/' },
   ...links.value.filter(l => !l.children),
   { label: 'Спросить AI', to: ASK_AI_URL, target: '_blank' },
-  ...resources
+  // «Иконки bx24» — этот же сайт: в шторке он дублировал «Каталог» вторым активным пунктом (#112)
+  ...resources.filter((_, i) => !RESOURCES[i]!.current)
 ])
 
 /** Поиск — поле каталога на главной; с других страниц — переход на главную, поле в фокусе (autofocus). */
@@ -71,7 +73,6 @@ async function openSearch() {
         icon="i-bx24-main-search-2"
         aria-label="Поиск иконок"
         color="air-tertiary"
-        size="sm"
         @click="openSearch"
       />
       <B24Button
@@ -79,9 +80,8 @@ async function openSearch() {
         target="_blank"
         icon="i-bx24-outline-ai-stars"
         color="air-selection"
-        size="sm"
         aria-label="Спросить AI"
-        class="max-sm:hidden"
+        class="max-[359px]:hidden"
       />
       <B24ColorModeButton />
       <B24Button
