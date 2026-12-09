@@ -146,7 +146,7 @@ const ld = [...home.text.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*
 })
 const ldTypes = ld.map(n => n?.['@type'])
 if (origin) {
-  const ws = ld.find(n => n['@type'] === 'WebSite')
+  const ws = ld.find(n => n?.['@type'] === 'WebSite')
   check('/: JSON-LD — WebSite с поиском и Organization', ws?.url === `${origin}/` && ws?.potentialAction?.target?.urlTemplate === `${origin}/?q={search_term_string}`
     && ldTypes.includes('Organization') && !ldTypes.includes('ОШИБКА JSON'), ldTypes.join(', ') || 'нет')
 } else check('/: JSON-LD нет (сборка без SITE_URL)', ld.length === 0, ldTypes.join(', '))
