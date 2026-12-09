@@ -69,6 +69,12 @@ await fs.rm(OUT, { recursive: true, force: true })
 await fs.cp(resolve(SITE, '.output/public'), OUT, { recursive: true })
 // картинка для соцсетей (og:image, #110) — обложка README
 await fs.copyFile(resolve(ROOT, 'docs/og-image.png'), resolve(OUT, 'og-image.png'))
+// Что выложено: версия коллекции и коммит сборки (SITE_REVISION из site-image.yml), без даты — сборка повторяема (#114)
+{
+  const collection = JSON.parse(await fs.readFile(resolve(ROOT, 'packages/icons-json/package.json'), 'utf8')).version
+  const revision = /^[0-9a-f]{7,40}$/.test(process.env.SITE_REVISION || '') ? process.env.SITE_REVISION : null
+  await fs.writeFile(resolve(OUT, 'version.json'), JSON.stringify({ collection, revision }) + '\n')
+}
 if (SITE_URL) {
   // lastmod не пишем (#110): все страницы собираются разом из одной версии коллекции, дата была бы
   // у всех одинаковой и менялась бы при любой выкладке — поисковикам это не сигнал.
