@@ -267,6 +267,12 @@ export declare const metadata: IconifyMetaData
   // иконки шаблонов Nuxt UI → bx24 (перенос шаблонов b24-ui 1:1)
   await fs.copyFile(resolve(DATA_DIR, 'nuxt-ui-map.json'), resolve(ROOT, 'packages/icons-migrate/nuxt-ui-map.json'))
 
+  // Текст лицензии и атрибуция Bitrix24 — в каждом npm-пакете: MIT требует их в копиях (#114).
+  // npm кладёт LICENSE только из папки пакета, корневой туда не попадает.
+  for (const pkg of ['icons-json', 'icons-svg', 'icons-migrate']) {
+    for (const file of ['LICENSE', 'NOTICE']) await fs.copyFile(resolve(ROOT, file), resolve(ROOT, 'packages', pkg, file))
+  }
+
   console.log('✓ packages/icons-json, packages/icons-svg, packages/icons-migrate')
   console.table(stats)
 }

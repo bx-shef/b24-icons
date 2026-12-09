@@ -12,3 +12,5 @@ site/.output/
 site/public/data/
 site/public/svg/
 site/dist
+packages/*/LICENSE
+packages/*/NOTICE

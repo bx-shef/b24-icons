@@ -25,6 +25,8 @@
   },
   "files": [
     "README.md",
+    "LICENSE",
+    "NOTICE",
     "svg"
   ],
   "publishConfig": {

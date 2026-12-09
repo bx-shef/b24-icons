@@ -326,7 +326,7 @@ pnpm site     # каталог → site-dist/ (образ ghcr.io/bx-shef/b24-ic
 
 ## Лицензия
 
-[MIT](LICENSE) © 2024 Bitrix24, © 2026 ООО «БэИксШефБай». Иконки основаны на [bitrix24/b24icons](https://github.com/bitrix24/b24icons) (MIT).
+[MIT](LICENSE) © 2024 Bitrix24, © 2026 ООО «БэИксШефБай». Иконки основаны на [bitrix24/b24icons](https://github.com/bitrix24/b24icons) (MIT), подробнее — [NOTICE](NOTICE). Текст лицензии и `NOTICE` есть в каждом npm-пакете.
 
 ---
 
