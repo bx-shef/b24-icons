@@ -12,7 +12,8 @@ const resources = RESOURCES.map(r => ({
   label: r.label,
   description: r.description,
   to: r.to,
-  target: r.current ? undefined : '_blank'
+  target: r.current ? undefined : '_blank',
+  current: !!r.current
 }))
 
 // «Каталог» — логотип; в меню шапки не дублируем, иначе на 1024 px шапка шире окна
@@ -28,7 +29,7 @@ const mobileLinks = computed(() => [
   ...links.value.filter(l => !l.children),
   { label: 'Спросить AI', to: ASK_AI_URL, target: '_blank' },
   // «Иконки bx24» — этот же сайт: в шторке он дублировал «Каталог» вторым активным пунктом (#112)
-  ...resources.filter((_, i) => !RESOURCES[i]!.current)
+  ...resources.filter(r => !r.current)
 ])
 
 /** Поиск — поле каталога на главной; с других страниц — переход на главную, поле в фокусе (autofocus). */
