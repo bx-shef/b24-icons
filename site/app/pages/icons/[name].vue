@@ -40,8 +40,7 @@ useSeoMeta({
   title: `${name} — иконка bx24 для Битрикс24`,
   description: `Иконка ${name} коллекции bx24${words ? `: ${words}` : ''}. Имя для Nuxt и b24-ui — i-bx24-${name}, SVG, примеры для Vue и React.`,
   ogTitle: `${name} — иконка bx24`,
-  ogDescription: `Иконка ${name} коллекции bx24 для Nuxt, b24-ui, Vue, React и SVG.`,
-  ogUrl: config.public.siteUrl ? `${config.public.siteUrl}/icons/${name}` : undefined
+  ogDescription: `Иконка ${name} коллекции bx24 для Nuxt, b24-ui, Vue, React и SVG.`
 })
 useHead({
   link: config.public.siteUrl ? [{ rel: 'canonical', href: `${config.public.siteUrl}/icons/${name}` }] : []

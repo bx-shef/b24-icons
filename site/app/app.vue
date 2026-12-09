@@ -2,11 +2,22 @@
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
 
 const config = useRuntimeConfig()
+const route = useRoute()
+const site = config.public.siteUrl
+// Общее для всех страниц: og:url — адрес самой страницы, картинка и карточка для соцсетей (#110).
+// Заголовок и описание по умолчанию — главной; страницы задают свои.
 useSeoMeta({
   ogTitle: 'bx24 icons — иконки Битрикс24',
   ogDescription: 'Иконки Битрикс24 как коллекция Iconify bx24: поиск, темы, имена для Nuxt, b24-ui, Vue, React и SVG.',
-  ogUrl: config.public.siteUrl ? `${config.public.siteUrl}/` : undefined,
-  ogType: 'website'
+  ogUrl: () => site ? `${site}${route.path}` : undefined,
+  ogType: 'website',
+  ogSiteName: 'bx24 icons',
+  ogLocale: 'ru_RU',
+  ogImage: site ? `${site}/og-image.png` : undefined,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'bx24 icons — иконки Битрикс24 для Nuxt, b24-ui, Vue и React',
+  twitterCard: 'summary_large_image'
 })
 </script>
 

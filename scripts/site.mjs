@@ -67,7 +67,11 @@ execFileSync('pnpm', ['--dir', SITE, 'exec', 'nuxt', 'generate'], {
 // 3. output
 await fs.rm(OUT, { recursive: true, force: true })
 await fs.cp(resolve(SITE, '.output/public'), OUT, { recursive: true })
+// картинка для соцсетей (og:image, #110) — обложка README
+await fs.copyFile(resolve(ROOT, 'docs/og-image.png'), resolve(OUT, 'og-image.png'))
 if (SITE_URL) {
+  // lastmod не пишем (#110): все страницы собираются разом из одной версии коллекции, дата была бы
+  // у всех одинаковой и менялась бы при любой выкладке — поисковикам это не сигнал.
   // главная и страница каждой видимой иконки (/icons/<имя>, bx-shef/b24-icons#20)
   const pages = ['/', '/icons/', '/ai', ...Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).map(n => `/icons/${n}`)]
   const urls = pages.map(p => `<url><loc>${SITE_URL}${p}</loc></url>`).join('\n')
@@ -176,7 +180,7 @@ npx @bxshefby/icons-migrate src            # отчёт
 npx @bxshefby/icons-migrate src --write    # применить
 \`\`\`
 
-Для проектов на b24-ui — с \`@bxshefby/b24ui-nuxt\` 2.17.0 и новее. Навык: \`node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md\`.
+Для проектов на b24-ui — с \`@bxshefby/b24ui-nuxt\` 2.17.0 и новее. Навык: \`npx skills add bx-shef/b24-icons --skill bx24-icons-migration\` или \`node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md\`.
 
 ## Справочник
 

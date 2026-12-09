@@ -15,7 +15,9 @@ const total = computed(() => groups.value.reduce((n, g) => n + g.variants.length
 
 useSeoMeta({
   title: 'Все иконки bx24 списком — иконки Битрикс24',
-  description: `Полный список ${total.value} иконок коллекции bx24 по алфавиту: ссылки на страницы с SVG и примерами для Nuxt, b24-ui, Vue и React.`
+  description: `Полный список ${total.value} иконок коллекции bx24 по алфавиту: ссылки на страницы с SVG и примерами для Nuxt, b24-ui, Vue и React.`,
+  ogTitle: 'Все иконки bx24 списком',
+  ogDescription: `${total.value} иконок коллекции bx24 по алфавиту, ссылки на страницы с SVG.`
 })
 useHead({
   link: config.public.siteUrl ? [{ rel: 'canonical', href: `${config.public.siteUrl}/icons/` }] : []
