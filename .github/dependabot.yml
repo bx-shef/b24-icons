@@ -27,14 +27,18 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "daily"
     open-pull-requests-limit: 5
     cooldown:
       default-days: 3
+      exclude:
+        - "@bxshefby/b24ui-nuxt"
     commit-message:
       prefix: "deps"
     groups:
       npm-minor-patch:
+        exclude-patterns:
+          - "@bxshefby/b24ui-nuxt"
         update-types:
           - "minor"
           - "patch"
