@@ -67,7 +67,19 @@ execFileSync('pnpm', ['--dir', SITE, 'exec', 'nuxt', 'generate'], {
 // 3. output
 await fs.rm(OUT, { recursive: true, force: true })
 await fs.cp(resolve(SITE, '.output/public'), OUT, { recursive: true })
+// картинка для соцсетей (og:image, #110) — обложка README
+await fs.copyFile(resolve(ROOT, 'docs/og-image.png'), resolve(OUT, 'og-image.png'))
+// лицензия и атрибуция рядом с раздаваемыми SVG и данными, а не только ссылкой на GitHub (#114)
+for (const file of ['LICENSE', 'NOTICE']) await fs.copyFile(resolve(ROOT, file), resolve(OUT, `${file}.txt`))
+// Что выложено: версия коллекции и коммит сборки (SITE_REVISION из site-image.yml), без даты — сборка повторяема (#114)
+{
+  const collection = JSON.parse(await fs.readFile(resolve(ROOT, 'packages/icons-json/package.json'), 'utf8')).version
+  const revision = /^[0-9a-f]{7,40}$/.test(process.env.SITE_REVISION || '') ? process.env.SITE_REVISION : null
+  await fs.writeFile(resolve(OUT, 'version.json'), JSON.stringify({ collection, revision }) + '\n')
+}
 if (SITE_URL) {
+  // lastmod не пишем (#110): все страницы собираются разом из одной версии коллекции, дата была бы
+  // у всех одинаковой и менялась бы при любой выкладке — поисковикам это не сигнал.
   // главная и страница каждой видимой иконки (/icons/<имя>, bx-shef/b24-icons#20)
   const pages = ['/', '/icons/', '/ai', ...Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).map(n => `/icons/${n}`)]
   const urls = pages.map(p => `<url><loc>${SITE_URL}${p}</loc></url>`).join('\n')
@@ -78,10 +90,11 @@ if (SITE_URL) {
 const version = JSON.parse(await fs.readFile(resolve(JSON_PKG, 'package.json'), 'utf8')).version
 const base = SITE_URL || ''
 const visible = Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).length
+const hiddenCount = Object.keys(icons.icons).length - visible
 const llms = `# bx24 — иконки Битрикс24
 
 > ${visible} иконок Битрикс24 как коллекция Iconify \`bx24\` (версия ${version}). Имя: \`i-bx24-<набор>-<имя>\` в Nuxt, Nuxt UI и b24-ui; \`bx24:<набор>-<имя>\` в @iconify/vue, @iconify/react и <iconify-icon>.
-
+${hiddenCount ? `\n${hiddenCount} скрытых иконок есть в пакете и в ${base}/svg/ только для старых имён: в поиске, каталоге и этом файле их нет.\n` : ''}
 ## Подключение
 
 - npm: \`@bxshefby/icons-json\` (коллекция Iconify JSON и поиск \`createSearch\`), \`@bxshefby/icons-svg\` (файлы SVG), \`@bxshefby/icons-migrate\` (переход с \`@bitrix24/b24icons-vue\`)
@@ -176,7 +189,7 @@ npx @bxshefby/icons-migrate src            # отчёт
 npx @bxshefby/icons-migrate src --write    # применить
 \`\`\`
 
-Для проектов на b24-ui — с \`@bxshefby/b24ui-nuxt\` 2.17.0 и новее. Навык: \`node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md\`.
+Для проектов на b24-ui — с \`@bxshefby/b24ui-nuxt\` 2.17.0 и новее. Навык: \`npx skills add bx-shef/b24-icons --skill bx24-icons-migration\` или \`node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md\`.
 
 ## Справочник
 

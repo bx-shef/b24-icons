@@ -17,6 +17,8 @@
 [Каталог иконок](https://b24-icons.bx-shef.by/)
 <!-- bx-shef-header:end -->
 
+Карта проекта (цели, готовность, устройство, выкладка, состояние) — [`docs/project-map.md`](docs/project-map.md).
+
 ## Что умеет
 
 Один источник для Nuxt, Nuxt UI, b24-ui, Vue, React и обычного HTML.
@@ -112,7 +114,7 @@ export default defineNuxtConfig({
 
 С `@bxshefby/b24ui-nuxt` **2.17.0** ([bx-shef/b24-ui#69](https://github.com/bx-shef/b24-ui/issues/69)) пропы иконок принимают строки,
 а коллекцию `bx24` модуль регистрирует сам — ставить `@bxshefby/icons-json` и настраивать `@nuxt/icon` не нужно
-(каталог сам работает на b24-ui 2.20):
+(каталог сам работает на b24-ui — версия в `site/package.json`):
 
 ```vue
 <B24Button icon="i-bx24-outline-check-l" label="Готово" />
@@ -230,7 +232,9 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 | `b24-ui-get-icon` | одна иконка: SVG, варианты, примеры для @nuxt/icon, Vue, React, b24-ui |
 
 Инструменты работают с той версией `@bxshefby/icons-json`, что стоит в b24-ui; она видна в ответе (`collectionVersion`).
-На 03.12 это 0.5.0 — данные совпадают с 0.6.0, обновление — [bx-shef/b24-ui#259](https://github.com/bx-shef/b24-ui/issues/259).
+Если она старше последней версии в npm, новые иконки MCP ещё не знает; ночная проверка каталога сверяет версии
+(`pnpm site:check --mcp`, допуск — 48 часов после выхода версии).
+Какая версия коллекции и какой коммит выложены в каталоге — `https://b24-icons.bx-shef.by/version.json`.
 Подробно про MCP — [в документации b24-ui](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/).
 
 ## Переход со старой библиотеки
@@ -323,7 +327,7 @@ pnpm site     # каталог → site-dist/ (образ ghcr.io/bx-shef/b24-ic
 
 ## Лицензия
 
-[MIT](LICENSE) © 2024 Bitrix24, © 2026 ООО «БэИксШефБай». Иконки основаны на [bitrix24/b24icons](https://github.com/bitrix24/b24icons) (MIT).
+[MIT](LICENSE) © 2024 Bitrix24, © 2026 ООО «БэИксШефБай». Иконки основаны на [bitrix24/b24icons](https://github.com/bitrix24/b24icons) (MIT), подробнее — [NOTICE](NOTICE). Текст лицензии и `NOTICE` есть в каждом npm-пакете.
 
 ---
 
