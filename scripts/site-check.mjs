@@ -246,6 +246,24 @@ if (origin) {
   check('/robots.txt — User-agent и Sitemap', robots.status === 200 && /^User-agent:/m.test(robots.text) && robots.text.includes(`Sitemap: ${origin}/sitemap.xml`), `${robots.status}`)
 }
 
+// ── Сжатие: CSS блокирует отрисовку, данные и sitemap — самые тяжёлые файлы (приёмка 07.12, #99) ─────
+step('сжатие')
+const css = home.text.match(/\/_nuxt\/entry\.[\w-]+\.css/)?.[0]
+check('на главной найден entry.css для проверки сжатия', !!css)
+for (const path of [css, '/data/icons.json', '/data/search.json', origin && '/sitemap.xml'].filter(Boolean)) {
+  const label = `${path} — сжат (gzip)`
+  try {
+    const res = await fetch(base + path, {
+      method: 'HEAD', headers: { 'Accept-Encoding': 'gzip' },
+      redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT)
+    })
+    const enc = res.headers.get('content-encoding') ?? ''
+    check(label, res.status === 200 && enc.toLowerCase() === 'gzip', `${res.status} ${enc || 'без сжатия'}`)
+  } catch (e) {
+    check(label, false, e.message)
+  }
+}
+
 // ── MCP b24-ui: те же данные, что в каталоге (#111) ─────────────────────────
 // Сразу после выпуска MCP может отставать: b24-ui подтягивает коллекцию своим выпуском. Отставание до LAG_HOURS
 // от публикации версии в npm — не ошибка; дольше — FAIL («MCP не отстаёт», bx-shef/b24-ui#300).

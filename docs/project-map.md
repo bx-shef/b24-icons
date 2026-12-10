@@ -102,6 +102,8 @@ Node 22 (CI и образ; `engines` — ≥ 20), pnpm из `packageManager` (`c
   0.7.1 ([#117](https://github.com/bx-shef/b24-icons/pull/117)) сначала предлагался как 0.8.0 из-за `feat` в PR сайта,
   номер исправлен `Release-As` (#128). PR выпуска отстал от `main` — *Update branch*: проверки идут без *Approve and run*.
 
+При сборке Docker-образа файлы HTML, CSS, JS, JSON, SVG, TXT, MD и XML больше 1 КиБ получают gzip-варианты. Проверка сайта сверяет сжатие основного CSS и двух JSON коллекции, а при заданном адресе сайта — также sitemap. [PR #109](https://github.com/bx-shef/b24-icons/pull/109).
+
 ## 7. Процесс
 
 - Задачи — issue; план и решения — #2. PR — conventional commits, описание по-русски; уровень ревью по путям
@@ -115,7 +117,6 @@ Node 22 (CI и образ; `engines` — ≥ 20), pnpm из `packageManager` (`c
 |---|---|---|
 | Визуальный аудит каталога — исправлено и выложено (#124, #126), пересъёмка за сессией аудита | [#112](https://github.com/bx-shef/b24-icons/issues/112) | наше |
 | Сопровождение по итогам приёмки аудита | [#111](https://github.com/bx-shef/b24-icons/issues/111) | наше |
-| Сжатие заранее (gzip_static) — слияние не разрешено владельцем | [#109](https://github.com/bx-shef/b24-icons/pull/109) | владелец |
 | Проверка сценариев шаблонов перед решением о 1.0 | [bx-shef/b24-ui#226](https://github.com/bx-shef/b24-ui/issues/226) | b24-ui |
 | Переход сайта на 2.22.0 и приёмка библиотечных оверлеев на проде | [#132](https://github.com/bx-shef/b24-icons/issues/132) | наше |
 

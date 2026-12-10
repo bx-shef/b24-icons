@@ -76,6 +76,10 @@ jobs:
           python3 -c 'import sys, xml.dom.minidom; xml.dom.minidom.parse(sys.argv[1])' check.svg || { echo "::error::SVG невалиден"; exit 1; }
           # Ответы — в файлы: `curl | grep -q` обрывает канал на первом совпадении, и curl падает.
           curl -fs -o icons.json localhost:8080/data/icons.json
+          # Проверяем, что nginx отдаёт именно готовый .gz из образа.
+          docker exec site cat /usr/share/nginx/html/data/icons.json.gz > expected-icons.gz
+          curl -fs -H 'Accept-Encoding: gzip' -o served-icons.gz localhost:8080/data/icons.json
+          cmp expected-icons.gz served-icons.gz
           grep -q '"prefix": *"bx24"' icons.json || { echo "::error::icons.json без prefix bx24"; exit 1; }
           curl -fs -D headers.txt -o index.html localhost:8080/
           grep -qi '^content-security-policy:' headers.txt || { echo "::error::нет CSP"; exit 1; }
