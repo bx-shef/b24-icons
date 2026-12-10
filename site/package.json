@@ -12,7 +12,7 @@
     "@bxshefby/icons-json": "workspace:*",
     "@iconify/types": "^2.0.0",
     "@iconify/utils": "^3.1.7",
-    "@vueuse/core": "^14.4.0",
+    "@vueuse/core": "^15.1.0",
     "fflate": "^0.8.2",
     "nuxt": "^4.6.4",
     "tailwindcss": "^4.3.5",
