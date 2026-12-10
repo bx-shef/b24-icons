@@ -27,7 +27,7 @@ updates:
     directory: "/"
     schedule:
       interval: "cron"
-      cronjob: "15 * * * *"
+      cronjob: "15 0 * * *"
     open-pull-requests-limit: 5
     cooldown:
       default-days: 3
