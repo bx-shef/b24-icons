@@ -102,7 +102,7 @@ Node 22 (CI и образ; `engines` — ≥ 20), pnpm из `packageManager` (`c
   0.7.1 ([#117](https://github.com/bx-shef/b24-icons/pull/117)) сначала предлагался как 0.8.0 из-за `feat` в PR сайта,
   номер исправлен `Release-As` (#128). PR выпуска отстал от `main` — *Update branch*: проверки идут без *Approve and run*.
 
-Для статических файлов больше 1 КиБ сборка подготавливает gzip-варианты. Проверка сайта сверяет сжатие CSS, JSON и sitemap. [PR #109](https://github.com/bx-shef/b24-icons/pull/109).
+При сборке Docker-образа файлы HTML, CSS, JS, JSON, SVG, TXT, MD и XML больше 1 КиБ получают gzip-варианты. Проверка сайта сверяет сжатие основного CSS и двух JSON коллекции, а при заданном адресе сайта — также sitemap. [PR #109](https://github.com/bx-shef/b24-icons/pull/109).
 
 ## 7. Процесс
 

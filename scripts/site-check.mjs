@@ -251,9 +251,17 @@ step('сжатие')
 const css = home.text.match(/\/_nuxt\/entry\.[\w-]+\.css/)?.[0]
 check('на главной найден entry.css для проверки сжатия', !!css)
 for (const path of [css, '/data/icons.json', '/data/search.json', origin && '/sitemap.xml'].filter(Boolean)) {
-  const res = await fetch(base + path, { method: 'HEAD', headers: { 'Accept-Encoding': 'gzip' }, redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT) })
-  const enc = res.headers.get('content-encoding') ?? ''
-  check(`${path} — сжат (gzip)`, res.status === 200 && enc.toLowerCase() === 'gzip', `${res.status} ${enc || 'без сжатия'}`)
+  const label = `${path} — сжат (gzip)`
+  try {
+    const res = await fetch(base + path, {
+      method: 'HEAD', headers: { 'Accept-Encoding': 'gzip' },
+      redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT)
+    })
+    const enc = res.headers.get('content-encoding') ?? ''
+    check(label, res.status === 200 && enc.toLowerCase() === 'gzip', `${res.status} ${enc || 'без сжатия'}`)
+  } catch (e) {
+    check(label, false, e.message)
+  }
 }
 
 // ── MCP b24-ui: те же данные, что в каталоге (#111) ─────────────────────────
