@@ -8,7 +8,7 @@
     "preview": "nuxt preview"
   },
   "dependencies": {
-    "@bxshefby/b24ui-nuxt": "2.21.1",
+    "@bxshefby/b24ui-nuxt": "2.22.0",
     "@bxshefby/icons-json": "workspace:*",
     "@iconify/types": "^2.0.0",
     "@iconify/utils": "^3.1.7",

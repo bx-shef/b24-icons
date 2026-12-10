@@ -4,9 +4,8 @@
 # bx-shef/b24-ui, где версии приходят синхронизацией и свои PR выключены), поэтому
 # обновления здесь ведёт сам Dependabot.
 #
-# Группы держат очередь короткой: один PR на экосистему, а не по PR на пакет.
-# Основные (major) версии в группу не попадают и приходят отдельными PR — их
-# просматривают вручную. cooldown не даёт принять релиз, которому меньше трёх суток.
+# npm minor/patch объединены, кроме B24 UI: библиотека сайта получает отдельный PR.
+# Для B24 UI нет задержки перед созданием PR. Другим пакетам даём три дня.
 # Заголовки — типы из release-please-config.json, иначе проверка `title` не пропустит PR.
 version: 2
 updates:
@@ -27,14 +26,19 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "cron"
+      cronjob: "15 0 * * *"
     open-pull-requests-limit: 5
     cooldown:
       default-days: 3
+      exclude:
+        - "@bxshefby/b24ui-nuxt"
     commit-message:
       prefix: "deps"
     groups:
       npm-minor-patch:
+        exclude-patterns:
+          - "@bxshefby/b24ui-nuxt"
         update-types:
           - "minor"
           - "patch"

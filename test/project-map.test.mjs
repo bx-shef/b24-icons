@@ -34,7 +34,7 @@ test('карта: команды pnpm есть в package.json', () => {
   assert.deepEqual(unknown, [], `нет скриптов: ${unknown.join(', ')}`)
 })
 
-test('карта: версии коллекции и b24-ui совпадают с package.json', () => {
+test('карта: версия коллекции и ссылка на версию b24-ui', () => {
   const head = map.split('\n').find(l => l.startsWith('> Последняя сверка:'))
   assert.ok(head, 'нет строки штампа')
   // PR выпуска поднимает версию в package.json раньше, чем карта сверена: обычная проверка
@@ -43,7 +43,8 @@ test('карта: версии коллекции и b24-ui совпадают �
   const released = [...readFileSync(resolve(root, 'CHANGELOG.md'), 'utf8').matchAll(/^## \[(\d+\.\d+\.\d+[^\]]*)\]/gm)].map(m => m[1])
   const allowed = process.env.MAP_STRICT ? [version] : [version, released[released[0] === version ? 1 : 0]]
   assert.ok(allowed.some(v => v && head.includes(`коллекция ${v} `)), `${head}\nожидается коллекция ${allowed.join(' или ')}`)
-  assert.ok(head.includes(`b24ui-nuxt\` ${json('site/package.json').dependencies['@bxshefby/b24ui-nuxt']}`), head)
+  assert.ok(head.includes('[версия B24 UI для сайта](../site/package.json)'), head)
+  assert.match(json('site/package.json').dependencies['@bxshefby/b24ui-nuxt'], /^\d+\.\d+\.\d+$/)
 })
 
 test('карта (MAP_STRICT): штамп не старше 14 дней, открытые задачи открыты', { skip: !process.env.MAP_STRICT }, async () => {
