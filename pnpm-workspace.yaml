@@ -2,6 +2,11 @@ packages:
   - packages/*
   - site
 
+# При обновлении соседней зависимости Dependabot передаёт pnpm minimum-release-age=4320.
+# Разрешаем уже закреплённую версию нашей библиотеки, даже если ей меньше трёх дней.
+minimumReleaseAgeExclude:
+  - '@bxshefby/b24ui-nuxt'
+
 overrides:
   # SVGO 4 и css-select 6 запрашивают уязвимую ветку 7. Снять после перехода обоих на css-what >=8.1.
   css-what@7: 8.1.0
