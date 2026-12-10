@@ -253,7 +253,7 @@ check('на главной найден entry.css для проверки сжа
 for (const path of [css, '/data/icons.json', '/data/search.json', origin && '/sitemap.xml'].filter(Boolean)) {
   const res = await fetch(base + path, { method: 'HEAD', headers: { 'Accept-Encoding': 'gzip' }, redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT) })
   const enc = res.headers.get('content-encoding') ?? ''
-  check(`${path} — сжат (gzip/br)`, res.status === 200 && /^(gzip|br)$/i.test(enc), `${res.status} ${enc || 'без сжатия'}`)
+  check(`${path} — сжат (gzip)`, res.status === 200 && enc.toLowerCase() === 'gzip', `${res.status} ${enc || 'без сжатия'}`)
 }
 
 // ── MCP b24-ui: те же данные, что в каталоге (#111) ─────────────────────────
