@@ -1,6 +1,6 @@
 # Карта проекта b24-icons
 
-> Последняя сверка: 2026-12-09 · коллекция 0.7.1 · сайт на `@bxshefby/b24ui-nuxt` 2.21.1
+> Последняя сверка: 2026-12-10 · коллекция 0.7.1 · сайт на `@bxshefby/b24ui-nuxt` 2.21.1
 
 Каноническая карта репозитория: цели, готовность, устройство, состояние. План работ и история решений — issue
 [#2](https://github.com/bx-shef/b24-icons/issues/2); правила для агентов — [`AGENTS.md`](../AGENTS.md); межпроектные цели
@@ -31,10 +31,12 @@ b24-js-sdk и любых проектов. Имя в Nuxt и b24-ui — `i-bx24-
 | SVG пакета = коллекция, имена по правилам | `test/collection.test.mjs`, `test/svg-safety.test.mjs` | ✅ |
 | Поиск ru/en/назначение/старые имена | `test/search.test.mjs`; `site-check` (каждая видимая иконка находится) | ✅ |
 | Каталог, поиск, `llms.txt`, SVG и MCP b24-ui отдают одну коллекцию | `scripts/site-check.mjs`, ночью с `--mcp` (#118) | ✅ |
-| Карта Nuxt UI → `bx24` для 11 шаблонов, без подстановок «похожих» | `data/nuxt-ui-map.json`, `test/collection.test.mjs` | ✅ 188 иконок, перенос — в b24-ui |
+| Карта Nuxt UI → `bx24` для 11 шаблонов, без подстановок «похожих» | `data/nuxt-ui-map.json`, `test/collection.test.mjs` | ✅ 189 записей карты, 11 демо проверены |
 | Переход со старой библиотеки: codemod и навык | `test/migrate.test.mjs`, практический прогон (`AGENTS.md`) | ✅ |
 | Каталог доступен (WCAG AA), быстрый, без регрессий виртуализации | Lighthouse, axe, контракт сайтов b24-ui | ✅ замеры #99; визуальный аудит [#112](https://github.com/bx-shef/b24-icons/issues/112) исправлен (#124, #126), ждёт пересъёмки аудитом |
-| Шаблоны b24-ui на `bx24` → выпуск 1.0 | [bx-shef/b24-ui#246](https://github.com/bx-shef/b24-ui/issues/246) | ⏳ ждёт b24-ui |
+| Шаблоны b24-ui на `bx24` → выпуск 1.0 | [bx-shef/b24-ui#246](https://github.com/bx-shef/b24-ui/issues/246) | 11 демо отображают bx24; открыта продуктовая приёмка шаблонов, выпуск требует разрешения владельца |
+
+Сверка npm, продакшена, MCP, 11 шаблонов и навыка — [отчёт и снимки 10.12](acceptance/2026-12-10/README.md).
 
 ## 2. Основная функция и её проверка
 
@@ -113,10 +115,9 @@ Node 22 (CI и образ; `engines` — ≥ 20), pnpm из `packageManager` (`c
 |---|---|---|
 | Визуальный аудит каталога — исправлено и выложено (#124, #126), пересъёмка за сессией аудита | [#112](https://github.com/bx-shef/b24-icons/issues/112) | наше |
 | Сопровождение по итогам приёмки аудита | [#111](https://github.com/bx-shef/b24-icons/issues/111) | наше |
-| MCP b24-ui на `@bxshefby/icons-json` 0.7.1 — новые ключевые слова (#123) в `b24-ui-search-icons` | [bx-shef/b24-ui#349](https://github.com/bx-shef/b24-ui/issues/349) | b24-ui |
 | Сжатие заранее (gzip_static) — слияние не разрешено владельцем | [#109](https://github.com/bx-shef/b24-icons/pull/109) | владелец |
-| Перевод шаблонов b24-ui на `bx24` → выпуск 1.0 | [bx-shef/b24-ui#246](https://github.com/bx-shef/b24-ui/issues/246) | b24-ui |
-| Приложение выпуска (GitHub App), чтобы проверки PR выпуска шли без *Approve and run* | [#97](https://github.com/bx-shef/b24-icons/issues/97), `RELEASING.md` | владелец |
+| Проверка сценариев шаблонов перед решением о 1.0 | [bx-shef/b24-ui#226](https://github.com/bx-shef/b24-ui/issues/226) | b24-ui |
+| Переход сайта на 2.22.0 и приёмка библиотечных оверлеев на проде | [#132](https://github.com/bx-shef/b24-icons/issues/132) | наше |
 
 ## 9. Связи
 
