@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.2](https://github.com/bx-shef/b24-icons/compare/v0.7.1...v0.7.2) (2026-12-11)
+
+
+### Производительность
+
+* **deploy:** сжатие заранее (gzip -9 + gzip_static) — CSS 49 → 37 КБ, sitemap 127 → 9 КБ ([#109](https://github.com/bx-shef/b24-icons/issues/109)) ([9a47460](https://github.com/bx-shef/b24-icons/commit/9a47460903eff425b7c5e571fa7b7392610dbd42))
+
 ## [0.7.1](https://github.com/bx-shef/b24-icons/compare/v0.7.0...v0.7.1) (2026-12-09)
 
 
