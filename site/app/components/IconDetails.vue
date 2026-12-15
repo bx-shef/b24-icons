@@ -50,11 +50,7 @@ const downloadHref = computed(() => props.name ? `data:image/svg+xml;charset=utf
     v-model:open="open"
     :title="name"
     :description="group ? `${group.variants.length > 1 ? 'Варианты: ' + group.variants.length + ' · ' : ''}${group.themes.join(', ') || 'без темы'}` : ''"
-    :b24ui="{
-      content: 'md:max-w-xl',
-      body: 'min-h-0 mb-0 max-md:mb-0!',
-      footer: 'static shrink-0 p-4 sm:p-6 max-md:pb-[calc(1rem+env(safe-area-inset-bottom))]! sm:max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom))]!',
-    }"
+    :b24ui="{ content: 'md:max-w-xl' }"
   >
     <template #body>
       <div v-if="group && variant" class="space-y-5">
