@@ -50,7 +50,7 @@ const downloadHref = computed(() => props.name ? `data:image/svg+xml;charset=utf
     v-model:open="open"
     :title="name"
     :description="group ? `${group.variants.length > 1 ? 'Варианты: ' + group.variants.length + ' · ' : ''}${group.themes.join(', ') || 'без темы'}` : ''"
-    :b24ui="{ content: 'sm:max-w-xl' }"
+    :b24ui="{ content: 'md:max-w-xl' }"
   >
     <template #body>
       <div v-if="group && variant" class="space-y-5">
@@ -115,13 +115,6 @@ const downloadHref = computed(() => props.name ? `data:image/svg+xml;charset=utf
           </div>
         </div>
 
-        <div class="flex flex-wrap gap-2">
-          <B24Button :to="downloadHref" :download="`${name}.svg`" color="air-secondary" label="Скачать SVG" />
-          <B24Button :to="askAiUrl(name)" target="_blank" color="air-tertiary" label="Спросить AI" />
-          <B24Button :to="`/icons/${name}`" color="air-tertiary" label="Страница иконки" />
-          <B24Button color="air-tertiary" label="data:URI" @click="emit('copy', name, 'datauri')" />
-        </div>
-
         <div v-if="group.legacy.length" class="text-sm space-y-1">
           <p class="text-xs uppercase tracking-wide opacity-70">Было в @bitrix24/b24icons-vue</p>
           <p class="font-mono text-xs break-all">{{ group.legacy.join(', ') }}</p>
@@ -132,6 +125,14 @@ const downloadHref = computed(() => props.name ? `data:image/svg+xml;charset=utf
             <B24Badge v-for="k in group.keywords" :key="k" :label="k" color="air-secondary" size="sm" />
           </div>
         </div>
+      </div>
+    </template>
+    <template #footer>
+      <div v-if="group && variant" class="flex flex-wrap gap-2">
+        <B24Button :to="downloadHref" :download="`${name}.svg`" color="air-secondary" label="Скачать SVG" />
+        <B24Button :to="askAiUrl(name)" target="_blank" color="air-tertiary" label="Спросить AI" />
+        <B24Button :to="`/icons/${name}`" color="air-tertiary" label="Страница иконки" />
+        <B24Button color="air-tertiary" label="data:URI" @click="emit('copy', name, 'datauri')" />
       </div>
     </template>
   </B24Slideover>
