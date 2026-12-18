@@ -9,6 +9,11 @@ const toast = useToast()
 const { state, find, svg, svgFile, snippet, ensure } = useCatalog()
 const config = useRuntimeConfig()
 
+useSeoMeta({
+  title: 'bx-shef Icons',
+  ogTitle: 'bx-shef Icons'
+})
+
 // Сводка, отрисованная при генерации: число иконок, темы и популярные иконки есть в HTML без JS (#46)
 const { data: summary } = await useFetch('/api/summary')
 useHead({
@@ -303,7 +308,7 @@ async function focusCard(index: number) {
       <div class="flex flex-col gap-4">
         <div class="max-w-3xl">
           <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1b1a22] dark:text-white">
-            Иконки <span class="vsk-gradient-text">Битрикс24</span>
+            bx-shef <span class="vsk-gradient-text">Icons</span>
           </h1>
           <p class="mt-2 text-sm sm:text-base text-(--tai-text-2)">
             {{ iconCount || '…' }} иконок коллекции Iconify <code class="font-mono">bx24</code><template v-if="summary?.version">{{ ' ' }}<a class="vsk-link" :href="`https://www.npmjs.com/package/@bxshefby/icons-json/v/${summary.version}`" target="_blank">v{{ summary.version }}</a></template> для Nuxt, b24-ui, Vue, React и SVG.
