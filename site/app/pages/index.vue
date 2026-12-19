@@ -340,6 +340,15 @@ async function focusCard(index: number) {
         <!-- гидрация, когда блок виден: он скрыт до кнопки «Как подключить» (TBT главной, #72) -->
         <LazyInstallTabs id="install" hydrate-on-visible :class="showInstall ? '' : 'hidden'" />
       </div>
+      <div class="mt-3 flex justify-center">
+        <B24Button
+          :to="ICONS_MIGRATION_URL"
+          color="air-secondary-accent-2"
+          size="md"
+          label="Переход с @bitrix24 на @bxshefby"
+          :b24ui="{ label: 'whitespace-normal' }"
+        />
+      </div>
       <nav v-if="summary?.popular.length" aria-label="Популярные иконки" class="max-sm:hidden mt-3 text-sm text-(--tai-text-2) flex flex-wrap gap-x-3 gap-y-1">
         <span>Часто ищут:</span>
         <a v-for="name in summary.popular" :key="name" :href="`/icons/${name}`" class="vsk-link font-mono text-xs inline-block py-1">{{ name }}</a>

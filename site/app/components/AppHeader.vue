@@ -3,7 +3,7 @@
 // переключатель «UI | JS SDK | Icons», бейдж версии, поиск, «Создать с AI», «Спросить AI», тема, GitHub;
 // на узком экране то же — в шапке и в шторке меню. Кнопки-значки — размера по умолчанию, как в шапке b24-ui (34 px, #112);
 // «Спросить AI» уже 360 px — в шторке: на 320 вместе с ней шапка шире окна.
-import { RESOURCES, CREATE_APP_URL, ASK_AI_URL } from '~/utils/resources'
+import { RESOURCES, CREATE_APP_URL, ASK_AI_URL, ICONS_MIGRATION_URL } from '~/utils/resources'
 
 const route = useRoute()
 const { data: summary } = await useFetch('/api/summary')
@@ -16,17 +16,20 @@ const resources = RESOURCES.map(r => ({
   current: !!r.current
 }))
 
+const migrationLink = { label: 'Переход на @bxshefby', to: ICONS_MIGRATION_URL }
+
 // «Каталог» — логотип; в меню шапки не дублируем, иначе на 1024 px шапка шире окна
 const links = computed(() => [
   { label: 'Все иконки', to: '/icons/', active: route.path === '/icons/' || route.path === '/icons' },
   { label: 'Для AI', to: '/ai', active: route.path.startsWith('/ai') },
   { label: 'Создать с AI', to: CREATE_APP_URL, target: '_blank' },
-  { label: 'Ресурсы', children: resources }
+  { label: 'Ресурсы', children: [migrationLink, ...resources] }
 ])
 
 const mobileLinks = computed(() => [
   { label: 'Каталог', to: '/', active: route.path === '/' },
   ...links.value.filter(l => !l.children),
+  migrationLink,
   { label: 'Спросить AI', to: ASK_AI_URL, target: '_blank' },
   // «Иконки bx24» — этот же сайт: в шторке он дублировал «Каталог» вторым активным пунктом (#112)
   ...resources.filter(r => !r.current)
