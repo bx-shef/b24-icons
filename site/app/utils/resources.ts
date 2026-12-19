@@ -7,7 +7,7 @@ export const RESOURCES = [
   { label: 'npm: @bxshefby/icons-json', description: 'npmjs.com', to: 'https://www.npmjs.com/package/@bxshefby/icons-json' }
 ]
 
-export const ICONS_MIGRATION_URL = '/ai#migrate'
+export const ICONS_MIGRATION_URL = '/migration'
 
 /**
  * «Спросить AI» об иконке: чат документации b24-ui с готовым вопросом (bx-shef/b24-ui#139, #151).

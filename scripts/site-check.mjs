@@ -181,6 +181,13 @@ const aiLinks = hrefs(ai.text)
 check('/ai: MCP b24-ui, навыки и «Создать приложение»', urls(ai.text).has(MCP) && aiLinks.some(h => h.includes('/docs/getting-started/ai/skills/'))
   && urls(ai.text).has(VIBECODING))
 
+const migration = await get('/migration')
+check('/migration — 200, руководство с командами codemod', migration.status === 200
+  && migration.text.includes('npx @bxshefby/icons-migrate src'), `${migration.status}`)
+pageCanonical('/migration', migration.text, '/migration')
+check('главная ссылается на руководство', hrefs(home.text).includes('/migration'))
+check('/ai#migrate ведёт к руководству', /id="migrate"/.test(ai.text) && aiLinks.includes('/migration'))
+
 // файл /svg/<имя>.svg у каждой иконки коллекции, скрытые тоже: на них ссылается MCP (preview)
 const svgMissing = []
 const names = Object.keys(all)
@@ -235,10 +242,10 @@ if (origin) {
   const sitemap = await get('/sitemap.xml')
   const locs = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
   check('/sitemap.xml — 200', sitemap.status === 200 && locs.length > 0, `${sitemap.status}, <loc>: ${locs.length}`)
-  const need = [`${origin}/`, `${origin}/icons/`, `${origin}/ai`, ...visible.map(n => `${origin}/icons/${n}`)]
+  const need = [`${origin}/`, `${origin}/icons/`, `${origin}/ai`, `${origin}/migration`, ...visible.map(n => `${origin}/icons/${n}`)]
   const set = new Set(locs)
   const absent = need.filter(u => !set.has(u))
-  check('sitemap: главная, /icons/, /ai и все видимые иконки', absent.length === 0, `нет ${absent.length}: ${absent.slice(0, 3).join(' ')}`)
+  check('sitemap: главная, /icons/, /ai, /migration и все видимые иконки', absent.length === 0, `нет ${absent.length}: ${absent.slice(0, 3).join(' ')}`)
   const foreign = locs.filter(u => !u.startsWith(`${origin}/`))
   const hiddenIn = locs.filter(u => { const n = u.split('/icons/')[1]; return n && all[n]?.hidden })
   check(`sitemap: только ${origin}, без скрытых иконок`, foreign.length === 0 && hiddenIn.length === 0, [...foreign, ...hiddenIn].slice(0, 3).join(' '))

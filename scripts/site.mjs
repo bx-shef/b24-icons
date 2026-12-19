@@ -81,7 +81,7 @@ if (SITE_URL) {
   // lastmod не пишем (#110): все страницы собираются разом из одной версии коллекции, дата была бы
   // у всех одинаковой и менялась бы при любой выкладке — поисковикам это не сигнал.
   // главная и страница каждой видимой иконки (/icons/<имя>, bx-shef/b24-icons#20)
-  const pages = ['/', '/icons/', '/ai', ...Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).map(n => `/icons/${n}`)]
+  const pages = ['/', '/icons/', '/ai', '/migration', ...Object.keys(icons.icons).filter(n => !icons.icons[n].hidden).map(n => `/icons/${n}`)]
   const urls = pages.map(p => `<url><loc>${SITE_URL}${p}</loc></url>`).join('\n')
   await fs.writeFile(resolve(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
   await fs.writeFile(resolve(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`)
@@ -100,7 +100,7 @@ ${hiddenCount ? `\n${hiddenCount} скрытых иконок есть в пак
 - npm: \`@bxshefby/icons-json\` (коллекция Iconify JSON и поиск \`createSearch\`), \`@bxshefby/icons-svg\` (файлы SVG), \`@bxshefby/icons-migrate\` (переход с \`@bitrix24/b24icons-vue\`)
 - Nuxt: \`icon: { customCollections: [icons] }\` из \`@bxshefby/icons-json\`; b24-ui (\`@bxshefby/b24ui-nuxt\` 2.17+) — строки в пропах, коллекция подключена модулем
 - Vue / React: \`addCollection(icons)\` из \`@iconify/vue\` / \`@iconify/react\`
-- Переход со старой библиотеки: \`npx @bxshefby/icons-migrate src\` (отчёт), затем \`--write\`; README: https://github.com/bx-shef/b24-icons#readme
+- Переход со старой библиотеки: \`npx @bxshefby/icons-migrate src\` (отчёт), затем \`--write\`; руководство: ${base}/migration
 
 ## Поиск иконки
 
@@ -184,12 +184,7 @@ npx skills add bx-shef/b24-ui
 
 ## Переход со старой библиотеки
 
-\`\`\`bash
-npx @bxshefby/icons-migrate src            # отчёт
-npx @bxshefby/icons-migrate src --write    # применить
-\`\`\`
-
-Для проектов на b24-ui — с \`@bxshefby/b24ui-nuxt\` 2.17.0 и новее. Навык: \`npx skills add bx-shef/b24-icons --skill bx24-icons-migration\` или \`node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md\`.
+Руководство по миграции: ${base}/migration
 
 ## Справочник
 

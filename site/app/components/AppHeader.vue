@@ -16,20 +16,24 @@ const resources = RESOURCES.map(r => ({
   current: !!r.current
 }))
 
-const migrationLink = { label: 'Переход на @bxshefby', to: ICONS_MIGRATION_URL, active: false }
+const migrationLink = computed(() => ({
+  label: 'Переход на @bxshefby',
+  to: ICONS_MIGRATION_URL,
+  active: route.path === ICONS_MIGRATION_URL
+}))
 
 // «Каталог» — логотип; в меню шапки не дублируем, иначе на 1024 px шапка шире окна
 const links = computed(() => [
   { label: 'Все иконки', to: '/icons/', active: route.path === '/icons/' || route.path === '/icons' },
   { label: 'Для AI', to: '/ai', active: route.path.startsWith('/ai') },
   { label: 'Создать с AI', to: CREATE_APP_URL, target: '_blank' },
-  { label: 'Ресурсы', children: [migrationLink, ...resources] }
+  { label: 'Ресурсы', children: [migrationLink.value, ...resources] }
 ])
 
 const mobileLinks = computed(() => [
   { label: 'Каталог', to: '/', active: route.path === '/' },
   ...links.value.filter(l => !l.children),
-  migrationLink,
+  migrationLink.value,
   { label: 'Спросить AI', to: ASK_AI_URL, target: '_blank' },
   // «Иконки bx24» — этот же сайт: в шторке он дублировал «Каталог» вторым активным пунктом (#112)
   ...resources.filter(r => !r.current)
