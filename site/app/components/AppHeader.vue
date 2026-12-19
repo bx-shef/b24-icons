@@ -16,7 +16,7 @@ const resources = RESOURCES.map(r => ({
   current: !!r.current
 }))
 
-const migrationLink = { label: 'Переход на @bxshefby', to: ICONS_MIGRATION_URL }
+const migrationLink = { label: 'Переход на @bxshefby', to: ICONS_MIGRATION_URL, active: false }
 
 // «Каталог» — логотип; в меню шапки не дублируем, иначе на 1024 px шапка шире окна
 const links = computed(() => [
