@@ -35,8 +35,7 @@ const commands = [
 
     <section class="mt-8 space-y-3">
       <h2 class="text-lg font-semibold">Проверьте будущие замены</h2>
-      <p>Запустите команду из корня проекта. Замените <code>src</code> на каталог с исходниками своего приложения. Без <code>--write</code> codemod только показывает отчёт.</p>
-      <pre class="overflow-x-auto rounded-md bg-black/5 dark:bg-white/10 p-3 text-sm"><code>npx @bxshefby/icons-migrate src</code></pre>
+      <p>Запустите команду из корня проекта. Замените <code>src</code> на каталог с исходниками своего приложения. Для предварительной проверки возьмите команду для своего проекта из списка ниже и уберите <code>--write</code>. Codemod покажет отчёт с выбранными параметрами замены.</p>
       <p>Чтобы найти новое имя отдельной иконки, используйте <code>lookup</code>.</p>
       <pre class="overflow-x-auto rounded-md bg-black/5 dark:bg-white/10 p-3 text-sm"><code>npx @bxshefby/icons-migrate lookup outline/CheckLIcon</code></pre>
     </section>
@@ -49,7 +48,7 @@ const commands = [
           <dd><pre class="overflow-x-auto rounded-md bg-black/5 dark:bg-white/10 p-3 text-sm"><code>{{ command }}</code></pre></dd>
         </div>
       </dl>
-      <p>Разберите пункты <code>manual:</code> из отчёта, проверьте сборку и страницы с иконками. Удалите <code>@bitrix24/b24icons-vue</code>, когда старых импортов больше нет.</p>
+      <p>Разберите пункты <code>manual:</code> из отчёта. В обычном Vue добавьте <code>import { Icon } from '@iconify/vue'</code> в файлы, где теперь используется <code>&lt;Icon&gt;</code>. Проверьте сборку и страницы с иконками. Удалите <code>@bitrix24/b24icons-vue</code>, когда старых импортов больше нет.</p>
       <a href="https://github.com/bx-shef/b24-icons#переход-со-старой-библиотеки" class="vsk-link">Примеры и ручные замены в README</a>
     </section>
 

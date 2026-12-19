@@ -185,7 +185,8 @@ const migration = await get('/migration')
 check('/migration — 200, руководство с командами codemod', migration.status === 200
   && migration.text.includes('npx @bxshefby/icons-migrate src'), `${migration.status}`)
 pageCanonical('/migration', migration.text, '/migration')
-check('главная и /ai ссылаются на руководство', hrefs(home.text).includes('/migration') && aiLinks.includes('/migration'))
+check('главная ссылается на руководство', hrefs(home.text).includes('/migration'))
+check('/ai#migrate ведёт к руководству', /id="migrate"/.test(ai.text) && aiLinks.includes('/migration'))
 
 // файл /svg/<имя>.svg у каждой иконки коллекции, скрытые тоже: на них ссылается MCP (preview)
 const svgMissing = []
