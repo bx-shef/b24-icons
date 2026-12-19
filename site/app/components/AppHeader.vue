@@ -60,15 +60,15 @@ async function openSearch() {
     :b24ui="{ right: 'gap-1 sm:gap-3' }"
   >
     <template #left>
-      <NuxtLink to="/" class="flex items-center gap-2 font-semibold text-lg" aria-label="bx24 icons — на главную">
+      <NuxtLink to="/" class="flex items-center gap-2 font-semibold text-lg max-[374px]:gap-1 max-[374px]:text-base" aria-label="bx-shef Icons — на главную">
         <Cornflower class="size-7" />
-        <span class="whitespace-nowrap text-[#1b1a22] dark:text-white">bx24 <span class="vsk-gradient-text">icons</span></span>
+        <span class="whitespace-nowrap text-[#1b1a22] dark:text-white">bx-shef <span class="vsk-gradient-text">Icons</span></span>
       </NuxtLink>
       <a
         v-if="summary?.version"
         :href="`https://www.npmjs.com/package/@bxshefby/icons-json/v/${summary.version}`"
         target="_blank"
-        class="ms-2 rounded-full px-2 py-0.5 text-xs font-mono text-(--b24ui-typography-description-color) ring ring-inset ring-(--ui-color-divider-default) hover:text-(--b24ui-typography-label-color) outline-none focus-visible:ring-2 focus-visible:ring-(--b24ui-accent)"
+        class="ms-2 rounded-full px-2 py-0.5 max-[374px]:ms-0 max-[374px]:px-1 text-xs font-mono text-(--b24ui-typography-description-color) ring ring-inset ring-(--ui-color-divider-default) hover:text-(--b24ui-typography-label-color) outline-none focus-visible:ring-2 focus-visible:ring-(--b24ui-accent)"
         :title="`Версия коллекции @bxshefby/icons-json`"
       >v{{ summary.version }}</a>
       <FamilySwitch class="ms-3 max-lg:hidden" />
@@ -93,7 +93,7 @@ async function openSearch() {
       />
       <B24ColorModeButton />
       <B24Button
-        aria-label="bx24 icons на GitHub"
+        aria-label="bx-shef Icons на GitHub"
         icon="i-bx24-social-github"
         to="https://github.com/bx-shef/b24-icons"
         target="_blank"
@@ -107,7 +107,7 @@ async function openSearch() {
       <B24NavigationMenu orientation="vertical" :items="mobileLinks" class="-mx-2.5" />
       <B24Button
         class="mt-4"
-        aria-label="bx24 icons на GitHub"
+        aria-label="bx-shef Icons на GitHub"
         icon="i-bx24-social-github"
         label="GitHub"
         to="https://github.com/bx-shef/b24-icons"
