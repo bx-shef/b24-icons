@@ -67,7 +67,7 @@ export default defineNuxtConfig({
 
 
   nitro: {
-    prerender: { routes: ['/', '/icons/', '/ai', ...iconRoutes], crawlLinks: false }
+    prerender: { routes: ['/', '/icons/', '/ai', '/migration', ...iconRoutes], crawlLinks: false }
   },
 
   compatibilityDate: '2026-11-01'

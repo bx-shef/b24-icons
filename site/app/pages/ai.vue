@@ -25,7 +25,7 @@ const blocks = [
   {
     id: 'skills',
     title: 'Skills',
-    text: 'Навык b24-ui-nuxt учит агента собирать интерфейс на b24-ui, в том числе брать иконки bx24 через MCP. Навык bx24-icons-migration — переход со старой библиотеки (ниже).',
+    text: 'Навык b24-ui-nuxt учит агента собирать интерфейс на b24-ui, в том числе брать иконки bx24 через MCP. Навык bx24-icons-migration помогает перейти со старой библиотеки.',
     code: 'npx skills add bx-shef/b24-ui',
     link: { label: 'Навыки в документации b24-ui', to: 'https://b24-ui.bx-shef.by/docs/getting-started/ai/skills/' }
   },
@@ -34,14 +34,6 @@ const blocks = [
     title: 'llms.txt и данные',
     text: 'Для агента без MCP: краткая справка и машиночитаемые данные каталога. Документация b24-ui — в её llms.txt (индекс) и llms-full.txt (полный текст).',
     code: '/llms.txt          — справка по иконкам для агентов\n/data/search.json  — поиск: группы, ключевые слова ru/en, старые имена\n/data/icons.json   — коллекция Iconify JSON\n/svg/<имя>.svg     — файл одной иконки\n/icons/            — все иконки списком'
-  },
-  {
-    id: 'migrate',
-    title: 'Переход со старой библиотеки',
-    text: 'Codemod меняет компоненты @bitrix24/b24icons-vue на имена bx24. Навык для агента bx24-icons-migration — в том же пакете: порядок шагов и разбор каждого manual:.',
-    code: 'npx @bxshefby/icons-migrate src            # отчёт\nnpx @bxshefby/icons-migrate src --write    # применить',
-    note: 'Навык ставится командой npx skills add bx-shef/b24-icons --skill bx24-icons-migration или лежит в пакете: node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md. Для проектов на b24-ui — с @bxshefby/b24ui-nuxt 2.17.0 и новее: навык проверяет версию сам.',
-    link: { label: 'Раздел «Переход» в README', to: 'https://github.com/bx-shef/b24-icons#readme' }
   },
   {
     id: 'b24-ui',
@@ -112,6 +104,10 @@ useHead({
         <span class="mt-2 inline-block text-sm vsk-link">{{ p.label }} →</span>
       </a>
     </div>
+
+    <p id="migrate" class="mt-8 scroll-mt-20">
+      <NuxtLink :to="ICONS_MIGRATION_URL" class="vsk-link">Руководство по переходу на @bxshefby</NuxtLink>
+    </p>
 
     <section v-for="b in blocks" :id="b.id" :key="b.id" class="mt-8 scroll-mt-20">
       <h2 class="text-lg font-semibold text-[#1b1a22] dark:text-white">{{ b.title }}</h2>
