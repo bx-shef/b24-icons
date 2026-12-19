@@ -326,15 +326,23 @@ async function focusCard(index: number) {
               <B24Button to="/ai#mcp" color="air-tertiary" size="sm" label="Подключить агента: MCP, навыки" />
             </div>
           </section>
-          <B24Button
-            color="air-tertiary"
-            size="sm"
-            :label="showInstall ? 'Скрыть подключение' : 'Как подключить: Nuxt, Vue, React'"
-            :aria-expanded="showInstall"
-            aria-controls="install"
-            class="mt-2"
-            @click="showInstall = !showInstall"
-          />
+          <div class="mt-2 flex flex-wrap items-center gap-2">
+            <B24Button
+              :to="ICONS_MIGRATION_URL"
+              color="air-secondary-accent-2"
+              size="md"
+              label="Переход с @bitrix24 на @bxshefby"
+              :b24ui="{ label: 'whitespace-normal' }"
+            />
+            <B24Button
+              color="air-tertiary"
+              size="sm"
+              :label="showInstall ? 'Скрыть подключение' : 'Как подключить: Nuxt, Vue, React'"
+              :aria-expanded="showInstall"
+              aria-controls="install"
+              @click="showInstall = !showInstall"
+            />
+          </div>
         </div>
         <!-- Подключение раскрывается кнопкой на всех ширинах, чтобы поиск был на первом экране (#72, #112) -->
         <!-- гидрация, когда блок виден: он скрыт до кнопки «Как подключить» (TBT главной, #72) -->
