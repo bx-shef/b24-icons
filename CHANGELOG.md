@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.7.2](https://github.com/bx-shef/b24-icons/compare/v0.7.1...v0.7.2) (2026-12-21)
+
+
+### Производительность
+
+* **deploy:** сжатие заранее (gzip -9 + gzip_static) — CSS 49 → 37 КБ, sitemap 127 → 9 КБ ([#109](https://github.com/bx-shef/b24-icons/issues/109)) ([9a47460](https://github.com/bx-shef/b24-icons/commit/9a47460903eff425b7c5e571fa7b7392610dbd42))
+
+
+### Зависимости
+
+* bump @bxshefby/b24ui-nuxt from 2.22.0 to 2.23.0 ([#144](https://github.com/bx-shef/b24-icons/issues/144)) ([f205806](https://github.com/bx-shef/b24-icons/commit/f2058068361dd9ad00ec45f5907b7a0596a79c55))
+* bump @bxshefby/b24ui-nuxt from 2.23.0 to 2.23.1 ([#149](https://github.com/bx-shef/b24-icons/issues/149)) ([d693434](https://github.com/bx-shef/b24-icons/commit/d693434f26431463b79967d9f4e29d473b7c5d29))
+* bump the npm-minor-patch group across 1 directory with 7 updates ([#139](https://github.com/bx-shef/b24-icons/issues/139)) ([f21a842](https://github.com/bx-shef/b24-icons/commit/f21a84274d345b270273fe4283125dffb3d0c2ec))
+
 ## [0.7.1](https://github.com/bx-shef/b24-icons/compare/v0.7.0...v0.7.1) (2026-12-09)
 
 
