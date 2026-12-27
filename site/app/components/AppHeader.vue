@@ -123,9 +123,8 @@ async function openSearch() {
         icon="i-bx24-social-github"
         to="https://github.com/bx-shef/b24-icons"
         target="_blank"
-        size="sm"
+        color="air-tertiary-no-accent"
         class="max-sm:hidden pointer-coarse:min-h-11 pointer-coarse:min-w-11"
-        :b24ui="{ baseLine: '[--ui-btn-icon-size:16px]' }"
       />
     </template>
 
