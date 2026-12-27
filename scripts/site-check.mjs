@@ -227,6 +227,13 @@ check(`llms.txt — версия ${version}, MCP, данные и «Создат
   && llms.text.includes('/data/search.json') && urls(llms.text).has(VIBECODING))
 check(`llms.txt — ${visible.length} иконок и ${hiddenNames.length} скрытых названы`, new RegExp(`(?<!\\d)${visible.length} иконок`).test(llms.text)
   && (!hiddenNames.length || new RegExp(`(?<!\\d)${hiddenNames.length} скрыт`).test(llms.text)))
+// Проверяем ссылки на файлы, пропуская шаблоны вида /svg/<набор>-<имя>.svg.
+// Для сборки без домена проверяем и относительные пути.
+const svgLinks = [...llms.text.matchAll(/\/svg\/[^\s<>`)]*/g)]
+  .filter(m => llms.text[m.index + m[0].length] !== '<')
+  .map(m => m[0])
+check('llms.txt — ссылки на существующие SVG вместо каталога /svg/', svgLinks.length > 0
+  && svgLinks.every(path => visible.some(name => path === `/svg/${name}.svg`)), svgLinks.join(', '))
 const full = await get('/llms-full.txt')
 if (check('/llms-full.txt — 200, text/plain', full.status === 200 && /text\/plain/.test(full.type), `${full.status} ${full.type}`)) {
   // строка группы: «- `i-bx24-<основная>` — варианты: `i-bx24-…`, … — ключевые слова: …»
