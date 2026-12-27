@@ -227,6 +227,11 @@ check(`llms.txt — версия ${version}, MCP, данные и «Создат
   && llms.text.includes('/data/search.json') && urls(llms.text).has(VIBECODING))
 check(`llms.txt — ${visible.length} иконок и ${hiddenNames.length} скрытых названы`, new RegExp(`(?<!\\d)${visible.length} иконок`).test(llms.text)
   && (!hiddenNames.length || new RegExp(`(?<!\\d)${hiddenNames.length} скрыт`).test(llms.text)))
+// Сверяем адрес целиком, включая домен, а без SITE_URL — от корня сайта.
+// Выше проверены HTTP 200 для всех файлов и image/svg+xml для примеров SAMPLE.
+const svgLinks = llms.text.split(/\s+/).filter(word => word.includes('/svg/') && !word.startsWith('`/svg/<'))
+check('llms.txt — ссылки на существующие SVG вместо каталога /svg/', svgLinks.length > 0
+  && svgLinks.every(link => visible.some(name => link === `${origin}/svg/${name}.svg`)), svgLinks.join(', '))
 const full = await get('/llms-full.txt')
 if (check('/llms-full.txt — 200, text/plain', full.status === 200 && /text\/plain/.test(full.type), `${full.status} ${full.type}`)) {
   // строка группы: «- `i-bx24-<основная>` — варианты: `i-bx24-…`, … — ключевые слова: …»

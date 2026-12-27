@@ -94,7 +94,7 @@ const hiddenCount = Object.keys(icons.icons).length - visible
 const llms = `# bx24 — иконки Битрикс24
 
 > ${visible} иконок Битрикс24 как коллекция Iconify \`bx24\` (версия ${version}). Имя: \`i-bx24-<набор>-<имя>\` в Nuxt, Nuxt UI и b24-ui; \`bx24:<набор>-<имя>\` в @iconify/vue, @iconify/react и <iconify-icon>.
-${hiddenCount ? `\n${hiddenCount} скрытых иконок есть в пакете и в ${base}/svg/ только для старых имён: в поиске, каталоге и этом файле их нет.\n` : ''}
+${hiddenCount ? `\n${hiddenCount} скрытых иконок сохранены в пакете и в виде отдельных SVG для совместимости со старыми именами. Поиск и каталог их не показывают.\n` : ''}
 ## Подключение
 
 - npm: \`@bxshefby/icons-json\` (коллекция Iconify JSON и поиск \`createSearch\`), \`@bxshefby/icons-svg\` (файлы SVG), \`@bxshefby/icons-migrate\` (переход с \`@bitrix24/b24icons-vue\`)
@@ -114,7 +114,7 @@ ${hiddenCount ? `\n${hiddenCount} скрытых иконок есть в пак
 
 - Коллекция Iconify JSON: ${base}/data/icons.json
 - Поисковый индекс (группы, ключевые слова ru/en, старые имена): ${base}/data/search.json
-- Файл одной иконки: ${base}/svg/<набор>-<имя>.svg
+- Файл одной иконки по пути \`/svg/<набор>-<имя>.svg\`, например ${base}/svg/outline-check-l.svg
 - Исходники и лицензия MIT: https://github.com/bx-shef/b24-icons
 `
 await fs.writeFile(resolve(OUT, 'llms.txt'), llms)
