@@ -1,6 +1,6 @@
 # Карта проекта b24-icons
 
-> Последняя сверка: 2026-12-15 · коллекция 0.7.1 · [версия B24 UI для сайта](../site/package.json)
+> Последняя сверка: 2026-12-30 · коллекция 0.7.2 · [версия B24 UI для сайта](../site/package.json)
 
 Каноническая карта репозитория: цели, готовность, устройство, состояние. План работ и история решений — issue
 [#2](https://github.com/bx-shef/b24-icons/issues/2); правила для агентов — [`AGENTS.md`](../AGENTS.md); межпроектные цели
@@ -27,7 +27,7 @@ b24-js-sdk и любых проектов. Имя в Nuxt и b24-ui — `i-bx24-
 
 | Критерий | Проверка | Состояние |
 |---|---|---|
-| Пакеты выходят из CI с provenance | `npm-publish.yml`, [`RELEASING.md`](../RELEASING.md) | ✅ 0.7.1 |
+| Пакеты выходят из CI с provenance | `npm-publish.yml`, [`RELEASING.md`](../RELEASING.md) | ✅ [0.7.2](https://github.com/bx-shef/b24-icons/releases/tag/v0.7.2) |
 | SVG пакета = коллекция, имена по правилам | `test/collection.test.mjs`, `test/svg-safety.test.mjs` | ✅ |
 | Поиск ru/en/назначение/старые имена | `test/search.test.mjs`; `site-check` (каждая видимая иконка находится) | ✅ |
 | Каталог, поиск, `llms.txt`, SVG и MCP b24-ui отдают одну коллекцию | `scripts/site-check.mjs`, ночью с `--mcp` (#118) | ✅ |
