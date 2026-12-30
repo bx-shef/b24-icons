@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.3](https://github.com/bx-shef/b24-icons/compare/v0.7.2...v0.7.3) (2026-12-30)
+
+
+### Зависимости
+
+* **site:** обновить tar и node-forge для аудита CI ([#172](https://github.com/bx-shef/b24-icons/issues/172)) ([5a45a47](https://github.com/bx-shef/b24-icons/commit/5a45a47a820c9339bcf71769b281f769ffeaf234))
+
 ## [0.7.2](https://github.com/bx-shef/b24-icons/compare/v0.7.1...v0.7.2) (2026-12-23)
 
 
