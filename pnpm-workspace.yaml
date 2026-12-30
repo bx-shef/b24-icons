@@ -25,4 +25,6 @@ overrides:
   # tar приходит только в сборку сайта: nuxt → nitropack → @vercel/nft → @mapbox/node-pre-gyp (просит ^7, API
   # extract/create в 8 тот же; tar 8 требует Node 22 — он во всех CI и в deploy/Dockerfile). Снять, когда
   # node-pre-gyp сам перейдёт на tar 8.
-  tar: ^8.0.5
+  tar: ^8.1.5
+  # listhen запрашивает ^1.4.0. Версия 1.5.0 закрывает предупреждения аудита.
+  listhen>node-forge: ^1.5.0
