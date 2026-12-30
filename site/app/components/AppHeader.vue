@@ -1,9 +1,16 @@
 <script setup lang="ts">
 // Шапка по контракту сайтов семейства (bx-shef/b24-ui#193, .github/contributing/site-contract.md в b24-ui):
-// переключатель «UI | JS SDK | Icons», бейдж версии, поиск, «Создать с AI», «Спросить AI», тема, GitHub;
-// на узком экране то же — в шапке и в шторке меню. Кнопки-значки — размера по умолчанию, как в шапке b24-ui (34 px, #112);
-// «Спросить AI» уже 360 px — в шторке: на 320 вместе с ней шапка шире окна.
+// переключатель «UI | JS SDK | Icons», бейдж версии, поиск, «Создать с AI», «Спросить AI», тема, GitHub.
+// На узком экране сокращаем название продукта, оставляя версию и все три действия.
+import { useMediaQuery } from '@vueuse/core'
 import { RESOURCES, CREATE_APP_URL, ASK_AI_URL, ICONS_MIGRATION_URL } from '~/utils/resources'
+
+// Скрытая при расширении окна шторка может перехватывать нажатия до явного закрытия.
+const menuOpen = ref(false)
+const desktop = useMediaQuery('(min-width: 1280px)')
+watch(desktop, (wide) => {
+  if (wide) menuOpen.value = false
+})
 
 const route = useRoute()
 const { data: summary } = await useFetch('/api/summary')
@@ -54,24 +61,42 @@ async function openSearch() {
 </script>
 
 <template>
+  <!-- На 1024 px горизонтальное меню с сенсорными кнопками вытесняет GitHub за край. -->
   <B24Header
+    v-model:open="menuOpen"
     mode="drawer"
     class="bg-(--ui-color-accent-soft-element-violet)/40 dark:bg-(--ui-color-copilot-bg-content-3)/40 backdrop-blur-md"
-    :b24ui="{ right: 'gap-1 sm:gap-3' }"
+    :b24ui="{
+      container: 'lg:ps-10.5 h-auto max-sm:gap-1',
+      left: 'max-sm:gap-1',
+      right: 'gap-1 max-[360px]:gap-0 sm:gap-3 max-sm:-me-3',
+      center: 'hidden lg:hidden xl:flex',
+      toggle: 'max-sm:size-11 max-sm:-ms-3 lg:inline-flex xl:hidden',
+      content: 'lg:flex xl:hidden',
+      overlay: 'lg:block xl:hidden'
+    }"
   >
     <template #left>
-      <NuxtLink to="/" class="flex items-center gap-2 font-semibold text-lg max-[374px]:gap-1 max-[374px]:text-base" aria-label="bx-shef Icons — на главную">
-        <Cornflower class="size-7" />
-        <span class="whitespace-nowrap text-[#1b1a22] dark:text-white">bx-shef <span class="vsk-gradient-text">Icons</span></span>
-      </NuxtLink>
-      <a
-        v-if="summary?.version"
-        :href="`https://www.npmjs.com/package/@bxshefby/icons-json/v/${summary.version}`"
-        target="_blank"
-        class="ms-2 rounded-full px-2 py-0.5 max-[374px]:ms-0 max-[374px]:px-1 text-xs font-mono text-(--b24ui-typography-description-color) ring ring-inset ring-(--ui-color-divider-default) hover:text-(--b24ui-typography-label-color) outline-none focus-visible:ring-2 focus-visible:ring-(--b24ui-accent)"
-        :title="`Версия коллекции @bxshefby/icons-json`"
-      >v{{ summary.version }}</a>
-      <FamilySwitch class="ms-3 max-lg:hidden" />
+      <div class="flex h-[58px] items-center gap-x-1.5 gap-y-0.5 max-sm:flex-wrap sm:pe-xs">
+        <NuxtLink
+          to="/"
+          aria-label="bx-shef Icons — на главную"
+          class="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-(--ui-font-weight-bold) text-label min-[420px]:gap-2 min-[420px]:text-base sm:text-lg"
+        >
+          <Cornflower class="size-[18px] shrink-0 min-[420px]:size-6" />
+          <span><span class="max-[360px]:hidden">bx-shef </span>Icons</span>
+        </NuxtLink>
+        <a
+          v-if="summary?.version"
+          :href="`https://www.npmjs.com/package/@bxshefby/icons-json/v/${summary.version}`"
+          target="_blank"
+          class="inline-flex rounded-full outline-none focus-visible:ring-2 focus-visible:ring-(--b24ui-accent) min-[420px]:mb-4"
+          title="Версия коллекции @bxshefby/icons-json"
+        >
+          <B24Badge :label="`v${summary.version}`" color="air-primary-copilot" size="xs" class="text-xs dark:text-(--ui-color-base-black-fixed)" />
+        </a>
+      </div>
+      <FamilySwitch class="ms-1 max-lg:hidden" />
     </template>
 
     <B24NavigationMenu :items="links" orientation="horizontal" />
@@ -80,7 +105,8 @@ async function openSearch() {
       <B24Button
         icon="i-bx24-main-search-2"
         aria-label="Поиск иконок"
-        color="air-tertiary"
+        color="air-tertiary-no-accent"
+        class="max-sm:size-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
         @click="openSearch"
       />
       <B24Button
@@ -89,16 +115,16 @@ async function openSearch() {
         icon="i-bx24-outline-ai-stars"
         color="air-selection"
         aria-label="Спросить AI"
-        class="max-[359px]:hidden"
+        class="max-sm:size-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
       />
-      <B24ColorModeButton />
+      <B24ColorModeButton class="max-sm:size-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11" />
       <B24Button
         aria-label="bx-shef Icons на GitHub"
         icon="i-bx24-social-github"
         to="https://github.com/bx-shef/b24-icons"
         target="_blank"
-        size="sm"
-        class="max-sm:hidden"
+        color="air-tertiary-no-accent"
+        class="max-sm:hidden pointer-coarse:min-h-11 pointer-coarse:min-w-11"
       />
     </template>
 
